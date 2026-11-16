@@ -53,6 +53,24 @@ Tiles come from Esri's Dark Gray Canvas, which needs no API key. CARTO's dark
 basemap now watermarks every tile with "API KEY REQUIRED" and OpenStreetMap's
 own servers block generic clients, so neither is usable here.
 
+## The hobby projects
+
+`/projects/meydan/`, `/projects/kart/` and `/projects/jarvis/` are the three
+hobby projects. Their repositories are private, so the pages carry figures
+and no source links.
+
+`/play/kart-firtinasi/` is the kart racer itself: one built HTML file copied
+from the game's `dist/` folder. It is served as it is and does not go through
+the page shell. Re-copy after rebuilding the game:
+
+```bash
+cp ../kart-firtinasi/dist/index.html play/kart-firtinasi/index.html
+```
+
+The dashboard picture on the Jarvis page is the real dashboard running on
+invented data. The real one shows a calendar and open tasks and must never be
+screenshotted for this site.
+
 ## The PayFlow playground
 
 `/projects/payflow/` runs a real programming language in the visitor's browser.

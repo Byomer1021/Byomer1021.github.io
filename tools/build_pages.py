@@ -77,6 +77,15 @@ PAGES = [
     ("respos", "projects/respos/index.html", "projects",
      "respos — Ömer Can Atlı",
      "A multi-tenant SaaS point-of-sale system for restaurants: one backend, many tenants, isolated data and per-restaurant module access."),
+    ("meydan", "projects/meydan/index.html", "projects",
+     "Meydan — Ömer Can Atlı",
+     "A hobby game engine for TikTok LIVE: viewers' comments, likes and gifts become events, and one engine runs sixteen crowd games on them."),
+    ("kart", "projects/kart/index.html", "projects",
+     "Kart Fırtınası — Ömer Can Atlı",
+     "A hobby 3D kart racer that runs in the browser as a single file: four city tracks, changing weather, a story mode and a party show. Playable on this site."),
+    ("jarvis", "projects/jarvis/index.html", "projects",
+     "Jarvis — Ömer Can Atlı",
+     "A hobby personal assistant reachable from Telegram, by voice and from a dashboard, built around one rule: read and draft freely, ask before anything leaves the machine."),
 ]
 
 
@@ -99,6 +108,9 @@ PROJECT_RING = [
     ("ada", "ada-llm-gnn"),
     ("shorties", "Shorties"),
     ("respos", "respos"),
+    ("meydan", "Meydan"),
+    ("kart", "Kart Fırtınası"),
+    ("jarvis", "Jarvis"),
 ]
 
 NEXT_MARKER = "<!-- NEXT -->"

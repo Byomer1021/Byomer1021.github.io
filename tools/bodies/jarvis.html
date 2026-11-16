@@ -1,0 +1,144 @@
+<div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-2xl flex flex-col gap-space-3xl">
+
+<!-- ============================ HEADER ============================ -->
+<header class="flex flex-col gap-space-md">
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase w-fit" href="/projects/">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span data-lang="en">ALL PROJECTS</span><span data-lang="tr">TÜM PROJELER</span>
+</a>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-on-surface tracking-tight">Jarvis</h1>
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">HOBBY PROJECT</span>
+</div>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">My own assistant. I can reach it from Telegram, by voice and from a dashboard, and all three talk to the same workflow with the same memory. It was built to keep track of school, two live products and everything else in one place. Most of the design went into what it must never do without asking.</span>
+<span data-lang="tr">Kendi asistanım. Telegram'dan, sesle ve bir panelden ulaşabiliyorum, üçü de aynı akışla ve aynı hafızayla konuşuyor. Okulu, yayındaki iki ürünü ve geri kalan her şeyi tek yerde takip etmek için kuruldu. Tasarımın çoğu, neyi sormadan asla yapmaması gerektiğine gitti.</span>
+</p>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-outline font-label-code-sm text-label-code-sm tracking-wider uppercase" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span data-lang="en">PRIVATE REPOSITORY</span><span data-lang="tr">ÖZEL REPO</span>
+</span>
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-outline font-label-code-sm text-label-code-sm tracking-wider uppercase" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="material-symbols-outlined text-[16px]">visibility_off</span>
+<span data-lang="en">NO DEMO · IT HOLDS PERSONAL DATA</span><span data-lang="tr">DEMO YOK · İÇİNDE KİŞİSEL VERİ VAR</span>
+</span>
+</div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="bg-[#050b18] flex items-center justify-center">
+<img alt="The assistant's dashboard: open tasks, the latest briefing, a seven-day agenda and a chat box" class="w-full h-auto" data-alt-en="The assistant's dashboard: open tasks, the latest briefing, a seven-day agenda and a chat box" data-alt-tr="Asistanın paneli: açık işler, son brifing, yedi günlük ajanda ve bir sohbet kutusu" loading="lazy" src="/assets/img/jarvis-panel.jpg"/>
+</div>
+<div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
+<span data-lang="en">The real dashboard, running on made-up data. Every task, meeting and briefing line in this picture is invented. The real one shows my calendar and my open work, so it stays off this page. Panels that are not wired say so and show no fake numbers.</span>
+<span data-lang="tr">Gerçek panel, uydurma veriyle çalışıyor. Bu görseldeki her iş, toplantı ve brifing satırı uydurma. Gerçeğinde takvimim ve açık işlerim göründüğü için bu sayfaya girmiyor. Bağlı olmayan paneller bunu söylüyor, sahte sayı göstermiyor.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ HOW IT IS WIRED ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Three ways in, one assistant</span><span data-lang="tr">Üç giriş, tek asistan</span>
+</h2>
+<figure class="rounded-xl overflow-hidden bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<img alt="How the assistant is wired: three ways to ask, one workflow that thinks, and an approval gate before it acts" class="w-full h-auto" data-alt-en="How the assistant is wired: three ways to ask, one workflow that thinks, and an approval gate before it acts" data-alt-tr="Asistanın kurgusu: sormanın üç yolu, düşünen tek bir akış ve harekete geçmeden önce bir onay kapısı" loading="lazy" src="/assets/img/jarvis-card.png"/>
+</figure>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The pieces</span><span data-lang="tr">Parçalar</span>
+</h3>
+<div class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">account_tree</span><span data-lang="en">One n8n workflow is the brain. Telegram, voice and the dashboard all call it.</span><span data-lang="tr">Beyin tek bir n8n akışı. Telegram, ses ve panel aynı akışı çağırıyor.</span></div>
+<div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">mic</span><span data-lang="en">Voice. The wake word and speech recognition run on my own machine.</span><span data-lang="tr">Ses. Uyandırma kelimesi ve konuşma tanıma kendi bilgisayarımda çalışıyor.</span></div>
+<div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-tertiary-fixed-dim text-[18px] mt-0.5">dashboard</span><span data-lang="en">A dashboard, as a web page and as a desktop app that sits in the system tray.</span><span data-lang="tr">Bir panel. Hem web sayfası hem de sistem tepsisinde duran bir masaüstü uygulaması.</span></div>
+<div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary-fixed-dim text-[18px] mt-0.5">computer</span><span data-lang="en">A PC agent that opens apps and looks into folders when asked.</span><span data-lang="tr">İstendiğinde uygulama açan ve klasörlere bakan bir bilgisayar ajanı.</span></div>
+</div>
+<div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-on-surface-variant mt-auto pt-space-2xs">
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(0,245,255,0.2);">n8n</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Docker</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">openWakeWord</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">faster-whisper</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">React</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Electron</span>
+</div>
+</div>
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Memory is plain files</span><span data-lang="tr">Hafıza düz dosyalar</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">What the assistant knows lives in a folder of text files that I can read and correct by hand. Facts and events are kept apart. When a fact changes the file is edited, and no correction is stacked under the old text.</span>
+<span data-lang="tr">Asistanın bildikleri, elle okuyup düzeltebildiğim metin dosyalarından oluşan bir klasörde duruyor. Gerçekler ve olaylar ayrı tutuluyor. Bir gerçek değişince dosya düzenleniyor, eski metnin altına düzeltme eklenmiyor.</span>
+</p>
+<div class="font-label-code-md text-label-code-md bg-surface-container-lowest rounded-lg p-space-md" style="border: 1px solid rgba(255,255,255,0.06);">
+<div class="text-outline uppercase tracking-widest text-label-code-sm mb-space-xs">The folder</div>
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs"><span class="text-primary-container">context/</span><span class="text-outline">→</span><span class="text-on-surface-variant">what stays true</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-secondary">state/tasks.md</span><span class="text-outline">→</span><span class="text-on-surface-variant">what is open, and only that</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-tertiary-fixed-dim">state/log.md</span><span class="text-outline">→</span><span class="text-on-surface-variant">what happened, newest first</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-primary-fixed-dim">briefings/</span><span class="text-outline">→</span><span class="text-on-surface-variant">one file per day</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============================ DESIGN DECISIONS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What it is not allowed to do</span><span data-lang="tr">Neyi yapmasına izin yok</span>
+</h2>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">FOUR DESIGN DECISIONS</span>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-sm reveal" style="border: 1px solid rgba(105,246,185,0.25);">
+<div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-tertiary-fixed-dim text-[22px]">approval</span><h3 class="font-headline-sm text-headline-sm text-tertiary-fixed-dim"><span data-lang="en">An approval gate</span><span data-lang="tr">Onay kapısı</span></h3></div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">It reads and drafts freely. Anything a stranger would notice waits for me: sending a mail, answering a customer, writing to the calendar, pushing a commit, deploying, spending money. It arrives as a draft and I decide. Every time, the tenth time that day included.</span>
+<span data-lang="tr">Okumak ve taslak hazırlamak serbest. Bir yabancının fark edeceği her şey beni bekliyor: mail göndermek, müşteriye cevap yazmak, takvime yazmak, commit göndermek, yayına almak, para harcamak. Taslak olarak önüme geliyor, kararı ben veriyorum. Her seferinde, o günün onuncusunda da.</span>
+</p>
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+<span data-lang="en">The reason is practical. One of my products runs during restaurant shifts and the other is on the app stores. Those actions have no undo button.</span>
+<span data-lang="tr">Sebebi pratik. Ürünlerimden biri restoranlarda vardiya sırasında çalışıyor, diğeri uygulama mağazalarında. Bu işlerin geri alma tuşu yok.</span>
+</p>
+</div>
+
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-sm reveal" style="border: 1px solid rgba(0,245,255,0.25);">
+<div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[22px]">pin</span><h3 class="font-headline-sm text-headline-sm text-primary"><span data-lang="en">A one-time code for every PC action</span><span data-lang="tr">Her bilgisayar eylemi için tek kullanımlık kod</span></h3></div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The assistant can be asked to do things on my computer from a chat app. That is a remote control, so each action has to be confirmed with a code from the authenticator on my phone. A message alone is never enough to make the PC do something.</span>
+<span data-lang="tr">Asistandan bir sohbet uygulaması üzerinden bilgisayarımda iş yapması istenebiliyor. Bu bir uzaktan kumanda, o yüzden her eylemin telefonumdaki doğrulama uygulamasından gelen bir kodla onaylanması gerekiyor. Tek başına bir mesaj bilgisayara bir şey yaptırmaya asla yetmiyor.</span>
+</p>
+</div>
+
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-sm reveal" style="border: 1px solid rgba(208,188,255,0.25);">
+<div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[22px]">wifi_off</span><h3 class="font-headline-sm text-headline-sm text-secondary"><span data-lang="en">The scheduled briefing cannot reach the network</span><span data-lang="tr">Zamanlanmış brifing ağa çıkamıyor</span></h3></div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">A run that starts on a timer has nobody to ask for permission. So it gets fewer permissions and not more: it may read, search and write files, and that is all. No shell, no network, no connectors. Whatever it concludes, it has no way to send anything out.</span>
+<span data-lang="tr">Zamanlayıcıyla başlayan bir çalıştırmanın izin isteyeceği kimse yok. Bu yüzden daha fazla değil daha az yetki alıyor: okuyabilir, arayabilir ve dosya yazabilir, o kadar. Kabuk yok, ağ yok, bağlayıcı yok. Ne sonuca varırsa varsın, dışarıya bir şey gönderme yolu yok.</span>
+</p>
+</div>
+
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-sm reveal" style="border: 1px solid rgba(255,255,255,0.12);">
+<div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-on-surface text-[22px]">shield_lock</span><h3 class="font-headline-sm text-headline-sm text-on-surface"><span data-lang="en">The dashboard refuses to start in the open</span><span data-lang="tr">Panel açıkta çalışmayı reddediyor</span></h3></div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">It holds calendar and task data. On my laptop it listens on the local address only. Told to listen anywhere else, it exits unless an identity check is configured in front of it, and it then verifies that identity again on every request. The secret it uses to reach the brain stays on the server and never goes to the browser.</span>
+<span data-lang="tr">İçinde takvim ve görev verisi var. Dizüstünde yalnızca yerel adresi dinliyor. Başka bir adresi dinlemesi istenirse, önünde bir kimlik denetimi ayarlı değilse kapanıyor, ayarlıysa o kimliği her istekte yeniden doğruluyor. Beyne ulaşmak için kullandığı gizli anahtar sunucuda kalıyor, tarayıcıya hiç gitmiyor.</span>
+</p>
+</div>
+</div>
+</section>
+
+<!-- NEXT -->
+
+</div>
