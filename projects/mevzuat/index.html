@@ -133,11 +133,11 @@
 
 <!-- ============================ HERO ============================ -->
 <section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
-<img alt="Left: the same regulation text cut into 721-character windows and into article chunks, with the evidence sentence split by a window boundary. Right: evidence R@5 for BM25 and e5, windows against articles" class="w-full h-auto" data-alt-en="Left: the same regulation text cut into 721-character windows and into article chunks, with the evidence sentence split by a window boundary. Right: evidence R@5 for BM25 and e5, windows against articles" data-alt-tr="Solda: aynı yönetmelik metni 721 karakterlik pencerelere ve madde parçalarına bölünmüş, kanıt cümlesi bir pencere sınırında ikiye ayrılıyor. Sağda: BM25 ve e5 için kanıt R@5, pencereye karşı madde" loading="lazy" src="/assets/img/mevzuat-card.png"/>
+<img alt="The demo answering 'Erasmus hibesi nasıl ödenir': an answer citing source [1], and source [1] listed as the Erasmus directive, article 6, pages 2 to 4, used in the answer" class="w-full h-auto" data-alt-en="The demo answering 'Erasmus hibesi nasıl ödenir': an answer citing source [1], and source [1] listed as the Erasmus directive, article 6, pages 2 to 4, used in the answer" data-alt-tr="Demo 'Erasmus hibesi nasıl ödenir' sorusunu cevaplıyor: [1] numaralı kaynağa atıf yapan bir cevap, [1] de Erasmus yönergesi, Madde 6, sayfa 2-4, cevapta kullanıldı" loading="lazy" src="/assets/img/mevzuat-card.png"/>
 <div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
-<span data-lang="en">Left: the same text cut two ways. A 721-character window ends wherever the count runs out, often inside an article and sometimes inside the sentence that answers the question. Right: how often the whole evidence sentence is among the top five results, on the 106 test questions whose evidence sits in article-structured PDFs.</span>
-<span data-lang="tr">Solda: aynı metin iki şekilde bölünmüş. 721 karakterlik pencere, sayı nerede biterse orada bitiyor. Bu çoğu zaman bir maddenin, bazen de cevabı veren cümlenin ortası. Sağda: kanıt cümlesinin tamamının ilk beş sonuçta yer alma oranı, kanıtı madde düzenindeki PDF'lerde olan 106 test sorusunda.</span>
+<span data-lang="en">The demo on a laptop CPU. The search runs live with e5 over the whole knowledge base. This is one of the development questions, so the answer is the one Qwen3-8B generated in advance, and it cites source [1]: the Erasmus directive, article 6, pages 2 to 4.</span>
+<span data-lang="tr">Demo, dizüstü bilgisayarın işlemcisinde. Arama e5 ile bütün bilgi tabanında canlı yapılıyor. Bu bir geliştirme sorusu, bu yüzden cevap Qwen3-8B'nin önceden ürettiği cevap. Dayandığı kaynak [1]: Erasmus yönergesi, Madde 6, sayfa 2-4.</span>
 </p>
 </div>
 </section>
@@ -158,6 +158,13 @@
 <span data-lang="tr">Bulundu demek, yönetmelikten birebir alınmış kanıt cümlesinin getirilen parçaların içinde tamamen yer alması. Bu tanım metnin nasıl bölündüğüne bağlı değil. Ekip 150 test sorusunu elle yazdı. Set, hiçbir yöntem ona dokunmadan önce sha256 özetiyle donduruldu. Her analiz önce geliştirme sorularında yazıldı, sonra test setinde bir kez çalıştırıldı.</span>
 </p>
 </div>
+<figure class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<img alt="Left: the same regulation text cut into 721-character windows and into article chunks, with the evidence sentence split by a window boundary. Right: evidence R@5 for BM25 and e5, windows against articles" class="w-full h-auto" data-alt-en="Left: the same regulation text cut into 721-character windows and into article chunks, with the evidence sentence split by a window boundary. Right: evidence R@5 for BM25 and e5, windows against articles" data-alt-tr="Solda: aynı yönetmelik metni 721 karakterlik pencerelere ve madde parçalarına bölünmüş, kanıt cümlesi bir pencere sınırında ikiye ayrılıyor. Sağda: BM25 ve e5 için kanıt R@5, pencereye karşı madde" loading="lazy" src="/assets/img/mevzuat-cut.png"/>
+<figcaption class="p-space-md bg-surface-container-low/60 font-body-sm text-body-sm text-outline leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<span data-lang="en">Left: the same text cut two ways. A 721-character window ends wherever the count runs out, often inside an article and sometimes inside the sentence that answers the question. Right: how often the whole evidence sentence is among the top five results, on the 106 test questions whose evidence sits in article-structured PDFs.</span>
+<span data-lang="tr">Solda: aynı metin iki şekilde bölünmüş. 721 karakterlik pencere, sayı nerede biterse orada bitiyor. Bu çoğu zaman bir maddenin, bazen de cevabı veren cümlenin ortası. Sağda: kanıt cümlesinin tamamının ilk beş sonuçta yer alma oranı, kanıtı madde düzenindeki PDF'lerde olan 106 test sorusunda.</span>
+</figcaption>
+</figure>
 <div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
 <div class="overflow-x-auto">
 <table class="w-full font-body-md text-body-md min-w-[640px]">

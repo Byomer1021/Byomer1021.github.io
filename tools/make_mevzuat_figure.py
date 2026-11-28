@@ -1,8 +1,10 @@
-"""Render the mevzuat-rag card and hero image.
+"""Render the mevzuat-rag chunking figure.
 
-    python tools/make_mevzuat_card.py [path/to/mevzuat-rag]
+    python tools/make_mevzuat_figure.py [path/to/mevzuat-rag]
 
-Writes assets/img/mevzuat-card.png at 1600x900. Left: the same regulation
+Writes assets/img/mevzuat-cut.png at 1600x900, the figure in the results
+section of /projects/mevzuat/. (The card and hero are a screenshot of the
+demo, assets/img/mevzuat-card.png.) Left: the same regulation
 text cut two ways, by article and by 721-character window. Right: how often
 each cut brings the evidence sentence into the top five, on the frozen test
 set.
@@ -20,7 +22,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "img" / "mevzuat-card.png"
+OUT = ROOT / "assets" / "img" / "mevzuat-cut.png"
 REPO = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "mevzuat-rag"
 
 W, H = 1600, 900
