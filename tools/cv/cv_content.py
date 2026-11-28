@@ -256,6 +256,7 @@ OPEN_SOURCE = [
             "experiment pipeline and the Streamlit demo that cites article and page.",
         ],
         "stack": "Python · BM25 · multilingual-e5 · Qwen3 · Streamlit",
+        "demo": "https://huggingface.co/spaces/byomer1021/mevzuat-rag",
         # Added 2026-11-29. In the three-page PDF only: with a sixth entry the
         # one-page CV runs to two. To put it there, swap it with one of the
         # others by moving this text into "short" and setting theirs to None:
