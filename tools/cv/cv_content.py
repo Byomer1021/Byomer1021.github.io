@@ -221,6 +221,7 @@ OPEN_SOURCE = [
             "0.770 under strict one-to-one matching.",
         ],
         "stack": "Python · OpenCV · scikit-image · NetworkX",
+        "demo": "https://huggingface.co/spaces/byomer1021/floorplan-parser",
         # Off the one-page CV since 2026-10-22: ada-llm-gnn took its place, and two
         # floor-plan projects on one page read as one.
         "short": None,

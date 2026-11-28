@@ -13,12 +13,16 @@
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">A raster floor plan goes in; walls, doors, windows, rooms and the graph of which rooms connect through which doors come out. Thresholding, morphology, Hough lines, template matching and a watershed — no neural network anywhere. An Image Processing course project, measured on a held-out test split exactly once.</span>
-<span data-lang="tr">Bir raster kat planı girer; duvarlar, kapılar, pencereler, odalar ve hangi odanın hangi kapıdan hangisine açıldığını gösteren graf çıkar. Eşikleme, morfoloji, Hough doğruları, şablon eşleme ve watershed — hiçbir yerde sinir ağı yok. Görüntü İşleme dersi projesi; ayrılmış test kümesinde tam bir kez ölçüldü.</span>
+<span data-lang="en">A raster floor plan goes in; walls, doors, windows, rooms and the graph of which rooms connect through which doors come out. Thresholding, morphology, Hough lines, template matching and a watershed — no neural network anywhere. An Image Processing course project, measured on a held-out test split exactly once. Since November it also takes a phone photo of a printed plan: the paper is found and rectified first.</span>
+<span data-lang="tr">Bir raster kat planı girer; duvarlar, kapılar, pencereler, odalar ve hangi odanın hangi kapıdan hangisine açıldığını gösteren graf çıkar. Eşikleme, morfoloji, Hough doğruları, şablon eşleme ve watershed — hiçbir yerde sinir ağı yok. Görüntü İşleme dersi projesi; ayrılmış test kümesinde tam bir kez ölçüldü. Kasımdan beri basılı bir planın telefon fotoğrafını da alıyor: önce kâğıt bulunup düzeltiliyor.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
-<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-primary text-on-primary font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-white transition-colors" href="https://github.com/Byomer1021/floorplan-parser" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.2);" target="_blank">
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-primary text-on-primary font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-white transition-colors" href="https://huggingface.co/spaces/byomer1021/floorplan-parser" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.2);" target="_blank">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span data-lang="en">TRY THE DEMO</span><span data-lang="tr">DEMOYU DENE</span>
+</a>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-on-surface-variant font-label-code-sm text-label-code-sm tracking-wider uppercase hover:text-primary transition-colors" href="https://github.com/Byomer1021/floorplan-parser" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <span class="material-symbols-outlined text-[16px]">code</span>
 <span data-lang="en">SOURCE CODE</span><span data-lang="tr">KAYNAK KOD</span>
 </a>
@@ -193,8 +197,8 @@
 <span data-lang="tr">Başka taramalar, başka ölçekler</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Every threshold is in pixels and was set at CVC-FP's resolution. Nothing was run on plans from another source, so there is no number for them; rescaling by the measured wall thickness is the obvious next step.</span>
-<span data-lang="tr">Her eşik piksel cinsinden ve CVC-FP'nin çözünürlüğünde ayarlandı. Başka kaynaktan planlarda hiçbir şey çalıştırılmadı, dolayısıyla onlar için sayı yok; ölçülen duvar kalınlığına göre ölçekleme bariz sonraki adım.</span>
+<span data-lang="en">Every threshold is in pixels and was set at CVC-FP's resolution. A scale layer now estimates the drawing scale from wall thickness and checks it against door size, but it was tested only on CVC-FP plans resized synthetically. Plans from another source and real phone photos have no number yet.</span>
+<span data-lang="tr">Her eşik piksel cinsinden ve CVC-FP'nin çözünürlüğünde ayarlandı. Artık bir ölçek katmanı çizim ölçeğini duvar kalınlığından kestirip kapı boyuyla sınıyor, ama yalnız yapay olarak büyütülüp küçültülmüş CVC-FP planlarında denendi. Başka kaynaktan planlar ve gerçek telefon fotoğrafları için henüz sayı yok.</span>
 </p>
 </div>
 
@@ -247,12 +251,12 @@
 </span>
 </a>
 
-<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/floorplan-parser/blob/main/scripts/demo.py" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://huggingface.co/spaces/byomer1021/floorplan-parser" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <span class="material-symbols-outlined text-[20px] text-secondary">play_circle</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">demo.py</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Hugging Face Space</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">One command: a plan in, the layered result, the graph as JSON and a side-by-side view with the ground truth out, in about seven seconds on a CPU.</span>
-<span data-lang="tr">Tek komut: bir plan girer; katmanlı sonuç, JSON olarak graf ve cevapla yan yana görüntü çıkar; işlemcide yaklaşık yedi saniyede.</span>
+<span data-lang="en">The live demo. Upload a phone photo of a printed plan, or a scan. The paper is found and rectified, the drawing scale is checked, then the layered result, the room graph and the JSON come out. A built-in sample photo works without a camera. About ten seconds on the server's CPU. Photo results are measured on synthetic photos only so far.</span>
+<span data-lang="tr">Canlı demo. Basılı bir planın telefon fotoğrafını ya da bir taramayı yükle. Kâğıt bulunup düzeltiliyor, çizim ölçeği sınanıyor, sonra katmanlı sonuç, oda grafı ve JSON geliyor. Kamera olmadan denemek için hazır bir örnek fotoğraf var. Sunucunun işlemcisinde yaklaşık on saniye. Fotoğraf sonuçları şimdilik yalnız sentetik fotoğraflarda ölçüldü.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>
