@@ -9,7 +9,7 @@
 [ 03 // METHOD ]
 </span>
 <span class="text-outline hidden sm:inline">|</span>
-<span class="text-on-surface-variant tracking-wider uppercase hidden sm:inline">ACROSS ALL EIGHT OPEN PROJECTS</span>
+<span class="text-on-surface-variant tracking-wider uppercase hidden sm:inline">ACROSS ALL NINE OPEN PROJECTS</span>
 </div>
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-on-surface tracking-tight max-w-3xl">
 <span data-lang="en">How I work, and what it cost to learn</span>
@@ -158,6 +158,12 @@
 <td class="p-space-md text-outline">Message passing along door edges can tell whether a room is reachable</td>
 <td class="p-space-md"><span class="text-on-surface-variant">crossable small room, wrong:</span> <span class="text-error">28 / 40</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">4 / 40</span></td>
 <td class="p-space-md text-on-surface-variant">Whether a room too small to turn in can be crossed depends on the walls of two of its doors at once, which one door edge never sees. The route agent moved to a transit graph whose edge crosses a room and carries both walls.</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-on-surface font-medium whitespace-nowrap">mevzuat-rag</td>
+<td class="p-space-md text-outline">The smaller model is the safer choice, because it says "I don't know" more often</td>
+<td class="p-space-md"><span class="text-on-surface-variant">answer score, 43 questions:</span> <span class="text-error">0.535</span> <span class="text-outline">4B</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">0.686</span> <span class="text-outline">8B</span></td>
+<td class="p-space-md text-on-surface-variant">The first reading counted only refusals. Scored blind by hand, the 4B model also declined questions it could answer, and with the evidence in hand it was fully right in 10 of 20 against 17. The demo moved to the 8B model.</td>
 </tr>
 </tbody>
 </table>

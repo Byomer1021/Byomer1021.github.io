@@ -24,7 +24,7 @@ SUMMARY = (
     "interest in backend systems and artificial intelligence. I build across the stack — "
     ".NET and Node.js backends, React Native and Flutter clients, and applied "
     "computer-vision and graph pipelines in Python. Creator and lead developer of two "
-    "shipped products, and eight open-source projects published with the measurements "
+    "shipped products, and nine open-source projects published with the measurements "
     "that say where each one breaks."
 )
 
@@ -242,6 +242,27 @@ OPEN_SOURCE = [
         # (one page).
         "short": "Wheelchair accessibility of IFC buildings with LLM-generated data and GNN "
                  "agents; verdict macro F1 0.938 on unseen buildings.",
+    },
+    {
+        "name": "mevzuat-rag",
+        "url": "https://github.com/Byomer1021/mevzuat-rag",
+        "tagline": "Turkish question answering over university regulations (team of four, NLP course)",
+        "bullets": [
+            "Controlled test of article chunks against the same number of 721-character "
+            "windows on a hand-written test set frozen before the run: evidence R@5 "
+            "0.274 to 0.377 with BM25 and 0.429 to 0.618 with multilingual-e5, both 95% "
+            "intervals above zero.",
+            "Built the knowledge base (114 sources, 5,537 chunks), the chunking, the "
+            "experiment pipeline and the Streamlit demo that cites article and page.",
+        ],
+        "stack": "Python · BM25 · multilingual-e5 · Qwen3 · Streamlit",
+        # Added 2026-11-29. In the three-page PDF only: with a sixth entry the
+        # one-page CV runs to two. To put it there, swap it with one of the
+        # others by moving this text into "short" and setting theirs to None:
+        # "Turkish QA over university regulations, team of four: article chunks
+        # beat equal-count windows on a frozen test set, evidence R@5 0.429 to
+        # 0.618 (e5)."
+        "short": None,
     },
 ]
 

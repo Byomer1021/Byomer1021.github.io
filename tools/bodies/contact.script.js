@@ -18,7 +18,7 @@
         'Available commands:',
         '  whoami      who I am, in one paragraph',
         '  contact     email and profile links',
-        '  projects    the eight open-source projects',
+        '  projects    the nine open-source projects',
         '  private     the products behind closed repositories',
         '  stack       languages, frameworks, tools',
         '  education   university and school',
@@ -31,7 +31,7 @@
         'Kullanılabilir komutlar:',
         '  whoami      kim olduğum, tek paragrafta',
         '  contact     e-posta ve profil linkleri',
-        '  projects    sekiz açık kaynak proje',
+        '  projects    dokuz açık kaynak proje',
         '  private     kapalı repolardaki ürünler',
         '  stack       diller, frameworkler, araçlar',
         '  education   üniversite ve lise',
@@ -46,14 +46,14 @@
         'Ömer Can Atlı — final-year Computer Engineering student at Gebze',
         'Technical University (expected 2027). I build backend systems, applied',
         'machine-learning pipelines, and the web and mobile apps on top of them.',
-        'Eight public repositories, each published with the measurements that say',
+        'Nine public repositories, each published with the measurements that say',
         'where it breaks. Two products with real users behind private repositories.'
       ],
       tr: [
         'Ömer Can Atlı — Gebze Teknik Üniversitesi Bilgisayar Mühendisliği son',
         'sınıf öğrencisi (beklenen mezuniyet 2027). Backend sistemler, uygulamalı',
         "makine öğrenmesi pipeline'ları ve bunların üzerindeki web ve mobil",
-        'uygulamaları geliştiriyorum. Sekiz açık repo, her biri nerede kırıldığını',
+        'uygulamaları geliştiriyorum. Dokuz açık repo, her biri nerede kırıldığını',
         'söyleyen ölçümlerle yayımlanmış. Kapalı repolarda gerçek kullanıcılı iki ürün.'
       ]
     },
@@ -99,6 +99,8 @@
         '                           no learned models · test door F1 0.904, wall IoU 0.913',
         'ada-llm-gnn                IFC buildings checked for wheelchair access (ADA)',
         '                           LLM-generated data, GNN agents · verdict macro F1 0.938',
+        'mevzuat-rag                Turkish QA over GTÜ regulations (team of four)',
+        '                           article chunks vs windows · e5 evidence R@5 0.429 -> 0.618',
         '',
         'Full write-ups: /projects/'
       ],
@@ -119,6 +121,8 @@
         '                           öğrenilmiş model yok · testte kapı F1 0.904, duvar IoU 0.913',
         'ada-llm-gnn                IFC binalarda tekerlekli sandalye erişimi (ADA)',
         '                           LLM ile üretilmiş veri, GNN ajanları · karar macro F1 0.938',
+        'mevzuat-rag                GTÜ yönetmeliklerinde Türkçe soru-cevap (4 kişilik ekip)',
+        '                           madde parçası vs pencere · e5 kanıt R@5 0.429 -> 0.618',
         '',
         'Ayrıntılar: /projects/'
       ]
