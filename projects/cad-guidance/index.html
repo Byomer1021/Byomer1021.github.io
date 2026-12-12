@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>cad-guidance-plugin — Ömer Can Atlı</title>
+<meta name="description" content="A FreeCAD assistant for architecture students: a rule checker finds what breaks the course rubric and a small offline model explains each error. Graduation project, team of four, in progress."/>
+<link href="https://omercanatli.com/projects/cad-guidance/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="https://omercanatli.com/projects/cad-guidance/" property="og:url"/>
+<meta content="cad-guidance-plugin — Ömer Can Atlı" property="og:title"/>
+<meta content="A FreeCAD assistant for architecture students: a rule checker finds what breaks the course rubric and a small offline model explains each error. Graduation project, team of four, in progress." property="og:description"/>
+<meta content="https://omercanatli.com/assets/img/og-card.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Ömer Can Atlı" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="cad-guidance-plugin — Ömer Can Atlı" name="twitter:title"/>
+<meta content="A FreeCAD assistant for architecture students: a rule checker finds what breaks the course rubric and a small offline model explains each error. Graduation project, team of four, in progress." name="twitter:description"/>
+<meta content="https://omercanatli.com/assets/img/og-card.jpg" name="twitter:image"/>
+<meta content="#0e0e12" name="theme-color"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.ico" rel="alternate icon" sizes="16x16 32x32 48x48"/>
+<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="/assets/css/base.css" rel="stylesheet"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/assets/js/tw-config.js"></script>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
+<canvas aria-hidden="true" id="bg-canvas"></canvas>
+
+<header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop flex items-center justify-between gap-space-md">
+<a class="flex items-center gap-space-xs group shrink-0" href="/">
+<span class="w-2 h-2 rounded-full bg-primary-container group-hover:scale-125 transition-transform shadow-[0_0_8px_#00f5ff]"></span>
+<span class="font-label-code-md text-label-code-md tracking-wider text-primary font-bold uppercase">OCA.DEV</span>
+<span class="font-label-code-sm text-label-code-sm text-outline hidden sm:inline-block tracking-widest uppercase">// SOFTWARE &amp; AI</span>
+</a>
+<nav class="hidden xl:flex items-center gap-space-xs p-space-3xs bg-surface-container-low/70 rounded-full shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="index" href="/">01 // ABOUT</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="projects" href="/projects/">02 // PROJECTS</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="method" href="/method/">03 // METHOD</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="cv" href="/cv/">04 // CV</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="contact" href="/contact/">05 // TERMINAL</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-3xs p-space-3xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
+<button class="px-space-xs py-space-3xs rounded-full font-label-code-sm text-label-code-sm tracking-widest uppercase text-outline transition-colors" data-lang-btn="en" type="button">EN</button>
+<button class="px-space-xs py-space-3xs rounded-full font-label-code-sm text-label-code-sm tracking-widest uppercase text-outline transition-colors" data-lang-btn="tr" type="button">TR</button>
+</div>
+<div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary-fixed-dim"></span></span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">GTU • CLASS OF 2027</span>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="xl:hidden w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center" id="nav-toggle" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">menu</span>
+</button>
+</div>
+</div>
+<div class="xl:hidden bg-surface-container-lowest/95 backdrop-blur-xl px-gutter-mobile pb-space-md flex flex-col gap-space-2xs" hidden id="nav-drawer" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="index" href="/">01 // ABOUT</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="projects" href="/projects/">02 // PROJECTS</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="method" href="/method/">03 // METHOD</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="cv" href="/cv/">04 // CV</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="contact" href="/contact/">05 // TERMINAL</a>
+</div>
+</header>
+
+<main class="w-full pt-16 bg-surface-container-lowest flex-1">
+<div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-2xl flex flex-col gap-space-3xl">
+
+<!-- ============================ HEADER ============================ -->
+<header class="flex flex-col gap-space-md">
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase w-fit" href="/projects/">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span data-lang="en">ALL PROJECTS</span><span data-lang="tr">TÜM PROJELER</span>
+</a>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-secondary tracking-tight">cad-guidance-plugin</h1>
+<span class="font-label-code-sm text-label-code-sm text-secondary tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(208,188,255,0.35);">GRADUATION PROJECT · IN PROGRESS</span>
+</div>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">An assistant inside FreeCAD for architecture students drawing their plans. A rule checker reads the drawing and lists what breaks the course rubric. A small language model running on the student's own laptop then explains each error and how to fix it. The model never sees the drawing, only the checker's report, so every sentence it writes goes back to something the checker measured.</span>
+<span data-lang="tr">Planını çizen mimarlık öğrencisi için FreeCAD'in içinde çalışan bir asistan. Bir kural denetleyicisi çizimi okuyup dersin rubriğine uymayan yerleri listeliyor. Öğrencinin kendi bilgisayarında çalışan küçük bir dil modeli de her hatayı ve nasıl düzeltileceğini anlatıyor. Model çizimi hiç görmüyor, yalnız denetleyicinin raporunu görüyor. Bu yüzden yazdığı her cümle denetleyicinin ölçtüğü bir şeye dayanıyor.</span>
+</p>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">A four-person graduation project at GTÜ (CSE 495-496), still in progress. My part: the rule checker, the data pipeline over five years of anonymised student drawings, the synthetic drawing generators, 11,105 of the 21,594 teacher-labelled training examples and the chatbot training data. The FreeCAD plugin, the fine-tuning, the 4-bit model and its evaluation are my teammates' work. The model results on this page come from their measurements.</span>
+<span data-lang="tr">GTÜ'de dört kişilik bir bitirme projesi (CSE 495-496), hâlâ sürüyor. Benim kısmım: kural denetleyicisi, beş yıllık öğrenci çizimlerini anonimleştiren veri hattı, sentetik çizim üreticileri, 21.594 öğretmen etiketli eğitim örneğinin 11.105'i ve sohbet eğitim verisi. FreeCAD eklentisi, ince ayar, 4 bitlik model ve değerlendirmesi ekip arkadaşlarımın işi. Bu sayfadaki model sonuçları onların ölçümlerinden.</span>
+</p>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-outline font-label-code-sm text-label-code-sm tracking-wider uppercase" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span data-lang="en">PRIVATE REPOSITORY</span><span data-lang="tr">ÖZEL REPO</span>
+</span>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-secondary">67.7% → 0</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">faulty feedback, untuned model → fine-tuned (0 of 1,094 test answers)</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">hatalı geri bildirim, ince ayarsız → ince ayarlı (1.094 test cevabının 0'ı)</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">39 → 70</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">similarity to the teacher's answers (chrF), same 300 reports</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">öğretmenin cevaplarına benzerlik (chrF), aynı 300 rapor</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary">1.29 GB</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">4-bit model file, runs offline on the student's laptop</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">4 bitlik model dosyası, öğrencinin bilgisayarında internetsiz çalışıyor</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">16,571</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">checker reports from real, edited and generated drawings</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">gerçek, düzenlenmiş ve üretilmiş çizimlerden denetleyici raporu</span>
+</div>
+</div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<img alt="FreeCAD with the plugin panel open on a demo floor plan: the walls are selected in green and a card titled 'Duvar çizgisi kalın değil' explains that the walls are no thicker than the other lines and how to fix it" class="w-full h-auto" data-alt-en="FreeCAD with the plugin panel open on a demo floor plan: the walls are selected in green and a card titled 'Duvar çizgisi kalın değil' explains that the walls are no thicker than the other lines and how to fix it" data-alt-tr="FreeCAD'de demo kat planı ve açık eklenti paneli: duvarlar yeşil seçili, 'Duvar çizgisi kalın değil' başlıklı kart duvarların öteki çizgilerden kalın olmadığını ve nasıl düzeltileceğini anlatıyor" loading="lazy" src="/assets/img/cad-panel.png"/>
+<div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
+<span data-lang="en">The plugin in FreeCAD 1.1, on a synthetic demo plan with no student data. The walls were drawn as thin as the furniture. The card names the rule, the fine-tuned model explains why it matters and what to change, and clicking the card selects the walls it is about. The 0.25 mm in the text is the median wall thickness from the checker's report.</span>
+<span data-lang="tr">Eklenti FreeCAD 1.1'de, öğrenci verisi içermeyen sentetik bir demo planında. Duvarlar eşyalar kadar ince çizilmiş. Kart kuralın adını veriyor, ince ayarlı model neden önemli olduğunu ve neyin değişeceğini anlatıyor. Karta tıklayınca sözü edilen duvarlar seçiliyor. Metindeki 0.25 mm, denetleyici raporundaki ortanca duvar kalınlığı.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ CHECKER ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The checker decides, the model explains</span>
+<span data-lang="tr">Denetleyici karar veriyor, model anlatıyor</span>
+</h2>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The checker works on lines, layers, text and fills. For architecture it applies 17 rules based on the instructor's grading form: scale, title, room names, hatching, wall thickness, door swings, the outer dimension chain and sheet layout. A wider profile adds rules for the plugin, and machine drawings get 21 rules taken from ISO 128, 129, 5455, 5456, 7200 and 3098. It runs in two modes. While the student draws, only the rules that make sense mid-drawing fire. At submission everything is checked.</span>
+<span data-lang="tr">Denetleyici çizgi, katman, yazı ve dolgu üzerinde çalışıyor. Mimarlıkta hocanın puanlama formuna dayanan 17 kuralı uyguluyor: ölçek, başlık, mahal adları, tarama, duvar kalınlığı, kapı açılımı, dış ölçü zinciri ve pafta düzeni. Genişletilmiş profil eklenti için ek kurallar getiriyor, makine çizimleri için de ISO 128, 129, 5455, 5456, 7200 ve 3098'den alınmış 21 kural var. İki kipte çalışıyor. Öğrenci çizerken yalnız çizimin ortasında anlamı olan kurallar çalışıyor. Teslimde her şeye bakılıyor.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The report it writes is the model's whole prompt: the errors, the measured values behind them and the items the checker could not check. The answer always has the same shape, an overall comment, one item per error with a concrete fix, and a "could not be checked" line. Before anything reaches the student, an automatic check looks for skipped or invented rules, numbers that are not in the report and grade talk. If the answer fails, the student gets the checker's own template text instead.</span>
+<span data-lang="tr">Yazdığı rapor modelin girdisinin tamamı: hatalar, arkalarındaki ölçülmüş değerler ve denetlenemeyen konular. Cevabın biçimi hep aynı: genel bir değerlendirme, her hata için somut düzeltmesiyle bir madde ve bir "kontrol edilemeyenler" satırı. Öğrenciye bir şey gitmeden önce otomatik bir kontrol atlanan ya da uydurulan kurala, raporda olmayan sayıya ve not konuşmasına bakıyor. Cevap geçemezse öğrenci onun yerine denetleyicinin kendi şablon metnini görüyor.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The rule decisions were checked by eye on 30 student drawings. Room names and scale agreed 29 of 29, hatching and single line weight 30 of 30, door swings 27 of 29 and the outer dimension chain 17 of 17. The rules were corrected while looking at those same 30, so these numbers are optimistic. The weakest is "drawing too small for the sheet" at 17 of 30, because the threshold in the form can be read more than one way.</span>
+<span data-lang="tr">Kural kararları 30 öğrenci çiziminde gözle karşılaştırıldı. Mahal adı ve ölçek 29'da 29, tarama ve tek çizgi kalınlığı 30'da 30, kapı açılımı 29'da 27, dış ölçü zinciri 17'de 17 uyuştu. Kurallar bu 30 çizime bakılarak düzeltildiği için bu sayılar iyimser. En zayıfı 30'da 17 ile "çizim paftanın küçük bir kısmını kaplıyor", çünkü formdaki eşik birden fazla şekilde okunabiliyor.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ DATA ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Where the training data comes from</span>
+<span data-lang="tr">Eğitim verisi nereden geliyor</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">Real student drawings are few, and nobody had labelled them for this. So the data is built in three layers, each run through the same checker. A large teacher model then wrote an explanation for each report, and every explanation had to pass the same automatic check the plugin uses.</span>
+<span data-lang="tr">Gerçek öğrenci çizimi az ve kimse onları bu iş için etiketlememişti. Bu yüzden veri üç katmanda kuruldu ve her katman aynı denetleyiciden geçti. Ardından büyük bir öğretmen model her rapor için bir açıklama yazdı. Her açıklama, eklentinin kullandığı otomatik kontrolden geçmek zorundaydı.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">source</span><span data-lang="tr">kaynak</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">what it is</span><span data-lang="tr">ne</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">reports</span><span data-lang="tr">rapor</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-body-md text-body-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md"><span data-lang="en">real</span><span data-lang="tr">gerçek</span></td>
+<td class="p-space-md"><span data-lang="en">Five years of course submissions. Student names were replaced with keyed pseudonyms before anything else touched the files.</span><span data-lang="tr">Dersin beş yıllık teslimleri. Öğrenci adları, dosyalara başka hiçbir şey dokunmadan önce anahtarlı takma kimliklerle değiştirildi.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">521</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md"><span data-lang="en">edited</span><span data-lang="tr">düzenlenmiş</span></td>
+<td class="p-space-md"><span data-lang="en">A real drawing with one error put in on purpose, such as deleting the room names or thinning the walls. The checker has to find exactly that error.</span><span data-lang="tr">Bilerek tek bir hata eklenmiş gerçek çizim, örneğin mahal adları silinmiş ya da duvarlar inceltilmiş. Denetleyici tam o hatayı bulmak zorunda.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">1,156</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md"><span data-lang="en">generated</span><span data-lang="tr">üretilmiş</span></td>
+<td class="p-space-md"><span data-lang="en">Two procedural generators, one for floor plans and one for machine parts, draw sheets with zero to three known errors, finished or stopped at an earlier stage of drawing.</span><span data-lang="tr">Biri kat planı, biri makine parçası için iki yordamsal üretici, sıfır ile üç arası bilinen hata içeren paftalar çiziyor. Paftalar ya bitmiş ya da çizimin daha erken bir aşamasında kalmış hâlde.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">14,894</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">From these, Claude Sonnet wrote 9,983 kept explanations through the Batch API and Claude Code agents wrote 1,122 more. A teammate's run added 10,489 on simulated reports, for 21,594 in total. The same pipeline produced 2,000 chatbot dialogues for the next training round, with 150 held-out dialogues built only from test drawings the model has never seen.</span>
+<span data-lang="tr">Bunlardan Claude Sonnet, Batch API ile 9.983 açıklama yazdı ve hepsi kontrolden geçti. Claude Code ajanları 1.122 açıklama daha yazdı. Bir ekip arkadaşının üretimi benzetim raporları üzerinde 10.489 tane ekledi, toplam 21.594. Aynı hat bir sonraki eğitim için 2.000 sohbet diyaloğu da üretti. Bunlara ek olarak, yalnız modelin hiç görmediği test çizimlerinden kurulan 150 diyalog ayrıca saklandı.</span>
+</p>
+</section>
+
+<!-- ============================ RESULTS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What fine-tuning changed</span>
+<span data-lang="tr">İnce ayar neyi değiştirdi</span>
+</h2>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">measure</span><span data-lang="tr">ölçüt</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">untuned</span><span data-lang="tr">ince ayarsız</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">fine-tuned</span><span data-lang="tr">ince ayarlı</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">faulty feedback, 300 test reports</span><span data-lang="tr">hatalı geri bildirim, 300 test raporu</span></td>
+<td class="p-space-md text-right">67.7%</td><td class="p-space-md text-right text-primary">0%</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">faulty feedback, all 1,094 test answers</span><span data-lang="tr">hatalı geri bildirim, 1.094 test cevabının tamamı</span></td>
+<td class="p-space-md text-right">-</td><td class="p-space-md text-right text-primary"><span data-lang="en">0 (95% upper bound 0.35%)</span><span data-lang="tr">0 (%95 üst sınır %0.35)</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">chrF to the teacher, same 300 reports</span><span data-lang="tr">öğretmene chrF, aynı 300 rapor</span></td>
+<td class="p-space-md text-right">39.2</td><td class="p-space-md text-right text-primary">70.0</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">chrF of the 4-bit file, all 1,094 test answers</span><span data-lang="tr">4 bitlik dosyanın chrF'si, 1.094 test cevabının tamamı</span></td>
+<td class="p-space-md text-right">-</td><td class="p-space-md text-right"><span data-lang="en">69.5 (full model 69.7)</span><span data-lang="tr">69.5 (tam model 69.7)</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">time per answer, 4-bit</span><span data-lang="tr">cevap başına süre, 4 bit</span></td>
+<td class="p-space-md text-right">-</td><td class="p-space-md text-right"><span data-lang="en">3.6 s laptop GPU · ~11 s M1 · ~30 s CPU</span><span data-lang="tr">3.6 sn dizüstü GPU · ~11 sn M1 · ~30 sn CPU</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">Qwen3.5-2B with a LoRA adapter, four epochs, about 41 hours on one laptop GPU. Faulty covers, among others, a skipped error, an invented rule, a number that is not in the report, a broken format and grade talk. A template with no language model scores chrF 42.8 on the same reports and also passes the checks, so the model's added value is the explanation and the concrete fix, not the checks themselves.</span>
+<span data-lang="tr">Qwen3.5-2B ve bir LoRA adaptörü, dört tur, tek bir dizüstü GPU'da yaklaşık 41 saat. Hatalı sayılanlar arasında atlanan bir hata, uydurulan bir kural, raporda olmayan bir sayı, bozuk biçim ve not konuşması var. Dil modeli olmayan bir şablon aynı raporlarda chrF 42.8 alıyor ve kontrollerden de geçiyor. Yani modelin kattığı şey kontroller değil, açıklama ve somut düzeltme.</span>
+</p>
+</section>
+
+<!-- ============================ LIMITS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What is not claimed here</span>
+<span data-lang="tr">Burada iddia edilmeyenler</span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT SOLVED</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The rubric score is not the grade</span>
+<span data-lang="tr">Rubrik puanı not değil</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Against the archive grades of 276 drawings the rubric score has an RMSE of 63.6. Always guessing 95 gets 8.4. On 30 drawings, even the team applying the instructor's own deduction table by eye landed 26 points away. Where the archive shows a measurable effect, an error costs 1.5 to 4.7 points, while the table takes up to 100. The grading goal is being redefined with our advisor.</span>
+<span data-lang="tr">276 çizimin arşiv notuna göre rubrik puanının RMSE'si 63.6. Her çizime 95 demek 8.4 alıyor. 30 çizimde, hocanın kendi kesinti tablosunu gözle uygulayan ekip bile ortalama 26 puan uzak kaldı. Arşivde etkisi ölçülebilen hatalar 1.5 ile 4.7 puan kırdırıyor, tablo ise 100'e kadar kırıyor. Puanlama hedefi danışmanımızla yeniden tanımlanıyor.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT MEASURED</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Whether the feedback helps</span>
+<span data-lang="tr">Geri bildirimin işe yarayıp yaramadığı</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The checks tell whether an answer says something wrong, not whether it is useful, and a wrong fix that uses the report's numbers would pass. Instructors have not read the answers yet. Only 24 of the 1,094 test answers come from real student drawings. The rest are edited or generated, like most of the training data.</span>
+<span data-lang="tr">Kontroller bir cevabın yanlış bir şey söyleyip söylemediğini ölçüyor, işe yarayıp yaramadığını değil. Raporun sayılarını kullanan yanlış bir düzeltme de geçer. Hocalar cevapları henüz okumadı. 1.094 test cevabının yalnız 24'ü gerçek öğrenci çiziminden. Gerisi, eğitim verisinin çoğu gibi düzenlenmiş ya da üretilmiş çizimlerden.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT DONE YET</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The chatbot, Windows and CPU speed</span>
+<span data-lang="tr">Sohbet, Windows ve CPU hızı</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The chatbot data is ready, but the model has not been trained on it, so chat is off in the plugin. The installer has only been tried on macOS. Without a GPU an answer takes about 30 seconds, three times the 10-second target.</span>
+<span data-lang="tr">Sohbet verisi hazır ama model henüz onunla eğitilmedi, bu yüzden eklentide sohbet kapalı. Kurulum betiği yalnız macOS'ta denendi. Ekran kartı olmadan bir cevap yaklaşık 30 saniye sürüyor, 10 saniyelik hedefin üç katı.</span>
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- ============================ NEXT ============================ -->
+<nav class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md p-space-lg rounded-xl bg-surface-container-low reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase" href="/projects/">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span data-lang="en">ALL PROJECTS</span><span data-lang="tr">TÜM PROJELER</span>
+</a>
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors tracking-widest uppercase" href="/projects/shorties/">
+<span data-lang="en">NEXT — Shorties</span><span data-lang="tr">SONRAKİ — Shorties</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</nav>
+
+</div>
+</main>
+
+<footer class="w-full bg-surface-container-lowest/90 backdrop-blur-xl py-space-xl" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col sm:flex-row items-center gap-space-md text-center sm:text-left">
+<div class="flex items-center gap-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed-dim">schedule</span>
+<span id="local-clock">--:--:--</span>
+</div>
+<div class="hidden sm:inline-block text-outline-variant font-label-code-sm text-label-code-sm">/</div>
+<div class="flex items-center gap-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">location_on</span>
+<span>MALTEPE, İSTANBUL • TR</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">.NET • SPRING BOOT • PYTORCH • FLUTTER</span>
+</div>
+<button aria-pressed="true" class="flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-low text-primary hover:bg-surface-container-high transition-colors" data-motion-toggle="" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
+<span class="material-symbols-outlined text-[14px]">motion_photos_on</span>
+<span class="font-label-code-sm text-label-code-sm tracking-wider uppercase" data-lang="en">MOTION</span>
+<span class="font-label-code-sm text-label-code-sm tracking-wider uppercase" data-lang="tr">HAREKET</span>
+</button>
+</div>
+<div class="flex items-center gap-space-lg font-label-code-sm text-label-code-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider" href="https://github.com/Byomer1021" rel="noreferrer" target="_blank">GITHUB</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider" href="https://www.linkedin.com/in/%C3%B6mer-can-atli-8a9b491b5/" rel="noreferrer" target="_blank">LINKEDIN</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider" href="/contact/">CONTACT</a>
+</div>
+</div>
+</footer>
+
+<script src="/assets/js/site.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script defer src="/assets/js/bg-three.js"></script>
+</body>
+</html>
