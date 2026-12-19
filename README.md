@@ -10,7 +10,7 @@ Kişisel portfolyo sitesi. Türkçe için sağ üstteki **TR** anahtarına bas.
 | URL | Contents |
 |---|---|
 | `/` | About: profile, education, languages, technical skills, work experience |
-| `/projects/` | Card grid: nine open-source projects, three products and three hobby projects |
+| `/projects/` | Card grid: nine open-source projects, the graduation project, one tool in development, three products and three hobby projects |
 | `/projects/<name>/` | One page per project: figures, measurements, docs and links |
 | `/method/` | Four working rules and the table of measurements that changed a decision |
 | `/cv/` | Full CV, downloadable as PDF |
@@ -70,6 +70,18 @@ cp ../kart-firtinasi/dist/index.html play/kart-firtinasi/index.html
 The dashboard picture on the Jarvis page is the real dashboard running on
 invented data. The real one shows a calendar and open tasks and must never be
 screenshotted for this site.
+
+## dosya-arama
+
+`/projects/dosya-arama/` describes a private tool built for a lawyer. The page and
+its figure use fictional case files and public law text only. Nothing from a real
+case, and nothing that identifies the lawyer, may ever go on this site. The figure:
+
+```bash
+python tools/make_dosya_arama_card.py
+```
+
+When it has a real user, move the card to Products and fix the counts in the text.
 
 ## The PayFlow playground
 

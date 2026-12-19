@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>dosya-arama — Ömer Can Atlı</title>
+<meta name="description" content="Case-file search for a lawyer who uses ChatGPT: documents are indexed on the lawyer's own computer and only the closest passages are sent, with their page numbers. In development."/>
+<link href="https://omercanatli.com/projects/dosya-arama/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="https://omercanatli.com/projects/dosya-arama/" property="og:url"/>
+<meta content="dosya-arama — Ömer Can Atlı" property="og:title"/>
+<meta content="Case-file search for a lawyer who uses ChatGPT: documents are indexed on the lawyer's own computer and only the closest passages are sent, with their page numbers. In development." property="og:description"/>
+<meta content="https://omercanatli.com/assets/img/og-card.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Ömer Can Atlı" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="dosya-arama — Ömer Can Atlı" name="twitter:title"/>
+<meta content="Case-file search for a lawyer who uses ChatGPT: documents are indexed on the lawyer's own computer and only the closest passages are sent, with their page numbers. In development." name="twitter:description"/>
+<meta content="https://omercanatli.com/assets/img/og-card.jpg" name="twitter:image"/>
+<meta content="#0e0e12" name="theme-color"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.ico" rel="alternate icon" sizes="16x16 32x32 48x48"/>
+<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="/assets/css/base.css" rel="stylesheet"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/assets/js/tw-config.js"></script>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
+<canvas aria-hidden="true" id="bg-canvas"></canvas>
+
+<header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop flex items-center justify-between gap-space-md">
+<a class="flex items-center gap-space-xs group shrink-0" href="/">
+<span class="w-2 h-2 rounded-full bg-primary-container group-hover:scale-125 transition-transform shadow-[0_0_8px_#00f5ff]"></span>
+<span class="font-label-code-md text-label-code-md tracking-wider text-primary font-bold uppercase">OCA.DEV</span>
+<span class="font-label-code-sm text-label-code-sm text-outline hidden sm:inline-block tracking-widest uppercase">// SOFTWARE &amp; AI</span>
+</a>
+<nav class="hidden xl:flex items-center gap-space-xs p-space-3xs bg-surface-container-low/70 rounded-full shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="index" href="/">01 // ABOUT</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="projects" href="/projects/">02 // PROJECTS</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="method" href="/method/">03 // METHOD</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="cv" href="/cv/">04 // CV</a>
+<a class="px-space-sm py-space-2xs rounded-full font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-nav="contact" href="/contact/">05 // TERMINAL</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-3xs p-space-3xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
+<button class="px-space-xs py-space-3xs rounded-full font-label-code-sm text-label-code-sm tracking-widest uppercase text-outline transition-colors" data-lang-btn="en" type="button">EN</button>
+<button class="px-space-xs py-space-3xs rounded-full font-label-code-sm text-label-code-sm tracking-widest uppercase text-outline transition-colors" data-lang-btn="tr" type="button">TR</button>
+</div>
+<div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary-fixed-dim"></span></span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">GTU • CLASS OF 2027</span>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="xl:hidden w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center" id="nav-toggle" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">menu</span>
+</button>
+</div>
+</div>
+<div class="xl:hidden bg-surface-container-lowest/95 backdrop-blur-xl px-gutter-mobile pb-space-md flex flex-col gap-space-2xs" hidden id="nav-drawer" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="index" href="/">01 // ABOUT</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="projects" href="/projects/">02 // PROJECTS</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="method" href="/method/">03 // METHOD</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="cv" href="/cv/">04 // CV</a>
+<a class="px-space-sm py-space-xs rounded font-label-code-sm text-label-code-sm tracking-wider text-on-surface-variant hover:bg-surface-container-high" data-nav="contact" href="/contact/">05 // TERMINAL</a>
+</div>
+</header>
+
+<main class="w-full pt-16 bg-surface-container-lowest flex-1">
+<div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-2xl flex flex-col gap-space-3xl">
+
+<!-- ============================ HEADER ============================ -->
+<header class="flex flex-col gap-space-md">
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase w-fit" href="/projects/">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span data-lang="en">ALL PROJECTS</span><span data-lang="tr">TÜM PROJELER</span>
+</a>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-primary tracking-tight">dosya-arama</h1>
+<span class="font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(0,245,255,0.35);">IN DEVELOPMENT · NOT INSTALLED YET</span>
+</div>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">Case-file search for a lawyer who works with ChatGPT. A single case can hold 700 to 800 contracts, invoices, e-mails and petitions. This program indexes them on the lawyer's own computer and gives ChatGPT a set of tools to search that index. ChatGPT receives the few passages closest to the question, each with its document and page number, and never the whole file.</span>
+<span data-lang="tr">ChatGPT ile çalışan bir avukat için dava dosyası araması. Tek bir davada 700-800 sözleşme, fatura, e-posta ve dilekçe olabiliyor. Program bunları avukatın kendi bilgisayarında dizinliyor ve ChatGPT'ye bu dizinde arama yapacak araçlar veriyor. ChatGPT'ye dosyanın tamamı değil, soruya en yakın birkaç parça gidiyor. Her parçanın yanında belgesi ve sayfa numarası var.</span>
+</p>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">It works with an ordinary ChatGPT Plus account and makes no paid model API calls. Everything on this page was measured on fictional case files I generated, on public law texts and on two public archive scans. No client document is behind any of these numbers.</span>
+<span data-lang="tr">Normal bir ChatGPT Plus hesabıyla çalışıyor, ücretli model API'si çağırmıyor. Bu sayfadaki her şey ürettiğim kurgusal dava dosyalarında, kamuya açık kanun metinlerinde ve iki açık arşiv taramasında ölçüldü. Bu sayıların hiçbirinin arkasında müvekkil belgesi yok.</span>
+</p>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-outline font-label-code-sm text-label-code-sm tracking-wider uppercase" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span data-lang="en">PRIVATE REPOSITORY</span><span data-lang="tr">ÖZEL REPO</span>
+</span>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary">35 / 36</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">test questions with the evidence in the first 6 passages</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">test sorusunda kanıt ilk 6 parçanın içinde</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">1,344</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">tokens sent per search, median (the test file is 485,920)</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">arama başına giden token, ortanca (test dosyası 485.920)</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-secondary">107,899 → 17,844</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">tokens for the most expensive question, same correct answer</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">en pahalı sorunun tokeni, cevap aynı ve doğru</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">12 → 10</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">points of the usage limit, uploaded files → this tool. A small gap</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">limitten giden puan, yüklenen dosyalar → bu araç. Fark küçük</span>
+</div>
+</div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<img alt="Left, the test case file that stays on the computer: 32 documents, 485,920 tokens. Right, what goes to ChatGPT for one question: short law passages with their source file, page and article" class="w-full h-auto" data-alt-en="Left, the test case file that stays on the computer: 32 documents, 485,920 tokens. Right, what goes to ChatGPT for one question: short law passages with their source file, page and article" data-alt-tr="Solda bilgisayarda kalan test dosyası: 32 belge, 485.920 token. Sağda tek bir soru için ChatGPT'ye giden: kaynak dosyası, sayfası ve maddesiyle kısa kanun parçaları" loading="lazy" src="/assets/img/dosya-arama-card.png"/>
+<div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
+<span data-lang="en">The question asks when an excessive contractual penalty is reduced. The three passages are the real top results, shortened. The answer is in the second one: the judge reduces it without being asked. The first one matters as much, because it says a merchant cannot ask for that reduction.</span>
+<span data-lang="tr">Soru, aşırı ceza koşulunun ne zaman indirildiği. Üç parça gerçek aramanın ilk üç sonucu, kısaltılmış hâlde. Cevap ikincide: hâkim kendiliğinden indirir. Birincisi de en az onun kadar önemli, çünkü tacirin bu indirimi istemesini engelliyor.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ HOW ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The index stays, the passages travel</span>
+<span data-lang="tr">Dizin kalıyor, parçalar gidiyor</span>
+</h2>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">Search runs two ways at once. multilingual-e5 finds passages that mean the same thing, so a Turkish question reaches an English e-mail. BM25 finds exact words, so an invoice number is not missed. The two rankings are merged, and the merged list was at least as good as either one alone at every depth I checked. It all runs on an ordinary laptop processor.</span>
+<span data-lang="tr">Arama aynı anda iki yoldan yapılıyor. multilingual-e5 aynı anlama gelen parçaları buluyor, böylece Türkçe soru İngilizce e-postaya ulaşıyor. BM25 ise sözcüğün kendisini buluyor, fatura numarası kaçmıyor. İki sıralama birleştiriliyor. Birleşik liste, baktığım her derinlikte tek başına ikisinden de iyi ya da onlara eşit çıktı. Hepsi sıradan bir dizüstünün işlemcisinde çalışıyor.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">It reads PDF, Word, Excel and Outlook files, and the attachments inside e-mails. Excel sheets become database tables, so totals are computed with SQL and the model does not add up invoices in its head. Scanned pages go through OCR on the same computer. Every scanned page is read twice, and a number that comes out differently is marked for checking.</span>
+<span data-lang="tr">PDF, Word, Excel ve Outlook dosyalarını, e-postaların içindeki ekleri de okuyor. Excel sayfaları veritabanı tablosuna dönüşüyor. Toplamlar SQL ile hesaplanıyor, model faturaları kafadan toplamıyor. Taranmış sayfalar aynı bilgisayarda OCR'dan geçiyor. Her taranmış sayfa iki kez okunuyor ve iki okumada farklı çıkan sayı kontrol edilsin diye işaretleniyor.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">ChatGPT reaches the program over MCP, through OpenAI's own tunnel client. The computer only makes outgoing connections, nothing can connect to it from outside. While it runs, the program looks at the folder every five minutes and picks up new documents by itself. Each call is logged locally with its token count and the pages that were sent, without the text. The token counts below come from that log.</span>
+<span data-lang="tr">ChatGPT programa MCP üzerinden, OpenAI'ın kendi tünel istemcisiyle ulaşıyor. Bilgisayar yalnız dışarıya bağlanıyor, dışarıdan ona bağlanılamıyor. Program açıkken klasöre beş dakikada bir bakıyor ve yeni belgeleri kendisi alıyor. Her çağrı, token sayısı ve gönderilen sayfalarla birlikte bilgisayardaki bir kayda yazılıyor, metnin kendisi yazılmıyor. Aşağıdaki token sayıları bu kayıttan.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ THE EXPENSIVE QUESTION ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">One question took 73% of the tokens</span>
+<span data-lang="tr">Tokenin %73'ünü tek soru yedi</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">Of twelve test questions, one asked for every article of the Code of Obligations that mentions a contractual penalty. ChatGPT got the twelve articles right, but it read all 135 pages of the law to do it. My first two fixes did not solve it, and the run after the second one was the most expensive of all.</span>
+<span data-lang="tr">On iki test sorusundan biri, Borçlar Kanunu'nda ceza koşulu geçen bütün maddeleri istiyordu. ChatGPT on iki maddeyi de doğru buldu, ama bunun için kanunun 135 sayfasını baştan sona okudu. İlk iki düzeltmem sorunu çözmedi, hatta ikincisinden sonraki deneme dördünün en pahalısı oldu.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">what changed</span><span data-lang="tr">ne değişti</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">calls</span><span data-lang="tr">çağrı</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">tokens sent</span><span data-lang="tr">giden token</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">articles</span><span data-lang="tr">madde</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-body-md text-body-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">Nothing yet. Search returned at most 3 passages per document.</span><span data-lang="tr">Henüz hiçbir şey. Arama belge başına en çok 3 parça veriyordu.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">35</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">107,899</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">12/12</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">A new tool that lists every occurrence. ChatGPT never asked for the new tool list, so it kept working with the old one.</span><span data-lang="tr">Bir ifadenin geçtiği her yeri listeleyen yeni bir araç. ChatGPT yeni araç listesini hiç istemedi, eskisiyle çalışmaya devam etti.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">32</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">96,888</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">12/12</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">A hint about the cheaper way, written into the output of the old tools. The search output still said the list might be incomplete.</span><span data-lang="tr">Ucuz yolu anlatan bir ipucu, eski araçların çıktısına yazıldı. Arama çıktısında hâlâ listenin eksik olabileceği yazıyordu.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">43</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">133,819</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">12/12</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">The complete list of exact matches, added to the old search tool whenever many results are asked for.</span><span data-lang="tr">Harfi harfine eşleşmelerin tam listesi. Çok sonuç istendiğinde eski arama aracının çıktısına ekleniyor.</span></td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">11</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md text-primary">17,844</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md">12/12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">My reading of the third run is that ChatGPT was right to read everything. The searches had missed two of the twelve articles, and their output warned that the list was not complete. Calling a list complete has to be earned, so I compared the new one with the raw PDF text for ten phrases in four laws. One of the 40 counts was off by one, because the phrase had been split between two passages. After the fix all 40 match. Each row is a single run.</span>
+<span data-lang="tr">Üçüncü denemede ChatGPT'nin her şeyi okumakta haklı olduğunu düşünüyorum. Aramalar on iki maddenin ikisini kaçırmıştı, çıktıda da listenin tam olmadığı yazıyordu. Bir listeye "tam" diyebilmek için onu denetlemek gerekiyor. Yeni listede, dört kanunda on ifadeyi PDF'lerin ham metniyle karşılaştırdım. 40 sayımdan biri bir eksik çıktı, çünkü ifade iki parçanın arasında bölünmüştü. Düzeltmeden sonra 40'ı da tutuyor. Her satır tek bir deneme.</span>
+</p>
+</section>
+
+<!-- ============================ USAGE LIMIT ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Does it save the usage limit?</span>
+<span data-lang="tr">Kullanım limitinden tasarruf ettiriyor mu?</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">That was the reason to build it, so I asked the same twelve questions about the same 18 documents both ways and watched the 5-hour limit of a Plus account. The honest answer so far is: a little. Choosing a lighter model appears to matter more than the tool, at the cost of one weaker answer.</span>
+<span data-lang="tr">Projeyi bunun için yaptım. Aynı 18 belge hakkında aynı on iki soruyu iki yoldan da sordum ve bir Plus hesabının 5 saatlik limitine baktım. Şimdilik dürüst cevap: biraz. Daha hafif bir model seçmek araçtan daha çok fark ettiriyor gibi görünüyor, karşılığında bir cevap zayıfladı.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">same 12 questions</span><span data-lang="tr">aynı 12 soru</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">5-hour limit</span><span data-lang="tr">5 saatlik limit</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">tokens sent</span><span data-lang="tr">giden token</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">correct</span><span data-lang="tr">doğru</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">files uploaded to a ChatGPT project</span><span data-lang="tr">ChatGPT projesine yüklenen dosyalar</span></td>
+<td class="p-space-md text-right"><span data-lang="en">12 points</span><span data-lang="tr">12 puan</span></td>
+<td class="p-space-md text-right"><span data-lang="en">unknown</span><span data-lang="tr">bilinmiyor</span></td>
+<td class="p-space-md text-right">12/12</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">dosya-arama, same model</span><span data-lang="tr">dosya-arama, aynı model</span></td>
+<td class="p-space-md text-right"><span data-lang="en">10 points</span><span data-lang="tr">10 puan</span></td>
+<td class="p-space-md text-right">146,815</td>
+<td class="p-space-md text-right">12/12</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">dosya-arama after the fix, lighter model</span><span data-lang="tr">düzeltmeden sonra dosya-arama, daha hafif model</span></td>
+<td class="p-space-md text-right text-primary"><span data-lang="en">1 point</span><span data-lang="tr">1 puan</span></td>
+<td class="p-space-md text-right">49,968</td>
+<td class="p-space-md text-right"><span data-lang="en">11 full, 1 incomplete</span><span data-lang="tr">11 tam, 1 eksik</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">One run each. The screen shows whole percentages, so every figure can be off by a point, and the first run may have used 14. The last row changes the model and the tool together, so the two effects cannot be separated. The incomplete answer had no errors in it. It missed a defence that needed three documents to be read together, which the stronger model had found in both runs.</span>
+<span data-lang="tr">Her biri tek deneme. Ekran yüzdeyi tam sayı gösteriyor, yani her rakam bir puan oynayabilir. İlk turda harcanan 14 puan da olabilir. Son satırda model ve araç birlikte değişti, iki etki birbirinden ayrılamıyor. Eksik cevapta yanlış yoktu. Üç belgeyi birlikte okumayı gerektiren bir savunmayı kaçırdı, güçlü model bunu iki turda da bulmuştu.</span>
+</p>
+</section>
+
+<!-- ============================ SEPARATE CASES ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Two cases must never mix</span>
+<span data-lang="tr">İki dava asla karışmamalı</span>
+</h2>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">I put two look-alike fictional cases into one index. In five of six questions that did not name a case, half of the passages came from the wrong one. An answer built on that would look perfectly normal.</span>
+<span data-lang="tr">Birbirine çok benzeyen iki kurgusal davayı aynı dizine koydum. Davanın adını söylemeyen altı sorunun beşinde parçaların yarısı öteki davadan geldi. Böyle bir cevap dışarıdan gayet normal görünür.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">Now each case folder is separate, and a search that names no case gets no content back. It gets the list of cases and an instruction to ask the user. In the same six questions nothing came back without a case, and with one named all 15 passages came from the right case every time. Notes are kept per case. For the Excel tables the limit is enforced inside the database, so however a query is written it cannot read two cases at once.</span>
+<span data-lang="tr">Artık her dava klasörü ayrı. Davayı söylemeyen aramaya içerik dönmüyor, dava listesi ve kullanıcıya sorma talimatı dönüyor. Aynı altı soruda dava söylenmeyince hiçbir içerik gelmedi, söylenince her seferinde 15 parçanın 15'i de doğru davadan geldi. Notlar da davaya göre ayrı tutuluyor. Excel tablolarında sınırı veritabanının kendisi koyuyor. Sorgu nasıl yazılırsa yazılsın iki davayı birden okuyamıyor.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ LIMITS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What is not claimed here</span>
+<span data-lang="tr">Burada iddia edilmeyenler</span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT DONE YET</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Nobody uses it at work yet</span>
+<span data-lang="tr">Henüz işinde kullanan yok</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The installer ran from start to finish on my own computer only, with a placeholder key. Separate cases were tested through MCP and not yet in ChatGPT itself, so I do not know whether it really asks which case is meant.</span>
+<span data-lang="tr">Kurulum programı baştan sona yalnız kendi bilgisayarımda, sahte bir anahtarla çalıştı. Ayrı davalar MCP üzerinden denendi, ChatGPT'nin kendisinde henüz denenmedi. Yani hangi dava diye gerçekten sorup sormadığını bilmiyorum.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT MEASURED</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">A real case file</span>
+<span data-lang="tr">Gerçek bir dava dosyası</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The test file has 32 documents, not 800, and the questions came from the same hand as the documents. A real file will be harder. I have not compared the tool with ChatGPT's own cloud drive connectors either, and that is the comparison the lawyer needs.</span>
+<span data-lang="tr">Test dosyasında 800 değil 32 belge var, soruları da belgeleri hazırlayan yazdı. Gerçek dosya daha zor olacaktır. Aracı ChatGPT'nin kendi bulut sürücüsü bağlantılarıyla da karşılaştırmadım, oysa avukata asıl gereken karşılaştırma bu.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT SOLVED</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Scans, and what still leaves</span>
+<span data-lang="tr">Taramalar ve yine de dışarı çıkan</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">If both readings of a scan make the same mistake, the wrong number goes unmarked. It happened once among 152 numbers in two old gazette pages when the scanner's own text layer was ignored. And the passages do reach OpenAI. The program sends less of the file, it does not make ChatGPT private.</span>
+<span data-lang="tr">Taramanın iki okuması da aynı hatayı yaparsa yanlış sayı işaretsiz geçiyor. İki eski gazete sayfasındaki 152 sayıda, tarayıcının kendi metin katmanı yok sayılınca bu bir kez oldu. Ayrıca parçalar OpenAI'a gidiyor. Program dosyanın daha azını gönderiyor, ChatGPT'yi gizli hâle getirmiyor.</span>
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- ============================ NEXT ============================ -->
+<nav class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md p-space-lg rounded-xl bg-surface-container-low reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase" href="/projects/">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span data-lang="en">ALL PROJECTS</span><span data-lang="tr">TÜM PROJELER</span>
+</a>
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors tracking-widest uppercase" href="/projects/shorties/">
+<span data-lang="en">NEXT — Shorties</span><span data-lang="tr">SONRAKİ — Shorties</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</nav>
+
+</div>
+</main>
+
+<footer class="w-full bg-surface-container-lowest/90 backdrop-blur-xl py-space-xl" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col sm:flex-row items-center gap-space-md text-center sm:text-left">
+<div class="flex items-center gap-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed-dim">schedule</span>
+<span id="local-clock">--:--:--</span>
+</div>
+<div class="hidden sm:inline-block text-outline-variant font-label-code-sm text-label-code-sm">/</div>
+<div class="flex items-center gap-space-xs font-label-code-sm text-label-code-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">location_on</span>
+<span>MALTEPE, İSTANBUL • TR</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">.NET • SPRING BOOT • PYTORCH • FLUTTER</span>
+</div>
+<button aria-pressed="true" class="flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-low text-primary hover:bg-surface-container-high transition-colors" data-motion-toggle="" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
+<span class="material-symbols-outlined text-[14px]">motion_photos_on</span>
+<span class="font-label-code-sm text-label-code-sm tracking-wider uppercase" data-lang="en">MOTION</span>
+<span class="font-label-code-sm text-label-code-sm tracking-wider uppercase" data-lang="tr">HAREKET</span>
+</button>
+</div>
+<div class="flex items-center gap-space-lg font-label-code-sm text-label-code-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider" href="https://github.com/Byomer1021" rel="noreferrer" target="_blank">GITHUB</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider" href="https://www.linkedin.com/in/%C3%B6mer-can-atli-8a9b491b5/" rel="noreferrer" target="_blank">LINKEDIN</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider" href="/contact/">CONTACT</a>
+</div>
+</div>
+</footer>
+
+<script src="/assets/js/site.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script defer src="/assets/js/bg-three.js"></script>
+</body>
+</html>
