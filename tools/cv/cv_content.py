@@ -98,6 +98,55 @@ PRODUCTS = [
     },
 ]
 
+# Built for a real person but with no user yet, so neither a product nor open
+# source. Three-page PDF and website only: the one-page CV is full. When it is in
+# use, move it to PRODUCTS and say so in the summary.
+IN_DEVELOPMENT = [
+    {
+        "name": "dosya-arama",
+        "role": "Creator & Lead Developer",
+        "link": "omercanatli.com/projects/dosya-arama",
+        "url": "https://omercanatli.com/projects/dosya-arama/",
+        "bullets": [
+            "Case-file search for a lawyer who works with ChatGPT. Documents are indexed on "
+            "the lawyer's own computer and served as MCP tools, so ChatGPT receives only the "
+            "closest passages, each with its page number.",
+            "Hybrid search (multilingual-e5 and BM25) puts the evidence in the first six "
+            "passages for 35 of 36 questions on a fictional test file. The call log exposed one "
+            "question that used 107,899 tokens, and the fix cut it to 17,844 with the same "
+            "correct answer.",
+            "Local OCR for scans, SQL over Excel tables, strict separation between cases and a "
+            "Windows installer. Tested on my own machine, not yet installed for the user.",
+        ],
+        "stack": "Python · MCP · multilingual-e5 · BM25 · SQLite · Tesseract",
+    },
+]
+
+# Team project, code closed, still running. Three-page PDF and website only. The
+# model results are the team's measurements, so they are labelled as such. Update
+# the numbers when the second training round is done.
+GRADUATION = [
+    {
+        "name": "cad-guidance-plugin",
+        "role": "Team of four, in progress",
+        "link": "omercanatli.com/projects/cad-guidance",
+        "url": "https://omercanatli.com/projects/cad-guidance/",
+        "bullets": [
+            "A FreeCAD assistant for architecture students. A rule checker finds what breaks "
+            "the course rubric, and a fine-tuned 2-billion-parameter model running offline "
+            "explains each error and how to fix it.",
+            "My part: the rule checker (17 rules from the instructor's grading form, 21 from "
+            "ISO standards for machine drawings) and the MCP server around it, the pipeline "
+            "that anonymises five years of student drawings, the synthetic drawing generators and 11,105 of the 21,594 "
+            "teacher-labelled training examples.",
+            "Team result: faulty feedback went from 67.7% of 300 test reports with the untuned "
+            "model to 0 of 1,094 test answers after fine-tuning. Instructors have not "
+            "evaluated the answers yet.",
+        ],
+        "stack": "Python · Shapely · MCP · FreeCAD · Qwen3.5-2B · LoRA · llama.cpp",
+    },
+]
+
 OPEN_SOURCE = [
     {
         "name": "otonomarac",

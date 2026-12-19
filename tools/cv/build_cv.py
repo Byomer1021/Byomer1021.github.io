@@ -60,7 +60,7 @@ hr { border: 0; border-top: 0.7pt solid #222; margin: 3.2mm 0 2.6mm; }
 h2 {
   font-size: 9pt; text-transform: uppercase; letter-spacing: 1.1pt;
   margin: @H2TOP@mm 0 1.6mm; padding-bottom: 0.7mm; font-weight: 700;
-  border-bottom: 0.5pt solid #bbb;
+  border-bottom: 0.5pt solid #bbb; break-after: avoid;
 }
 h2:first-of-type { margin-top: 0; }
 .entry { margin-bottom: @ENTRYGAP@mm; page-break-inside: avoid; }
@@ -113,6 +113,24 @@ def bullets(items):
     return "<ul>" + "".join(f"<li>{esc(b)}</li>" for b in items) + "</ul>"
 
 
+def product(pr, short):
+    """One entry of Products, In Development or Graduation Project."""
+    link = ""
+    if pr["link"]:
+        label = esc(pr["link"])
+        inner = f'<a href="{pr["url"]}">{label}</a>' if pr.get("url") else label
+        link = f' <span class="entry-meta">{inner}</span>'
+    out = ['<div class="entry">',
+           '<div class="entry-head">'
+           f'<span class="entry-name">{esc(pr["name"])}{link}</span>'
+           f'<span class="entry-meta">{esc(pr["role"])}</span></div>',
+           bullets(pr["short"] if short and pr.get("short") else pr["bullets"])]
+    if not short:
+        out.append(f'<div class="stack">{esc(pr["stack"])}</div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
 def render(short=False):
     p = []
     p.append(f'<h1>{esc(C.CONTACT["name"])}</h1>')
@@ -133,22 +151,13 @@ def render(short=False):
         p.append("</div>")
 
     p.append("<h2>Products</h2>")
-    for pr in C.PRODUCTS:
-        if not pr.get("in_pdf", True):
-            continue          # website only; see cv_content.py
-        p.append('<div class="entry">')
-        link = ""
-        if pr["link"]:
-            label = esc(pr["link"])
-            inner = f'<a href="{pr["url"]}">{label}</a>' if pr.get("url") else label
-            link = f' <span class="entry-meta">{inner}</span>' 
-        p.append('<div class="entry-head">'
-                 f'<span class="entry-name">{esc(pr["name"])}{link}</span>'
-                 f'<span class="entry-meta">{esc(pr["role"])}</span></div>')
-        p.append(bullets(pr["short"] if short and pr.get("short") else pr["bullets"]))
-        if not short:
-            p.append(f'<div class="stack">{esc(pr["stack"])}</div>')
-        p.append("</div>")
+    p.extend(product(pr, short) for pr in C.PRODUCTS if pr.get("in_pdf", True))
+
+    if not short:             # no room on the one-pager; see cv_content.py
+        p.append("<h2>In Development</h2>")
+        p.extend(product(pr, short) for pr in C.IN_DEVELOPMENT)
+        p.append("<h2>Graduation Project</h2>")
+        p.extend(product(pr, short) for pr in C.GRADUATION)
 
     p.append(f'<h2>Open-Source Projects <span style="font-weight:400;text-transform:none;'
              f'letter-spacing:0;color:#666">— <a href="https://{C.CONTACT["github"]}">'
