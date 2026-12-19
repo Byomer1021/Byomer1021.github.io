@@ -1,164 +1,188 @@
-/* A small shell. Every answer below is a fact from the CV or a repository —
-   nothing here is decorative filler. */
+/* A small shell. Every answer below is a fact from the CV, a project page or a
+   repository. Nothing here is decorative filler.
+
+   An answer is a list. A string is a paragraph, "" is a gap, "# ..." is a heading
+   and row() is a name with its text beside it. Use double quotes, Turkish suffixes
+   need the apostrophe. build_pages.py checks that every project page is listed. */
 (function () {
   'use strict';
 
   var out = document.getElementById('cli-output');
   var form = document.getElementById('cli-form');
   var input = document.getElementById('cli-input');
-  var history = [];
-  var historyPos = -1;
+  var typed = [];
+  var typedPos = -1;
+  var ran = [];        /* what is on the screen, to print it again in the other language */
 
   function lang() { return document.documentElement.getAttribute('lang') === 'tr' ? 'tr' : 'en'; }
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function row(name, lines, opts) {
+    return { name: name, lines: [].concat(lines), to: opts && opts.to, run: opts && opts.run };
+  }
+  function project(slug, name, lines) { return row(name, lines, { to: '/projects/' + slug + '/' }); }
+  function command(name, text) { return row(name, text, { run: name }); }
+  function space(slug, name) { return row(name, 'huggingface.co/spaces/byomer1021/' + name, { to: '/projects/' + slug + '/' }); }
+
+  var DEMOS = [
+    space("otonomarac", "otonomarac"),
+    space("floorplan", "floorplan-parser"),
+    space("ada", "ada-llm-gnn"),
+    space("mevzuat", "mevzuat-rag"),
+    row("payflow", "omercanatli.com/projects/payflow/", { to: "/projects/payflow/" })
+  ];
+
+  var OPEN_SOURCE = {
+    en: [
+      project("otonomarac", "otonomarac", ["driving perception and a bird's-eye map from one camera", "eight weeks · live demo"]),
+      project("trafikisaret", "trafikisaret", ["Turkish traffic-sign dataset and a two-stage model", "717 boxes labelled by hand over 787 frames"]),
+      project("smart-city", "smart-city-traffic-analysis", ["38,310,226 New York taxi trips as one graph", "removing JFK splits the network into 16 parts"]),
+      project("plakatanima", "plakatanima", ["Turkish plate recognition, measured end to end", "18 of 34 plates fully automatic · TensorRT FP16 24.7x"]),
+      project("payflow", "payflow", ["a programming language for subscription billing", "lexer, parser, type checker, interpreter · runs in the browser"]),
+      project("cse331", "cse331-computer-organization", ["a MIPS program and the CPU built to run it", "assembly, gate-level datapath, MIPS32 core, multiplier"]),
+      project("floorplan", "floorplan-parser", ["floor plans to walls, doors and rooms, no learned models", "test door F1 0.904, wall IoU 0.913 · live demo"]),
+      project("ada", "ada-llm-gnn", ["wheelchair access (ADA) checked on IFC buildings", "LLM-made data, GNN agents · macro F1 0.938 · live demo"]),
+      project("mevzuat", "mevzuat-rag", ["Turkish QA over GTÜ regulations, team of four", "e5 evidence R@5 0.429 to 0.618 · live demo"])
+    ],
+    tr: [
+      project("otonomarac", "otonomarac", ["tek kameradan sürüş algısı ve kuşbakışı harita", "sekiz hafta · canlı demo"]),
+      project("trafikisaret", "trafikisaret", ["Türk trafik işareti veri seti ve iki aşamalı model", "787 karede elle etiketlenmiş 717 kutu"]),
+      project("smart-city", "smart-city-traffic-analysis", ["38.310.226 New York taksi yolculuğu tek bir graph'ta", "JFK çıkınca ağ 16 parçaya bölünüyor"]),
+      project("plakatanima", "plakatanima", ["Türk plakası tanıma, uçtan uca ölçüldü", "34 plakanın 18'i tam otomatik · TensorRT FP16 24,7x"]),
+      project("payflow", "payflow", ["abonelik faturalandırması için bir programlama dili", "lexer, ayrıştırıcı, tip denetleyicisi · tarayıcıda çalışıyor"]),
+      project("cse331", "cse331-computer-organization", ["bir MIPS programı ve onu çalıştıran işlemci", "assembly, kapı seviyesi datapath, MIPS32 çekirdek, çarpan"]),
+      project("floorplan", "floorplan-parser", ["kat planından duvar, kapı ve oda, öğrenilmiş model yok", "testte kapı F1 0,904, duvar IoU 0,913 · canlı demo"]),
+      project("ada", "ada-llm-gnn", ["IFC binalarda tekerlekli sandalye erişimi (ADA)", "LLM verisi, GNN ajanları · macro F1 0,938 · canlı demo"]),
+      project("mevzuat", "mevzuat-rag", ["GTÜ yönetmeliklerinde Türkçe soru-cevap, dört kişilik ekip", "e5 kanıt R@5 0,429'dan 0,618'e · canlı demo"])
+    ]
+  };
 
   var COMMANDS = {
     help: {
+      key: '12ch',
       en: [
-        'Available commands:',
-        '  whoami      who I am, in one paragraph',
-        '  contact     email and profile links',
-        '  projects    the nine open-source projects',
-        '  private     the products behind closed repositories',
-        '  stack       languages, frameworks, tools',
-        '  education   university and school',
-        '  experience  work experience',
-        '  demo        open the live perception demo',
-        '  cv          open the CV page',
-        '  clear       clear this screen'
+        "Type a command or click one:",
+        command("whoami", "who I am, in one paragraph"),
+        command("projects", "open source, the graduation project, in development, hobby"),
+        command("products", "the products behind closed repositories"),
+        command("demo", "the live demos you can try"),
+        command("stack", "languages, frameworks, tools"),
+        command("experience", "work experience"),
+        command("education", "university and school"),
+        command("contact", "email and profile links"),
+        command("cv", "open the CV page"),
+        command("clear", "clear this screen")
       ],
       tr: [
-        'Kullanılabilir komutlar:',
-        '  whoami      kim olduğum, tek paragrafta',
-        '  contact     e-posta ve profil linkleri',
-        '  projects    dokuz açık kaynak proje',
-        '  private     kapalı repolardaki ürünler',
-        '  stack       diller, frameworkler, araçlar',
-        '  education   üniversite ve lise',
-        '  experience  iş deneyimi',
-        '  demo        canlı algı demosunu aç',
-        '  cv          CV sayfasını aç',
-        '  clear       ekranı temizle'
+        "Bir komut yaz ya da üstüne tıkla:",
+        command("whoami", "kim olduğum, tek paragrafta"),
+        command("projects", "açık kaynak, bitirme projesi, geliştirilenler, hobi"),
+        command("products", "kapalı repolardaki ürünler"),
+        command("demo", "deneyebileceğin canlı demolar"),
+        command("stack", "diller, framework'ler, araçlar"),
+        command("experience", "iş deneyimi"),
+        command("education", "üniversite ve lise"),
+        command("contact", "e-posta ve profil linkleri"),
+        command("cv", "CV sayfasını aç"),
+        command("clear", "ekranı temizle")
       ]
     },
     whoami: {
       en: [
-        'Ömer Can Atlı — final-year Computer Engineering student at Gebze',
-        'Technical University (expected 2027). I build backend systems, applied',
-        'machine-learning pipelines, and the web and mobile apps on top of them.',
-        'Nine public repositories, each published with the measurements that say',
-        'where it breaks. Two products with real users behind private repositories.'
+        "Ömer Can Atlı, final-year Computer Engineering student at Gebze Technical University (expected 2027). I build backend systems, machine-learning pipelines, and the web and mobile apps on top of them.",
+        "",
+        "Two products with real users and nine open-source projects, each published with the measurements that say where it breaks. My graduation project is a FreeCAD assistant for architecture students, built by a team of four."
       ],
       tr: [
-        'Ömer Can Atlı — Gebze Teknik Üniversitesi Bilgisayar Mühendisliği son',
-        'sınıf öğrencisi (beklenen mezuniyet 2027). Backend sistemler, uygulamalı',
-        "makine öğrenmesi pipeline'ları ve bunların üzerindeki web ve mobil",
-        'uygulamaları geliştiriyorum. Dokuz açık repo, her biri nerede kırıldığını',
-        'söyleyen ölçümlerle yayımlanmış. Kapalı repolarda gerçek kullanıcılı iki ürün.'
+        "Ömer Can Atlı, Gebze Teknik Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisi (beklenen mezuniyet 2027). Backend sistemler, makine öğrenmesi pipeline'ları ve bunların üzerinde çalışan web ve mobil uygulamalar geliştiriyorum.",
+        "",
+        "Gerçek kullanıcısı olan iki ürünüm ve dokuz açık kaynak projem var. Projelerin her biri, nerede kırıldığını söyleyen ölçümlerle yayında. Bitirme projem mimarlık öğrencileri için bir FreeCAD asistanı, dört kişilik bir ekiple yapıyoruz."
       ]
     },
     contact: {
+      key: '12ch',
       en: [
-        '{',
-        '  "email"        : "atli.omercan_2001@hotmail.com",',
-        '  "github"       : "github.com/Byomer1021",',
-        '  "linkedin"     : "linkedin.com/in/ömer-can-atli",',
-        '  "huggingface"  : "huggingface.co/byomer1021",',
-        '  "location"     : "Maltepe, İstanbul, TR (UTC+03)",',
-        '  "languages"    : ["Turkish — native", "English — C1"],',
-        '  "looking_for"  : "internships and new-graduate roles"',
-        '}'
+        row("email", "atli.omercan_2001@hotmail.com"),
+        row("github", "github.com/Byomer1021"),
+        row("linkedin", "linkedin.com/in/ömer-can-atli-8a9b491b5"),
+        row("huggingface", "huggingface.co/byomer1021"),
+        row("cv", "omercanatli.com/cv/"),
+        row("location", "Maltepe, İstanbul (UTC+03)"),
+        row("languages", "Turkish (native), English (C1)"),
+        row("looking for", "internships and new-graduate roles")
       ],
       tr: [
-        '{',
-        '  "eposta"       : "atli.omercan_2001@hotmail.com",',
-        '  "github"       : "github.com/Byomer1021",',
-        '  "linkedin"     : "linkedin.com/in/ömer-can-atli",',
-        '  "huggingface"  : "huggingface.co/byomer1021",',
-        '  "konum"        : "Maltepe, İstanbul, TR (UTC+03)",',
-        '  "diller"       : ["Türkçe — ana dil", "İngilizce — C1"],',
-        '  "aranan"       : "staj ve yeni mezun pozisyonları"',
-        '}'
+        row("e-posta", "atli.omercan_2001@hotmail.com"),
+        row("github", "github.com/Byomer1021"),
+        row("linkedin", "linkedin.com/in/ömer-can-atli-8a9b491b5"),
+        row("huggingface", "huggingface.co/byomer1021"),
+        row("cv", "omercanatli.com/cv/"),
+        row("konum", "Maltepe, İstanbul (UTC+03)"),
+        row("diller", "Türkçe (ana dil), İngilizce (C1)"),
+        row("aranan", "staj ve yeni mezun pozisyonları")
       ]
     },
     projects: {
+      key: '29ch', wide: true,
+      en: ["# Open source"].concat(OPEN_SOURCE.en, [
+        "",
+        "# Graduation project",
+        project("cad-guidance", "cad-guidance-plugin", ["a FreeCAD assistant for architecture students, team of four", "my part: rule checker, MCP server, data pipeline"]),
+        "",
+        "# In development",
+        project("dosya-arama", "dosya-arama", ["case-file search for a lawyer who works with ChatGPT", "MCP tools, hybrid search, local OCR"]),
+        project("gozcu", "gözcü", ["Turkish questions about drone and thermal footage, offline", "fine-tuned detector, OpenVINO, llama.cpp"]),
+        "",
+        "# Hobby",
+        project("meydan", "Meydan", "a game engine for TikTok LIVE crowds"),
+        project("kart", "Kart Fırtınası", "a 3D kart racer for the browser"),
+        project("jarvis", "Jarvis", "my own assistant, on Telegram and by voice")
+      ]),
+      tr: ["# Açık kaynak"].concat(OPEN_SOURCE.tr, [
+        "",
+        "# Bitirme projesi",
+        project("cad-guidance", "cad-guidance-plugin", ["mimarlık öğrencileri için FreeCAD asistanı, dört kişilik ekip", "benim kısmım: kural denetleyicisi, MCP sunucusu, veri hattı"]),
+        "",
+        "# Geliştiriliyor",
+        project("dosya-arama", "dosya-arama", ["ChatGPT ile çalışan bir avukat için dava dosyası araması", "MCP araçları, hibrit arama, yerel OCR"]),
+        project("gozcu", "gözcü", ["İHA ve termal görüntüler hakkında Türkçe sorular, internetsiz", "ince ayarlı dedektör, OpenVINO, llama.cpp"]),
+        "",
+        "# Hobi",
+        project("meydan", "Meydan", "TikTok LIVE izleyicileri için oyun motoru"),
+        project("kart", "Kart Fırtınası", "tarayıcıda çalışan 3B kart yarışı"),
+        project("jarvis", "Jarvis", "kendi asistanım, Telegram'dan ve sesle")
+      ])
+    },
+    products: {
+      key: '23ch', wide: true,
       en: [
-        'otonomarac                 monocular driving perception + bird\'s-eye map',
-        '                           8 weeks · live demo on Hugging Face Spaces',
-        'trafikisaret               Turkish traffic-sign dataset + two-stage model',
-        '                           717 boxes labelled by hand over 787 frames',
-        'smart-city-traffic-analysis  38,310,226 NYC taxi trips as a graph',
-        '                           removing JFK splits the network into 16 parts',
-        'plakatanima                Turkish plate recognition, measured end to end',
-        '                           18 of 34 plates fully automatic; TensorRT FP16 24.7x',
-        'payflow                    a programming language for subscription billing',
-        '                           lexer, parser, type checker, interpreter; runs in the browser',
-        'cse331-computer-organization  a MIPS program, and the CPU built to run it',
-        '                           assembly, gate-level datapath, MIPS32 core, multiplier',
-        'floorplan-parser           floor plans to walls, doors, windows and a room graph',
-        '                           no learned models · test door F1 0.904, wall IoU 0.913',
-        'ada-llm-gnn                IFC buildings checked for wheelchair access (ADA)',
-        '                           LLM-generated data, GNN agents · verdict macro F1 0.938',
-        'mevzuat-rag                Turkish QA over GTÜ regulations (team of four)',
-        '                           article chunks vs windows · e5 evidence R@5 0.429 -> 0.618',
-        '',
-        'Full write-ups: /projects/'
+        project("shorties", "Shorties", ["exam prep with AI-made short videos, three apps on one architecture", "YKS is live on the App Store and Google Play, KPSS and ALES are in development", ".NET, React Native, Python video engine · shorties.tr"]),
+        project("respos", "respos", ["multi-tenant point of sale for restaurants", "Node.js, Express, React, Expo · resposapp.com"]),
+        row("Mobile Fitness Tracker", ["AI meal and workout plans, a team project", "Flutter, .NET, SQL Server"]),
+        "",
+        "respos and Shorties have real users, so their code stays closed. Ask and I will walk you through the architecture."
       ],
       tr: [
-        'otonomarac                 tek kameradan sürüş algısı + kuşbakışı harita',
-        '                           8 hafta · Hugging Face Spaces\'te canlı demo',
-        'trafikisaret               Türk trafik işareti veri seti + iki aşamalı model',
-        '                           787 karede elle etiketlenmiş 717 kutu',
-        'smart-city-traffic-analysis  38.310.226 NYC taksi yolculuğu, graph olarak',
-        '                           JFK çıkınca ağ 16 parçaya bölünüyor',
-        'plakatanima                Türk plakası tanıma, uçtan uca ölçüldü',
-        '                           18 / 34 plaka tam otomatik; TensorRT FP16 24.7x',
-        'payflow                    abonelik faturalandırması için bir programlama dili',
-        '                           lexer, ayrıştırıcı, tip denetleyicisi, yorumlayıcı; tarayıcıda çalışır',
-        'cse331-computer-organization  bir MIPS programı ve onu çalıştıran işlemci',
-        '                           assembly, kapı seviyesi datapath, MIPS32 çekirdek, çarpan',
-        'floorplan-parser           kat planından duvar, kapı, pencere ve oda grafı',
-        '                           öğrenilmiş model yok · testte kapı F1 0.904, duvar IoU 0.913',
-        'ada-llm-gnn                IFC binalarda tekerlekli sandalye erişimi (ADA)',
-        '                           LLM ile üretilmiş veri, GNN ajanları · karar macro F1 0.938',
-        'mevzuat-rag                GTÜ yönetmeliklerinde Türkçe soru-cevap (4 kişilik ekip)',
-        '                           madde parçası vs pencere · e5 kanıt R@5 0.429 -> 0.618',
-        '',
-        'Ayrıntılar: /projects/'
+        project("shorties", "Shorties", ["yapay zekâ ile üretilen kısa videolarla sınav hazırlığı, tek mimaride üç uygulama", "YKS App Store ve Google Play'de yayında, KPSS ve ALES geliştiriliyor", ".NET, React Native, Python video motoru · shorties.tr"]),
+        project("respos", "respos", ["restoranlar için multi-tenant satış noktası sistemi", "Node.js, Express, React, Expo · resposapp.com"]),
+        row("Mobile Fitness Tracker", ["yapay zekâ ile beslenme ve antrenman planı, ekip projesi", "Flutter, .NET, SQL Server"]),
+        "",
+        "respos ve Shorties'in gerçek kullanıcıları var, bu yüzden kodları kapalı. İstersen mimarisini anlatırım."
       ]
     },
-    private: {
-      en: [
-        'respos          multi-tenant SaaS POS for restaurants — resposapp.com',
-        '                Node.js/Express, React, Expo · JWT, per-tenant isolation',
-        'Shorties        AI short-video exam prep — shorties.tr',
-        '                three separate apps on one architecture:',
-        '                  YKS  — live on the App Store and Google Play',
-        '                  KPSS — in development',
-        '                  ALES — in development',
-        '                .NET Clean Architecture, React Native, Python video engine',
-        'Fitness Tracker AI meal and workout recommendations (team project)',
-        '                Flutter, .NET, MSSQL',
-        '',
-        'Code is closed because these have real users. Ask and I will walk you',
-        'through the architecture.'
-      ],
-      tr: [
-        'respos          restoranlar için multi-tenant SaaS POS — resposapp.com',
-        '                Node.js/Express, React, Expo · JWT, tenant izolasyonu',
-        'Shorties        yapay zekâ ile kısa video sınav hazırlık — shorties.tr',
-        '                tek mimari üzerinde üç ayrı uygulama:',
-        "                  YKS  — App Store ve Google Play'de yayında",
-        '                  KPSS — geliştiriliyor',
-        '                  ALES — geliştiriliyor',
-        '                .NET Clean Architecture, React Native, Python video motoru',
-        'Fitness Tracker yapay zekâ ile beslenme ve antrenman önerileri (ekip projesi)',
-        '                Flutter, .NET, MSSQL',
-        '',
-        'Gerçek kullanıcıları olduğu için kod kapalı. İstersen mimarisini anlatırım.'
-      ]
+    demo: {
+      key: '17ch', wide: true,
+      en: DEMOS.concat([
+        "",
+        "The first four run on Hugging Face. A demo nobody has opened for a while falls asleep, so the first load can be slow."
+      ]),
+      tr: DEMOS.concat([
+        "",
+        "İlk dördü Hugging Face'te çalışıyor. Bir süre açılmayan demo uykuya geçiyor, ilk açılış yavaş olabilir."
+      ])
     },
     stack: {
+      key: '11ch',
       en: [
 /* SKILLS:EN */
       ],
@@ -167,114 +191,137 @@
       ]
     },
     education: {
+      key: '14ch',
       en: [
-        'Gebze Technical University — B.Sc. Computer Engineering',
-        '  expected 2027 · Kocaeli, Turkey',
-        'Şehit Mustafa Serin Science High School',
-        '  graduated 2019 · Balıkesir, Turkey'
+        row("expected 2027", ["Gebze Technical University", "B.Sc. Computer Engineering · Kocaeli"]),
+        row("2019", ["Şehit Mustafa Serin Science High School", "Balıkesir"])
       ],
       tr: [
-        'Gebze Teknik Üniversitesi — Bilgisayar Mühendisliği Lisans',
-        '  beklenen 2027 · Kocaeli, Türkiye',
-        'Şehit Mustafa Serin Fen Lisesi',
-        '  mezuniyet 2019 · Balıkesir, Türkiye'
+        row("beklenen 2027", ["Gebze Teknik Üniversitesi", "Bilgisayar Mühendisliği, lisans · Kocaeli"]),
+        row("2019", ["Şehit Mustafa Serin Fen Lisesi", "Balıkesir"])
       ]
     },
     experience: {
       en: [
-        'Türk Telekom — Network Management Directorate, İstanbul',
-        'Intern · July 2025 — August 2025',
-        '',
-        'A rotational internship across the Transmission, MPLS-IP, DSL, Mobile',
-        'Core, Central Office and TTVPN units. Hands-on with xDSL/FTTH access',
-        'technologies, MPLS, BNG, traffic monitoring and fault analysis.'
+        "# Türk Telekom, Network Management Directorate, İstanbul",
+        "Intern · July to August 2025",
+        "",
+        "A rotational internship across the Transmission, MPLS-IP, DSL, Mobile Core, Central Office and TTVPN units. Hands-on with xDSL/FTTH access technologies, MPLS, BNG, traffic monitoring and fault analysis."
       ],
       tr: [
-        'Türk Telekom — Ağ Yönetimi Direktörlüğü, İstanbul',
-        'Stajyer · Temmuz 2025 — Ağustos 2025',
-        '',
-        'İletim, MPLS-IP, DSL, Mobil Çekirdek, Santral ve TTVPN birimlerinde',
-        'rotasyonlu staj. xDSL/FTTH erişim teknolojileri, MPLS, BNG, trafik',
-        'izleme ve arıza analizi üzerinde birebir çalışma.'
+        "# Türk Telekom, Ağ Yönetimi Direktörlüğü, İstanbul",
+        "Stajyer · Temmuz ve Ağustos 2025",
+        "",
+        "İletim, MPLS-IP, DSL, Mobil Çekirdek, Santral ve TTVPN birimlerinde rotasyonlu staj. xDSL/FTTH erişim teknolojileri, MPLS, BNG, trafik izleme ve arıza analizi üzerinde birebir çalışma."
       ]
     }
   };
 
-  var LINKS = {
-    demo: 'https://huggingface.co/spaces/byomer1021/otonomarac',
-    cv: '/cv/'
-  };
+  var ALIASES = { ls: 'projects', 'private': 'products', skills: 'stack', demos: 'demo', email: 'contact' };
 
-  function println(text, cls) {
+  /* Addresses in the text become links. */
+  var ADDRESS = /([\w.]+@[\w.]+\.\w+)|(?:github\.com|huggingface\.co|linkedin\.com|omercanatli\.com|resposapp\.com|shorties\.tr)[^\s,]*/g;
+  function linked(text) {
+    return esc(text).replace(ADDRESS, function (all, mail) {
+      return mail
+        ? '<a href="mailto:' + mail + '">' + mail + '</a>'
+        : '<a href="https://' + all + '" target="_blank" rel="noreferrer">' + all + '</a>';
+    });
+  }
+
+  function rowHtml(r) {
+    var name = esc(r.name);
+    if (r.run) name = '<button type="button" data-run="' + r.run + '">' + name + '</button>';
+    else if (r.to) name = '<a href="' + r.to + '">' + name + '</a>';
+    return '<div class="cli-row"><div>' + name + '</div><div>' +
+      r.lines.map(function (line, n) {
+        return '<div' + (n ? ' class="text-on-surface-variant"' : '') + '>' + linked(line) + '</div>';
+      }).join('') + '</div></div>';
+  }
+
+  function blockHtml(items) {
+    return items.map(function (item) {
+      if (typeof item !== 'string') return rowHtml(item);
+      if (!item) return '<div class="cli-gap"></div>';
+      if (item.indexOf('# ') === 0) return '<div class="text-tertiary-fixed-dim">' + esc(item.slice(2)) + '</div>';
+      return '<div>' + linked(item) + '</div>';
+    }).join('');
+  }
+
+  function add(cls, html) {
     var div = document.createElement('div');
-    div.className = cls || 'text-on-surface-variant whitespace-pre-wrap';
-    div.textContent = text;
+    div.className = cls;
+    div.style.flex = 'none';   /* the output is a flex column, without this its rows get squeezed */
+    div.innerHTML = html;
     out.appendChild(div);
+    return div;
   }
 
-  function printPrompt(cmd) {
-    var div = document.createElement('div');
-    div.className = 'mt-space-xs';
-    div.innerHTML = '<span class="text-primary-fixed-dim">guest@oca.dev:~$</span> <span class="text-primary">' + esc(cmd) + '</span>';
-    out.appendChild(div);
-  }
+  function print(raw) {
+    var cmd = raw.toLowerCase();
+    if (ALIASES.hasOwnProperty(cmd)) cmd = ALIASES[cmd];
+    var prompt = add('mt-space-xs', '<span class="text-primary-fixed-dim">guest@oca.dev:~$</span> <span class="text-primary">' + esc(raw) + '</span>');
 
-  function printBlock(lines) {
-    var pre = document.createElement('pre');
-    pre.className = 'p-space-sm bg-surface-container-low/60 rounded text-primary-fixed text-[12px] leading-relaxed overflow-x-auto whitespace-pre-wrap';
-    pre.style.border = '1px solid rgba(255,255,255,0.05)';
-    pre.textContent = lines.join('\n');
-    out.appendChild(pre);
-  }
-
-  function run(raw) {
-    var cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    printPrompt(raw.trim());
-
-    if (cmd === 'clear') { out.innerHTML = ''; boot(); return; }
-
-    if (cmd === 'ls') { cmd = 'projects'; }
-
-    if (cmd === 'demo' || cmd === 'cv') {
-      println(lang() === 'tr' ? 'Açılıyor: ' + LINKS[cmd] : 'Opening ' + LINKS[cmd], 'text-tertiary-fixed-dim');
-      window.open(LINKS[cmd], cmd === 'demo' ? '_blank' : '_self');
-      out.scrollTop = out.scrollHeight;
-      return;
-    }
-
-    if (COMMANDS[cmd]) {
-      printBlock(COMMANDS[cmd][lang()]);
+    if (cmd === 'cv') {
+      add('text-tertiary-fixed-dim', lang() === 'tr' ? 'Açılıyor: /cv/' : 'Opening /cv/');
+    } else if (COMMANDS.hasOwnProperty(cmd)) {
+      var c = COMMANDS[cmd];
+      var block = add('cli-block p-space-sm bg-surface-container-low/60 rounded text-primary-fixed' + (c.wide ? ' cli-wide' : ''), blockHtml(c[lang()]));
+      block.style.border = '1px solid rgba(255,255,255,0.05)';
+      if (c.key) block.style.setProperty('--key', c.key);
     } else {
-      println(
-        lang() === 'tr'
-          ? 'komut bulunamadı: ' + cmd + " — kullanılabilir komutlar için 'help' yaz"
-          : 'command not found: ' + cmd + " — type 'help' for the list",
-        'text-error'
-      );
+      add('text-error', esc(lang() === 'tr'
+        ? 'komut bulunamadı: ' + raw + '. Liste için help yaz.'
+        : 'command not found: ' + raw + '. Type help for the list.'));
     }
-    out.scrollTop = out.scrollHeight;
+    return prompt;
+  }
+
+  function run(value) {
+    var raw = value.trim();
+    if (!raw) return;
+    if (raw.toLowerCase() === 'clear') { ran = []; redraw(); out.scrollTop = 0; return; }
+    ran.push(raw);
+    var prompt = print(raw);
+    /* Start of the answer at the top. A long answer used to open at its last line. */
+    out.scrollTop += prompt.getBoundingClientRect().top - out.getBoundingClientRect().top - 12;
+    if (raw.toLowerCase() === 'cv') window.location.href = '/cv/';
   }
 
   function boot() {
     var tr = lang() === 'tr';
-    var wrap = document.createElement('div');
-    wrap.className = 'text-on-surface-variant font-label-code-sm text-label-code-sm flex flex-col gap-space-3xs';
-    wrap.innerHTML =
-      '<div>• ' + (tr ? 'PROFİL YÜKLENİYOR [ÖMER CAN ATLI]...' : 'LOADING PROFILE [ÖMER CAN ATLI]...') + ' <span class="text-tertiary-fixed-dim">OK</span></div>' +
-      '<div>• ' + (tr ? 'AÇIK DEPOLAR: 4' : 'PUBLIC REPOSITORIES: 4') + ' <span class="text-tertiary-fixed-dim">' + (tr ? 'İNDEKSLENDİ' : 'INDEXED') + '</span></div>' +
-      '<div>• ' + (tr ? 'DURUM: ' : 'STATUS: ') + '<span class="text-primary-container">' + (tr ? 'STAJ VE YENİ MEZUN POZİSYONLARINA AÇIK' : 'OPEN TO INTERNSHIPS AND NEW-GRAD ROLES') + '</span></div>' +
-      '<div>• ' + (tr ? 'YAZ ' : 'TYPE ') + '<span class="text-primary-fixed">help</span>' + (tr ? ' YA DA YUKARIDAKİ KISAYOLLARI KULLAN.' : ' OR USE THE SHORTCUTS ABOVE.') + '</div>';
-    out.appendChild(wrap);
+    var line = function (text, cls, value, rest) {
+      return '<div>• ' + text + ' <span class="' + cls + '">' + value + '</span>' + (rest || '') + '</div>';
+    };
+    add('text-on-surface-variant font-label-code-sm text-label-code-sm flex flex-col gap-space-3xs',
+      line(tr ? 'PROFİL YÜKLENİYOR [ÖMER CAN ATLI]...' : 'LOADING PROFILE [ÖMER CAN ATLI]...', 'text-tertiary-fixed-dim', 'OK') +
+      line((tr ? 'AÇIK KAYNAK PROJE: ' : 'OPEN-SOURCE PROJECTS: ') + OPEN_SOURCE.en.length, 'text-tertiary-fixed-dim', tr ? 'İNDEKSLENDİ' : 'INDEXED') +
+      line(tr ? 'DURUM:' : 'STATUS:', 'text-primary-container', tr ? 'STAJ VE YENİ MEZUN POZİSYONLARINA AÇIK' : 'OPEN TO INTERNSHIPS AND NEW-GRAD ROLES') +
+      line(tr ? 'YAZ' : 'TYPE', 'text-primary-fixed', 'help', tr ? ' YA DA YUKARIDAKİ KISAYOLLARI KULLAN.' : ' OR USE THE SHORTCUTS ABOVE.'));
   }
 
-  boot();
-  run('whoami');
+  function redraw() {
+    out.innerHTML = '';
+    boot();
+    ran.forEach(print);
+  }
+
+  ran = ['whoami'];
+  redraw();
+
+  /* The EN / TR switch changes the lang attribute. Print the screen again in that language. */
+  var shown = lang();
+  new MutationObserver(function () {
+    if (lang() === shown) return;
+    shown = lang();
+    redraw();
+    out.scrollTop = ran.length > 1 ? out.scrollHeight : 0;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var value = input.value;
-    if (value.trim()) { history.unshift(value.trim()); historyPos = -1; }
+    if (value.trim()) { typed.unshift(value.trim()); typedPos = -1; }
     run(value);
     input.value = '';
   });
@@ -282,16 +329,26 @@
   input.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowUp') {
       e.preventDefault();
-      if (historyPos < history.length - 1) { historyPos++; input.value = history[historyPos]; }
+      if (typedPos < typed.length - 1) { typedPos++; input.value = typed[typedPos]; }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      if (historyPos > 0) { historyPos--; input.value = history[historyPos]; }
-      else { historyPos = -1; input.value = ''; }
+      if (typedPos > 0) { typedPos--; input.value = typed[typedPos]; }
+      else { typedPos = -1; input.value = ''; }
     }
   });
 
+  /* On a phone, focusing the input would open the keyboard over the answer. */
+  var hasMouse = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  function runFromClick(cmd) {
+    run(cmd);
+    if (hasMouse) input.focus({ preventScroll: true });
+  }
   document.querySelectorAll('.cmd-shortcut').forEach(function (btn) {
-    btn.addEventListener('click', function () { run(btn.getAttribute('data-cmd')); input.focus(); });
+    btn.addEventListener('click', function () { runFromClick(btn.getAttribute('data-cmd')); });
+  });
+  out.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-run]');
+    if (btn) runFromClick(btn.getAttribute('data-run'));
   });
 
   /* Local time in İstanbul, so a visitor can tell whether it is a sane hour. */

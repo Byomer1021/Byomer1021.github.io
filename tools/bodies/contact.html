@@ -6,15 +6,15 @@
 <span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span>
 <span class="tracking-widest uppercase">[ 05 // TERMINAL ]</span>
 <span class="text-outline-variant">/</span>
-<span class="text-on-surface-variant tracking-widest uppercase">MALTEPE, İSTANBUL — UTC+03</span>
+<span class="text-on-surface-variant tracking-widest uppercase">MALTEPE, İSTANBUL • UTC+03</span>
 </div>
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-on-surface tracking-tight">
 <span data-lang="en">Get in touch</span>
 <span data-lang="tr">İletişime geç</span>
 </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">Open to internships and new-graduate roles in backend, AI and full-stack development. Email is the fastest route; the terminal below answers the usual questions if you would rather poke around first.</span>
-<span data-lang="tr">Backend, yapay zekâ ve full-stack geliştirme alanlarında staj ve yeni mezun pozisyonlarına açığım. En hızlı yol e-posta; önce kurcalamak istersen aşağıdaki terminal sık sorulanları cevaplıyor.</span>
+<span data-lang="en">Open to internships and new-graduate roles in backend, AI and full-stack development. Email is the fastest route. If you would rather poke around first, the terminal below answers the usual questions.</span>
+<span data-lang="tr">Backend, yapay zekâ ve full-stack geliştirme alanlarında staj ve yeni mezun pozisyonlarına açığım. En hızlı yol e-posta. Önce kurcalamak istersen aşağıdaki terminal sık sorulanları cevaplıyor.</span>
 </p>
 </div>
 
@@ -48,15 +48,18 @@
 <div class="flex items-center gap-space-xs shrink-0">
 <span class="font-label-code-sm text-label-code-sm text-outline-variant uppercase">RUN:</span>
 <button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="whoami" style="border: 1px solid rgba(255,255,255,0.05);" type="button">whoami</button>
-<button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="contact" style="border: 1px solid rgba(255,255,255,0.05);" type="button">contact</button>
 <button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="projects" style="border: 1px solid rgba(255,255,255,0.05);" type="button">projects</button>
+<button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="products" style="border: 1px solid rgba(255,255,255,0.05);" type="button">products</button>
+<button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="demo" style="border: 1px solid rgba(255,255,255,0.05);" type="button">demo</button>
 <button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="stack" style="border: 1px solid rgba(255,255,255,0.05);" type="button">stack</button>
+<button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="experience" style="border: 1px solid rgba(255,255,255,0.05);" type="button">experience</button>
+<button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-primary rounded transition-colors" data-cmd="contact" style="border: 1px solid rgba(255,255,255,0.05);" type="button">contact</button>
 <button class="cmd-shortcut px-space-xs py-space-3xs font-label-code-sm text-label-code-sm bg-surface-container-high/60 hover:bg-surface-container-high text-outline rounded transition-colors" data-cmd="clear" style="border: 1px solid rgba(255,255,255,0.05);" type="button">clear</button>
 </div>
-<span class="font-label-code-sm text-label-code-sm text-outline-variant hidden md:inline-block shrink-0">↑ ↓ FOR HISTORY</span>
+<span class="font-label-code-sm text-label-code-sm text-outline-variant hidden xl:inline-block shrink-0">↑ ↓ FOR HISTORY</span>
 </div>
 
-<div aria-live="polite" class="p-space-md h-[420px] overflow-y-auto flex flex-col gap-space-xs font-label-code-md text-label-code-md text-on-surface select-text scroll-smooth" id="cli-output"></div>
+<div aria-live="polite" class="p-space-md overflow-y-auto flex flex-col gap-space-xs font-label-code-md text-label-code-md text-on-surface select-text" id="cli-output" style="flex: 1 1 460px;"></div>
 
 <form class="px-space-md py-space-sm bg-surface-container-low/70 flex items-center gap-space-xs" id="cli-form" style="border-top: 1px solid rgba(255,255,255,0.06);">
 <span class="font-label-code-md text-label-code-md text-primary-fixed-dim select-none shrink-0">guest@oca.dev:~$</span>
@@ -80,7 +83,7 @@
 
 <div class="flex flex-col gap-space-2xs">
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider">
-<span data-lang="en">[ 01 // EMAIL — FASTEST ]</span><span data-lang="tr">[ 01 // E-POSTA — EN HIZLI ]</span>
+<span data-lang="en">[ 01 // EMAIL • FASTEST ]</span><span data-lang="tr">[ 01 // E-POSTA • EN HIZLI ]</span>
 </span>
 <div class="flex items-stretch gap-space-2xs">
 <a class="flex-1 min-w-0 px-space-sm py-space-xs rounded bg-surface-container-low/70 font-label-code-sm text-label-code-sm text-primary hover:text-white hover:bg-surface-container-high transition-colors break-all flex items-center" href="mailto:atli.omercan_2001@hotmail.com" id="email-link" style="border: 1px solid rgba(255,255,255,0.08);">atli.omercan_2001@hotmail.com</a>
@@ -91,17 +94,17 @@
 </div>
 
 <div class="flex flex-col gap-space-2xs">
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider">[ 02 // ELSEWHERE ]</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider"><span data-lang="en">[ 02 // ELSEWHERE ]</span><span data-lang="tr">[ 02 // DİĞER ADRESLER ]</span></span>
 <a class="group flex items-center justify-between gap-space-sm px-space-sm py-space-xs rounded bg-surface-container-low/70 hover:bg-surface-container-high transition-colors" href="https://www.linkedin.com/in/%C3%B6mer-can-atli-8a9b491b5/" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <span class="font-label-code-sm text-label-code-sm text-on-surface group-hover:text-primary transition-colors">LinkedIn</span>
 <span class="material-symbols-outlined text-[14px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </a>
 <a class="group flex items-center justify-between gap-space-sm px-space-sm py-space-xs rounded bg-surface-container-low/70 hover:bg-surface-container-high transition-colors" href="https://github.com/Byomer1021" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
-<span class="font-label-code-sm text-label-code-sm text-on-surface group-hover:text-primary transition-colors">GitHub — Byomer1021</span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface group-hover:text-primary transition-colors">GitHub • Byomer1021</span>
 <span class="material-symbols-outlined text-[14px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </a>
-<a class="group flex items-center justify-between gap-space-sm px-space-sm py-space-xs rounded bg-surface-container-low/70 hover:bg-surface-container-high transition-colors" href="https://huggingface.co/spaces/byomer1021/otonomarac" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
-<span class="font-label-code-sm text-label-code-sm text-on-surface group-hover:text-primary transition-colors">Hugging Face — live demo</span>
+<a class="group flex items-center justify-between gap-space-sm px-space-sm py-space-xs rounded bg-surface-container-low/70 hover:bg-surface-container-high transition-colors" href="https://huggingface.co/byomer1021" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<span class="font-label-code-sm text-label-code-sm text-on-surface group-hover:text-primary transition-colors">Hugging Face • <span data-lang="en">four live demos</span><span data-lang="tr">dört canlı demo</span></span>
 <span class="material-symbols-outlined text-[14px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </a>
 </div>

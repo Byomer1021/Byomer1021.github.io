@@ -121,25 +121,19 @@ def rows():
     return "\n\n".join(out)
 
 
-def terminal(lang, pad=13, width=72):
-    """Lines of a JS string array for the terminal's `stack` command."""
-    lines = []
+def terminal(lang):
+    """Rows of the terminal's `stack` command, see contact.script.js."""
+    out = []
     for key, key_tr, *_rest, items in GROUPS:
         head = (key if lang == "en" else key_tr).lower()
-        if len(head) >= pad:                       # "databases & tools"
-            head = head.split(" ")[-1]
-        if lang == "tr":
+        if lang == "en":
+            head = {"databases & tools": "tools", "core concepts": "concepts"}.get(head, head)
+        else:
             items = [TURKISH.get(i, i) for i in items]
-        line = head.ljust(pad)
-        for n, item in enumerate(items):
-            piece = item if n == 0 else " · " + item
-            if len(line) + len(piece) > width:
-                lines.append(line)
-                line, piece = " " * pad, item
-            line += piece
-        lines.append(line)
-    assert not any("'" in line for line in lines)
-    return ",\n".join(f"        '{line}'" for line in lines)
+        text = " · ".join(items)
+        assert '"' not in head + text
+        out.append(f'        row("{head}", "{text}")')
+    return ",\n".join(out)
 
 
 def for_pdf(short=False):

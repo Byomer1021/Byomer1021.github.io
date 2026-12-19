@@ -1,0 +1,11 @@
+<style>
+/* Terminal output. A row is a name and its text, the text wraps under itself. */
+.cli-block { font: 400 12px/1.65 "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+.cli-row { display: grid; grid-template-columns: var(--key, 13ch) minmax(0, 1fr); column-gap: 1ch; }
+.cli-gap { height: 0.7em; }
+.cli-block a, .cli-block button { color: #fff; text-decoration: underline; text-decoration-color: rgba(0, 245, 255, 0.45); text-underline-offset: 3px; text-align: left; }
+.cli-block a:hover, .cli-block button:hover { color: #00f5ff; }
+@media (max-width: 640px) {
+  .cli-wide .cli-row { grid-template-columns: minmax(0, 1fr); margin-bottom: 0.5em; }
+}
+</style>

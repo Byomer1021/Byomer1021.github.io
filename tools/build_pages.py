@@ -300,9 +300,19 @@ def check_inline_scripts(path, text):
     return not problems
 
 
+def check_terminal():
+    """The terminal's project list used to fall behind the project pages."""
+    script = (BODIES / "contact.script.js").read_text(encoding="utf-8")
+    missing = [s for s, _ in PROJECT_RING if script.count(f'project("{s}",') < 2]
+    for slug in missing:
+        print(f"  !! contact.script.js: {slug} is not in the terminal in both languages",
+              file=sys.stderr)
+    return not missing
+
+
 def build():
     written = []
-    ok_scripts = True
+    ok_scripts = check_terminal()
     for name, out_path, active, title, desc in PAGES:
         body_file = BODIES / f"{name}.html"
         if not body_file.exists():
