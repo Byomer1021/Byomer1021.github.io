@@ -98,9 +98,10 @@ PRODUCTS = [
     },
 ]
 
-# Built for a real person but with no user yet, so neither a product nor open
-# source. Three-page PDF and website only: the one-page CV is full. When it is in
-# use, move it to PRODUCTS and say so in the summary.
+# Not finished and the code is not public, so neither a product nor open source.
+# Three-page PDF and website only: the one-page CV is full. When dosya-arama is in
+# use, move it to PRODUCTS and say so in the summary. gözcü's numbers are from the
+# validation split; replace them when the test run is done.
 IN_DEVELOPMENT = [
     {
         "name": "dosya-arama",
@@ -119,6 +120,23 @@ IN_DEVELOPMENT = [
             "Windows installer. Tested on my own machine, not yet installed for the user.",
         ],
         "stack": "Python · MCP · multilingual-e5 · BM25 · SQLite · Tesseract",
+    },
+    {
+        "name": "gözcü",
+        "role": "Creator & Lead Developer",
+        "link": "omercanatli.com/projects/gozcu",
+        "url": "https://omercanatli.com/projects/gozcu/",
+        "bullets": [
+            "An assistant for computers with no network, answering Turkish questions about "
+            "drone and thermal camera footage. A detector does the counting, never the "
+            "language model.",
+            "On thermal drone frames the ready-made detector scored 0.08 mAP50 and the "
+            "fine-tuned one 0.88. Exact counts reach 75% on fixed thermal cameras.",
+            "OpenVINO cut a thermal frame from 124 to 81 ms on the CPU with the same "
+            "accuracy. All results are on validation data. The test questions are still to "
+            "be written.",
+        ],
+        "stack": "Python · PyTorch · YOLO26 · OpenVINO · llama.cpp · Qwen3.5",
     },
 ]
 
