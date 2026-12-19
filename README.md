@@ -10,7 +10,7 @@ Kişisel portfolyo sitesi. Türkçe için sağ üstteki **TR** anahtarına bas.
 | URL | Contents |
 |---|---|
 | `/` | About: profile, education, languages, technical skills, work experience |
-| `/projects/` | Card grid: nine open-source projects, the graduation project, one tool in development, three products and three hobby projects |
+| `/projects/` | Card grid: nine open-source projects, the graduation project, two projects in development, three products and three hobby projects |
 | `/projects/<name>/` | One page per project: figures, measurements, docs and links |
 | `/method/` | Four working rules and the table of measurements that changed a decision |
 | `/cv/` | Full CV, downloadable as PDF |
@@ -82,6 +82,20 @@ python tools/make_dosya_arama_card.py
 ```
 
 When it has a real user, move the card to Products and fix the counts in the text.
+
+## gözcü
+
+`/projects/gozcu/` is an offline Turkish image assistant, still in development. Its
+repository is private for now. The figure reruns the detector on one HIT-UAV frame
+and stops if the numbers on the page no longer hold:
+
+```bash
+python tools/make_gozcu_card.py
+```
+
+HIT-UAV is CC BY 4.0, so its frames may be shown with credit. Frames from VisDrone,
+LLVIP or FLIR may not be put on this site. All numbers on the page are validation
+numbers. Replace them when the locked test split has been opened.
 
 ## The PayFlow playground
 

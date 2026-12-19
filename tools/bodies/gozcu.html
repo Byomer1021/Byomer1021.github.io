@@ -1,0 +1,267 @@
+<div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-2xl flex flex-col gap-space-3xl">
+
+<!-- ============================ HEADER ============================ -->
+<header class="flex flex-col gap-space-md">
+<a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase w-fit" href="/projects/">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span data-lang="en">ALL PROJECTS</span><span data-lang="tr">TÜM PROJELER</span>
+</a>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-primary tracking-tight">gözcü</h1>
+<span class="font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(0,245,255,0.35);">IN DEVELOPMENT · TEST SET NOT WRITTEN YET</span>
+</div>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">An image assistant that answers questions in Turkish about drone and fixed-camera footage, in colour and in thermal. How many people are there? Is there an animal? What changed between these two frames? It is being built for a computer with no network connection, so every model runs locally on an ordinary laptop processor.</span>
+<span data-lang="tr">İHA ve sabit kamera görüntüleri hakkında Türkçe soru cevaplayan bir görüntü asistanı. Hem renkli hem termal görüntüde çalışıyor. Kaç kişi var? Hayvan var mı? Bu iki kare arasında ne değişti? Ağ bağlantısı olmayan bir bilgisayar için yapılıyor, bu yüzden bütün modeller yerelde, sıradan bir dizüstünün işlemcisinde çalışıyor.</span>
+</p>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">Every number here comes from validation data, the same data I used to pick models and thresholds, so treat them as optimistic. The test split is still locked. It will be opened once, at the end.</span>
+<span data-lang="tr">Buradaki bütün sayılar doğrulama verisinden. Modelleri ve eşikleri de aynı veriyle seçtim, yani sayılar iyimser. Test bölümü hâlâ kilitli. En sonda, bir kez açılacak.</span>
+</p>
+
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-outline font-label-code-sm text-label-code-sm tracking-wider uppercase" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span data-lang="en">PRIVATE REPOSITORY FOR NOW</span><span data-lang="tr">ŞİMDİLİK ÖZEL REPO</span>
+</span>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary">0.08 → 0.88</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">mAP50 on thermal drone frames (HIT-UAV), ready-made model → fine-tuned</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">termal İHA karelerinde mAP50 (HIT-UAV), hazır model → ince ayarlı</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">75% · 52% · 33%</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">counts that match the labels: fixed thermal, thermal drone, colour drone</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">etiketle tutan sayım: sabit termal, termal İHA, renkli İHA</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-secondary">23% → 56%</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">thermal frame pairs with the right number of arrivals and departures</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">gelen ve giden sayısı tam tutan termal kare çifti</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">124 → 81 ms</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">per thermal frame on the CPU, PyTorch → OpenVINO, same accuracy</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">işlemcide termal kare başına, PyTorch → OpenVINO, doğruluk aynı</span>
+</div>
+</div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<img alt="A thermal drone frame with six labelled people. The detector finds five, misses one and reports one that is not there, so its answer is also six. The vision model answers three" class="w-full h-auto" data-alt-en="A thermal drone frame with six labelled people. The detector finds five, misses one and reports one that is not there, so its answer is also six. The vision model answers three" data-alt-tr="Altı kişinin etiketli olduğu termal bir İHA karesi. Dedektör beşini buluyor, birini kaçırıyor, olmayan birini de bildiriyor, cevabı yine altı oluyor. Görsel model üç diyor" loading="lazy" src="/assets/img/gozcu-card.png"/>
+<div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
+<p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
+<span data-lang="en">Six is the right number, and the assistant got there by luck. It missed one person and reported another at the left edge, where there is none. The two mistakes cancelled out. This is why I never judge the system from one good-looking example. The frame is from HIT-UAV (Suo et al., Scientific Data 10, 227, 2023), used under CC BY 4.0. I added the boxes and the zoom.</span>
+<span data-lang="tr">Altı doğru sayı, ama asistan oraya şans eseri vardı. Bir kişiyi kaçırdı, sol kenarda da olmayan birini bildirdi. İki hata birbirini götürdü. Sistemi güzel görünen tek bir örneğe bakarak değerlendirmememin sebebi bu. Kare HIT-UAV veri setinden (Suo vd., Scientific Data 10, 227, 2023), CC BY 4.0 ile kullanılıyor. Kutuları ve yakınlaştırmayı ben ekledim.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ HOW ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The number never comes from a language model</span>
+<span data-lang="tr">Sayıyı hiçbir zaman dil modeli söylemiyor</span>
+</h2>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">A detector lists what is in the frame. The question is parsed separately, and the answer is read off that list. "How many vehicles" is the length of a list, so when the count is wrong I can tell whether the detector missed something or the question was misunderstood. If someone asks about a thing the model was never trained on, the assistant says so instead of answering zero.</span>
+<span data-lang="tr">Bir dedektör karede ne olduğunu listeliyor. Soru ayrıca çözümleniyor, cevap da o listeden okunuyor. "Kaç araç var" sorusunun cevabı bir listenin uzunluğu. Böylece sayı yanlış çıktığında dedektör mü kaçırdı, soru mu yanlış anlaşıldı, ayırabiliyorum. Modelin hiç öğrenmediği bir şey sorulursa asistan sıfır demek yerine onu tanımadığını söylüyor.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">Two frames from a moving drone cannot be compared directly, because everything shifts. The second frame is first aligned to the first one. An object counts as gone only if the detector does not see it in that spot even faintly. Without this second look, a flickering detection turns into a person who left.</span>
+<span data-lang="tr">Hareket eden bir İHA'nın iki karesi doğrudan karşılaştırılamıyor, çünkü her şey kayıyor. Önce ikinci kare birinciye hizalanıyor. Bir nesneye gitti denmesi için dedektörün onu o noktada soluk bile görmemesi gerekiyor. Bu ikinci bakış olmadan, bir görünüp bir kaybolan tespit giden bir kişiye dönüşüyor.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The question I want to answer is whether this is better than handing the picture to a vision model and simply asking. Both run on the same laptop. The test questions for that comparison will be written by people, in their own words and without looking at the code. Whoever knows which words the parser accepts ends up using exactly those.</span>
+<span data-lang="tr">Asıl cevaplamak istediğim soru, bunun görüntüyü bir görsel dil modeline verip doğrudan sormaktan daha iyi olup olmadığı. İkisi de aynı dizüstünde çalışıyor. Bu karşılaştırmanın test sorularını insanlar kendi cümleleriyle, koda bakmadan yazacak. Çözümleyicinin hangi kelimeleri tanıdığını bilen biri farkında olmadan tam da onları kullanır.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ RESOLUTION ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Nine hours of training moved the count by 0.2 points</span>
+<span data-lang="tr">Dokuz saatlik eğitim sayımı 0,2 puan oynattı</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">Colour drone footage was the weakest part, since a person there can be a few pixels tall. Giving the existing model larger images helped right away, with no retraining. That looked like a good reason to train on larger images as well, so I did.</span>
+<span data-lang="tr">En zayıf yer renkli İHA görüntüleriydi, orada bir insan birkaç piksel boyunda olabiliyor. Var olan modele daha büyük görüntü vermek, hiç eğitim yapmadan işe yaradı. Bu, büyük görüntülerle eğitmek için de iyi bir sebep gibi göründü. Eğittim.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">colour drone frames (VisDrone)</span><span data-lang="tr">renkli İHA kareleri (VisDrone)</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">input size</span><span data-lang="tr">giriş boyu</span></th>
+<th class="text-right p-space-md font-normal">mAP50</th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">correct counts</span><span data-lang="tr">doğru sayım</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">model trained at 640</span><span data-lang="tr">640'ta eğitilmiş model</span></td>
+<td class="p-space-md text-right">640</td>
+<td class="p-space-md text-right">0.544</td>
+<td class="p-space-md text-right">25.8%</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">the same model, larger input</span><span data-lang="tr">aynı model, daha büyük giriş</span></td>
+<td class="p-space-md text-right">1280</td>
+<td class="p-space-md text-right">0.647</td>
+<td class="p-space-md text-right text-primary">32.6%</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">retrained at 960</span><span data-lang="tr">960'ta yeniden eğitilmiş model</span></td>
+<td class="p-space-md text-right">1280</td>
+<td class="p-space-md text-right">0.678</td>
+<td class="p-space-md text-right text-primary">32.8%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">Training improved where the boxes land, and almost the whole gain in counting came from the input size. It costs time, 97 ms per frame becomes 392. Thermal frames went the other way and lost accuracy when enlarged, so they stay at 640. The comparison has a flaw I noticed afterwards. The shorter run made the training library switch to another optimizer, so resolution is not the only thing that differs between the two models.</span>
+<span data-lang="tr">Eğitim kutuların yerini iyileştirdi, sayımdaki kazancın neredeyse tamamı ise giriş boyundan geldi. Bedeli süre, kare başına 97 ms 392'ye çıkıyor. Termal kareler ters yönde gitti ve büyütülünce doğruluk kaybetti, onlar 640'ta kalıyor. Karşılaştırmanın sonradan fark ettiğim bir kusuru var. Koşu kısalınca eğitim kütüphanesi başka bir optimizöre geçmiş. Yani iki model arasındaki tek fark çözünürlük değil.</span>
+</p>
+</section>
+
+<!-- ============================ PILOT ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">A first look at the comparison</span>
+<span data-lang="tr">Karşılaştırmaya ilk bakış</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">I asked 21 counting questions about 15 validation frames, all from a fixed template. It was a trial run to see that the pieces work, and it is far too small to conclude anything from. Still, the pattern is worth testing properly.</span>
+<span data-lang="tr">15 doğrulama karesi hakkında, hepsi aynı kalıptan çıkan 21 sayma sorusu sordum. Parçaların çalıştığını görmek için yapılmış bir denemeydi ve bir sonuca varmak için çok küçük. Yine de ortaya çıkan örüntü düzgün bir testi hak ediyor.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">correct answers</span><span data-lang="tr">doğru cevap</span></th>
+<th class="text-right p-space-md font-normal">gözcü</th>
+<th class="text-right p-space-md font-normal">Qwen3.5-2B</th>
+<th class="text-right p-space-md font-normal">Qwen3.5-4B</th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">thermal, drone</span><span data-lang="tr">termal, İHA</span></td>
+<td class="p-space-md text-right text-primary">5/9</td>
+<td class="p-space-md text-right">2/9</td>
+<td class="p-space-md text-right">1/9</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">thermal, fixed camera</span><span data-lang="tr">termal, sabit kamera</span></td>
+<td class="p-space-md text-right text-primary">3/3</td>
+<td class="p-space-md text-right">2/3</td>
+<td class="p-space-md text-right">2/3</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">colour, fixed camera at night</span><span data-lang="tr">renkli, gece sabit kamera</span></td>
+<td class="p-space-md text-right">1/3</td>
+<td class="p-space-md text-right">0/3</td>
+<td class="p-space-md text-right text-primary">3/3</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">colour, drone</span><span data-lang="tr">renkli, İHA</span></td>
+<td class="p-space-md text-right">1/6</td>
+<td class="p-space-md text-right text-primary">2/6</td>
+<td class="p-space-md text-right">1/6</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-body-md text-body-md"><span data-lang="en">total</span><span data-lang="tr">toplam</span></td>
+<td class="p-space-md text-right">10/21</td>
+<td class="p-space-md text-right">6/21</td>
+<td class="p-space-md text-right">7/21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">The vision models were nearly blind on thermal footage from the air, and took 17 to 25 seconds per question on this processor. On a night street with a few large people the bigger one got all three right and mine got one. The lucky frame above is among my ten.</span>
+<span data-lang="tr">Görsel modeller havadan çekilmiş termal görüntüde neredeyse hiçbir şey göremedi ve bu işlemcide soru başına 17-25 saniye harcadı. Birkaç kişinin yakından göründüğü gece sokağında ise büyük olanı üçünü de bildi, benimki birini. Yukarıdaki şanslı kare de benim on doğrumun içinde.</span>
+</p>
+</section>
+
+<!-- ============================ OFFLINE ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The libraries were calling home</span>
+<span data-lang="tr">Kütüphaneler dışarıya haber veriyordu</span>
+</h2>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">On a closed network nothing can get out anyway. I wanted the stronger claim, that the program does not try. Reading the installed code showed that the detection library, the OpenVINO tools and the interface library all report usage statistics by default. All of them are switched off now, and automated tests fail if the detection library or the OpenVINO tools start again.</span>
+<span data-lang="tr">Kapalı bir ağdan zaten hiçbir şey çıkamaz. Ben daha güçlü olanını istedim, programın dışarı çıkmayı denememesini. Kurulu kodu okuyunca tespit kütüphanesinin, OpenVINO araçlarının ve arayüz kütüphanesinin varsayılan olarak kullanım istatistiği gönderdiğini gördüm. Hepsi artık kapalı. Tespit kütüphanesi ya da OpenVINO araçları yeniden göndermeye başlarsa otomatik testler hata veriyor.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ LIMITS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What is not claimed here</span>
+<span data-lang="tr">Burada iddia edilmeyenler</span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT DONE YET</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The questions</span>
+<span data-lang="tr">Sorular</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The plan is 60 questions for development and 300 for the test, all written by people. The writing tool, the rules and the scoring are ready, the questions are not. Until then there is no figure for how often the assistant answers a real question correctly.</span>
+<span data-lang="tr">Plan, geliştirme için 60, test için 300 soru ve hepsini insanların yazması. Yazma aracı, kurallar ve puanlama hazır, sorular henüz yok. O zamana kadar asistanın gerçek bir soruyu ne sıklıkla doğru cevapladığını söyleyen bir sayı da yok.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT TESTED</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">With the cable pulled out</span>
+<span data-lang="tr">Ağ bağlantısı kesikken</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Everything runs locally, but I have not installed it from scratch on a machine with its network switched off. That is a step of its own and it comes near the end.</span>
+<span data-lang="tr">Her şey yerelde çalışıyor, ama onu ağı kapalı bir makineye sıfırdan kurup denemedim. Bu ayrı bir adım ve sona yakın yapılacak.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT SOLVED</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Crowded streets from above</span>
+<span data-lang="tr">Yukarıdan kalabalık sokaklar</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">With dozens of vehicles in view, only a third of the counts are right. Asking what changed between two such frames does not work at all yet, 2% of the pairs come out fully correct. The assistant reports more arrivals and departures than there are.</span>
+<span data-lang="tr">Karede onlarca araç varken sayımların ancak üçte biri doğru. Böyle iki kare arasında neyin değiştiğini sormak ise henüz hiç işe yaramıyor, çiftlerin %2'si tam doğru çıkıyor. Asistan olandan fazla geliş ve gidiş bildiriyor.</span>
+</p>
+</div>
+
+</div>
+<p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
+<span data-lang="en">A count is correct when it equals the label, with a 10% tolerance from 16 objects up. Training and evaluation data: HIT-UAV (Suo et al., 2023), BIRDSAI (Bondi et al., 2020), VisDrone (Zhu et al., 2021) and LLVIP (Jia et al., 2021). Only HIT-UAV appears as an image here.</span>
+<span data-lang="tr">Bir sayım etiketle aynıysa doğru sayılıyor, 16 nesneden itibaren %10 tolerans var. Eğitim ve ölçüm verisi: HIT-UAV (Suo vd., 2023), BIRDSAI (Bondi vd., 2020), VisDrone (Zhu vd., 2021) ve LLVIP (Jia vd., 2021). Burada görüntü olarak yalnız HIT-UAV var.</span>
+</p>
+</section>
+
+<!-- NEXT -->
+
+</div>
