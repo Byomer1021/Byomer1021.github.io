@@ -76,7 +76,7 @@ PAGES = [
      "Turkish question answering over GTÜ's regulations, and a controlled test: article chunks against equal-count windows, on 150 frozen test questions."),
     ("cad-guidance", "projects/cad-guidance/index.html", "projects",
      "cad-guidance-plugin — Ömer Can Atlı",
-     "A FreeCAD assistant for architecture students: a rule checker finds what breaks the course rubric and a small offline model explains each error. Graduation project, team of four, in progress."),
+     "A FreeCAD assistant for architecture students: a rule checker, also served as MCP tools, finds what breaks the course rubric and a small offline model explains each error. Graduation project, team of four, in progress."),
     ("dosya-arama", "projects/dosya-arama/index.html", "projects",
      "dosya-arama — Ömer Can Atlı",
      "Case-file search for a lawyer who uses ChatGPT: documents are indexed on the lawyer's own computer and only the closest passages are sent, with their page numbers. In development."),

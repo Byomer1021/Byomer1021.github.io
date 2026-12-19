@@ -17,8 +17,8 @@
 <span data-lang="tr">Planını çizen mimarlık öğrencisi için FreeCAD'in içinde çalışan bir asistan. Bir kural denetleyicisi çizimi okuyup dersin rubriğine uymayan yerleri listeliyor. Öğrencinin kendi bilgisayarında çalışan küçük bir dil modeli de her hatayı ve nasıl düzeltileceğini anlatıyor. Model çizimi hiç görmüyor, yalnız denetleyicinin raporunu görüyor. Bu yüzden yazdığı her cümle denetleyicinin ölçtüğü bir şeye dayanıyor.</span>
 </p>
 <p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
-<span data-lang="en">A four-person graduation project at GTÜ (CSE 495-496), still in progress. My part: the rule checker, the data pipeline over five years of anonymised student drawings, the synthetic drawing generators, 11,105 of the 21,594 teacher-labelled training examples and the chatbot training data. The FreeCAD plugin, the fine-tuning, the 4-bit model and its evaluation are my teammates' work. The model results on this page come from their measurements.</span>
-<span data-lang="tr">GTÜ'de dört kişilik bir bitirme projesi (CSE 495-496), hâlâ sürüyor. Benim kısmım: kural denetleyicisi, beş yıllık öğrenci çizimlerini anonimleştiren veri hattı, sentetik çizim üreticileri, 21.594 öğretmen etiketli eğitim örneğinin 11.105'i ve sohbet eğitim verisi. FreeCAD eklentisi, ince ayar, 4 bitlik model ve değerlendirmesi ekip arkadaşlarımın işi. Bu sayfadaki model sonuçları onların ölçümlerinden.</span>
+<span data-lang="en">A four-person graduation project at GTÜ (CSE 495-496), still in progress. My part: the rule checker and the MCP server around it, the data pipeline over five years of anonymised student drawings, the synthetic drawing generators, 11,105 of the 21,594 teacher-labelled training examples and the chatbot training data. The FreeCAD plugin, the housing-plan rules added in December, the fine-tuning, the 4-bit model and its evaluation are my teammates' work. The model results on this page come from their measurements.</span>
+<span data-lang="tr">GTÜ'de dört kişilik bir bitirme projesi (CSE 495-496), hâlâ sürüyor. Benim kısmım: kural denetleyicisi ve onu dışarı açan MCP sunucusu, beş yıllık öğrenci çizimlerini anonimleştiren veri hattı, sentetik çizim üreticileri, 21.594 öğretmen etiketli eğitim örneğinin 11.105'i ve sohbet eğitim verisi. FreeCAD eklentisi, aralıkta eklenen konut planı kuralları, ince ayar, 4 bitlik model ve değerlendirmesi ekip arkadaşlarımın işi. Bu sayfadaki model sonuçları onların ölçümlerinden.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
@@ -71,8 +71,8 @@
 </h2>
 <div class="flex flex-col gap-space-md max-w-3xl">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">The checker works on lines, layers, text and fills. For architecture it applies 17 rules based on the instructor's grading form: scale, title, room names, hatching, wall thickness, door swings, the outer dimension chain and sheet layout. A wider profile adds rules for the plugin, and machine drawings get 21 rules taken from ISO 128, 129, 5455, 5456, 7200 and 3098. It runs in two modes. While the student draws, only the rules that make sense mid-drawing fire. At submission everything is checked.</span>
-<span data-lang="tr">Denetleyici çizgi, katman, yazı ve dolgu üzerinde çalışıyor. Mimarlıkta hocanın puanlama formuna dayanan 17 kuralı uyguluyor: ölçek, başlık, mahal adları, tarama, duvar kalınlığı, kapı açılımı, dış ölçü zinciri ve pafta düzeni. Genişletilmiş profil eklenti için ek kurallar getiriyor, makine çizimleri için de ISO 128, 129, 5455, 5456, 7200 ve 3098'den alınmış 21 kural var. İki kipte çalışıyor. Öğrenci çizerken yalnız çizimin ortasında anlamı olan kurallar çalışıyor. Teslimde her şeye bakılıyor.</span>
+<span data-lang="en">The checker works on lines, layers, text and fills. For architecture it applies 17 rules based on the instructor's grading form: scale, title, room names, hatching, wall thickness, door swings, the outer dimension chain and sheet layout. The wider profile the plugin uses brings that to 54, 32 of them housing-plan rules my teammates added, mostly from Neufert. Machine drawings get 21 rules taken from ISO 128, 129, 5455, 5456, 7200 and 3098. It runs in two modes. While the student draws, only the rules that make sense mid-drawing fire. At submission everything is checked.</span>
+<span data-lang="tr">Denetleyici çizgi, katman, yazı ve dolgu üzerinde çalışıyor. Mimarlıkta hocanın puanlama formuna dayanan 17 kuralı uyguluyor: ölçek, başlık, mahal adları, tarama, duvar kalınlığı, kapı açılımı, dış ölçü zinciri ve pafta düzeni. Eklentinin kullandığı geniş profilde bu sayı 54'e çıkıyor. Bunların 32'si ekip arkadaşlarımın çoğunu Neufert'ten alarak eklediği konut planı kuralları. Makine çizimleri için de ISO 128, 129, 5455, 5456, 7200 ve 3098'den alınmış 21 kural var. İki kipte çalışıyor. Öğrenci çizerken yalnız çizimin ortasında anlamı olan kurallar çalışıyor. Teslimde her şeye bakılıyor.</span>
 </p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
 <span data-lang="en">The report it writes is the model's whole prompt: the errors, the measured values behind them and the items the checker could not check. The answer always has the same shape, an overall comment, one item per error with a concrete fix, and a "could not be checked" line. Before anything reaches the student, an automatic check looks for skipped or invented rules, numbers that are not in the report and grade talk. If the answer fails, the student gets the checker's own template text instead.</span>
@@ -81,6 +81,78 @@
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
 <span data-lang="en">The rule decisions were checked by eye on 30 student drawings. Room names and scale agreed 29 of 29, hatching and single line weight 30 of 30, door swings 27 of 29 and the outer dimension chain 17 of 17. The rules were corrected while looking at those same 30, so these numbers are optimistic. The weakest is "drawing too small for the sheet" at 17 of 30, because the threshold in the form can be read more than one way.</span>
 <span data-lang="tr">Kural kararları 30 öğrenci çiziminde gözle karşılaştırıldı. Mahal adı ve ölçek 29'da 29, tarama ve tek çizgi kalınlığı 30'da 30, kapı açılımı 29'da 27, dış ölçü zinciri 17'de 17 uyuştu. Kurallar bu 30 çizime bakılarak düzeltildiği için bu sayılar iyimser. En zayıfı 30'da 17 ile "çizim paftanın küçük bir kısmını kaplıyor", çünkü formdaki eşik birden fazla şekilde okunabiliyor.</span>
+</p>
+</div>
+</section>
+
+<!-- ============================ MCP ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The same checker, as MCP tools</span>
+<span data-lang="tr">Aynı denetleyici, MCP aracı olarak</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">I also put the checker behind an MCP server, so a language model that can call tools can check a drawing on its own. Eight tools cover the whole loop: read a drawing, check it, build the prompt, judge the answer, score the sheet and break a drawing on purpose to see if the error is caught. It runs on the local machine over stdio or HTTP, and no drawing leaves it.</span>
+<span data-lang="tr">Denetleyiciyi bir MCP sunucusunun arkasına da koydum. Böylece araç çağırabilen bir dil modeli bir çizimi kendi başına denetleyebiliyor. Sekiz araç bütün halkayı kapsıyor: çizimi okumak, denetlemek, modele gidecek istemi kurmak, cevabı tartmak, paftayı puanlamak ve hatanın yakalanıp yakalanmadığını görmek için çizimi bilerek bozmak. Yerel bilgisayarda stdio ya da HTTP üzerinden çalışıyor, çizim dışarı çıkmıyor.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">tool</span><span data-lang="tr">araç</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">what it does</span><span data-lang="tr">ne yapıyor</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-body-md text-body-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">extract_assignment_geometry</td>
+<td class="p-space-md"><span data-lang="en">Turns a PDF or DXF sheet into the drawing format the checker reads, with OCR when the PDF has no text layer.</span><span data-lang="tr">PDF ya da DXF paftayı denetleyicinin okuduğu çizim biçimine çeviriyor, PDF'te yazı katmanı yoksa OCR kullanıyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">validate_drawing</td>
+<td class="p-space-md"><span data-lang="en">Checks the drawing against the schema and names the field that is missing or has the wrong type.</span><span data-lang="tr">Çizimi şemaya göre sınıyor, eksik ya da yanlış türdeki alanı adıyla söylüyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">inspect_geometry_health</td>
+<td class="p-space-md"><span data-lang="en">Runs the rules and returns the error report, including what could not be checked.</span><span data-lang="tr">Kuralları çalıştırıp hata raporunu dönüyor, nelerin denetlenemediği de içinde.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">build_feedback_prompt</td>
+<td class="p-space-md"><span data-lang="en">Builds the prompt that asks a model to explain the report to the student.</span><span data-lang="tr">Bir modelden raporu öğrenciye anlatmasını isteyen istemi kuruyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">check_feedback</td>
+<td class="p-space-md"><span data-lang="en">Judges what the model wrote against the report. If it fails, the template text comes back in its place.</span><span data-lang="tr">Modelin yazdığını raporla karşılaştırıyor. Geçmezse yerine şablon metni dönüyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">evaluate_against_rubric</td>
+<td class="p-space-md"><span data-lang="en">Applies the instructor's deduction table and lists separately the errors that have no deduction.</span><span data-lang="tr">Hocanın kesinti tablosunu uyguluyor, kesintisi olmayan hataları ayrıca listeliyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">inject_synthetic_errors</td>
+<td class="p-space-md"><span data-lang="en">Adds one known error to a drawing and reports whether the checker caught it.</span><span data-lang="tr">Çizime bilinen bir hata ekliyor ve denetleyicinin onu yakalayıp yakalamadığını söylüyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md font-label-code-md text-label-code-md">list_rules</td>
+<td class="p-space-md"><span data-lang="en">The rule catalogue: what each rule measures and what it costs.</span><span data-lang="tr">Kural kataloğu: her kuralın neyi ölçtüğü ve kaç puan kırdığı.</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">One session on a generated sample plan, through a real MCP client: the drawing fits the schema, the check takes 0.11 seconds and finds one error, a text lying on top of a filled area, and the rubric gives 95. Then I handed check_feedback an answer that calls the drawing perfect and complains about a door that is not in the report. It was refused on two counts, the error it skipped and the one it invented.</span>
+<span data-lang="tr">Üretilmiş bir örnek planda, gerçek bir MCP istemcisiyle tek bir oturum: çizim şemaya uyuyor, denetim 0.11 saniye sürüyor ve tek hata buluyor, dolgunun üstüne binen bir yazı. Rubrik 95 veriyor. Sonra check_feedback'e çizimi kusursuz ilan eden ve raporda olmayan bir kapıdan yakınan bir cevap verdim. İki sebeple reddetti: atladığı gerçek hata ve uydurduğu hata.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">Two choices took some thought. Drawings can be large, so tools accept a file path as well as the drawing itself. On a 27 MB drawing the call took 8.36 seconds by path and 11.50 inline, when the check alone took 8.35. The other one is privacy. A file path can carry a student's name, so on an unexpected failure the client sees only the name of the tool, and the tool that reads files refuses anything from the student archive.</span>
+<span data-lang="tr">İki karar üzerinde düşünmek gerekti. Çizimler büyük olabiliyor, bu yüzden araçlar çizimin kendisini de dosya yolunu da kabul ediyor. 27 MB'lık bir çizimde çağrı yolla 8.36, çizimi içine gömerek 11.50 saniye sürdü. Denetimin kendisi zaten 8.35 saniyeydi. İkincisi gizlilik. Bir dosya yolunda öğrencinin adı geçebilir, o yüzden beklenmedik bir hatada istemci yalnız aracın adını görüyor. Dosya okuyan araç da öğrenci arşivinden gelen her şeyi reddediyor.</span>
+</p>
+<p class="font-body-md text-body-md text-outline leading-relaxed">
+<span data-lang="en">The plugin does not go through it. It runs inside FreeCAD's own Python and calls the checker directly, which needs only two libraries, numpy and shapely. Today the server is for language models and demos, and nothing a student sees depends on it. The 27 MB timing is from October, before the checker was made faster, so only the gap between the two ways of calling matters.</span>
+<span data-lang="tr">Eklenti bu yolu kullanmıyor. FreeCAD'in kendi Python'unda çalışıp denetleyiciyi doğrudan çağırıyor. Bunun için yalnız iki kütüphane yetiyor, numpy ve shapely. Sunucu bugün dil modelleri ve demolar için var, öğrencinin gördüğü hiçbir şey ona bağlı değil. 27 MB'lık ölçüm ekimden, denetleyici hızlanmadan önce. Yani orada yalnız iki çağırma yolu arasındaki fark anlamlı.</span>
 </p>
 </div>
 </section>
