@@ -160,18 +160,10 @@
     },
     stack: {
       en: [
-        'languages    Java · C++ · C · Python · C# · JavaScript · HTML/CSS · SQL',
-        'frameworks   .NET · Spring Boot · Django · Flutter · React Native',
-        '             Scikit-learn · TensorFlow (basic) · NumPy · Pandas',
-        'tools        Git · Docker · Jira · Maven · Firebase · MySQL · SQL Server',
-        'concepts     OOP · Data Structures · Machine Learning · Deep Learning'
+/* SKILLS:EN */
       ],
       tr: [
-        'diller       Java · C++ · C · Python · C# · JavaScript · HTML/CSS · SQL',
-        'framework    .NET · Spring Boot · Django · Flutter · React Native',
-        '             Scikit-learn · TensorFlow (temel) · NumPy · Pandas',
-        'araçlar      Git · Docker · Jira · Maven · Firebase · MySQL · SQL Server',
-        'kavramlar    OOP · Veri Yapıları · Makine Öğrenmesi · Derin Öğrenme'
+/* SKILLS:TR */
       ]
     },
     education: {

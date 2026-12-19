@@ -5,3 +5,6 @@ desktop.ini
 
 # CV build scratch — the committed output is assets/cv/*.pdf
 tools/cv/build/
+
+# Python bytecode
+__pycache__/

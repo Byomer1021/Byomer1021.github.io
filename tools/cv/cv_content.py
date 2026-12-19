@@ -7,6 +7,12 @@ where it is absent the full text is reused.
 Every number here is measured and appears in the repository it belongs to.
 """
 
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import skills  # noqa: E402
+
 CONTACT = {
     "name": "Ömer Can Atlı",
     "title": "Computer Engineer  |  Software Developer  |  AI & Backend",
@@ -22,16 +28,16 @@ CONTACT = {
 SUMMARY = (
     "Final-year Computer Engineering student at Gebze Technical University with a deep "
     "interest in backend systems and artificial intelligence. I build across the stack — "
-    ".NET and Node.js backends, React Native and Flutter clients, and applied "
-    "computer-vision and graph pipelines in Python. Creator and lead developer of two "
+    ".NET and Node.js backends, React and React Native clients, and applied "
+    "computer-vision, language-model and graph pipelines in Python. Creator and lead developer of two "
     "shipped products, and nine open-source projects published with the measurements "
     "that say where each one breaks."
 )
 
 SUMMARY_SHORT = (
     "Final-year Computer Engineering student at Gebze Technical University. Backend and "
-    "AI focused, building across the stack: .NET and Node.js backends, React Native and "
-    "Flutter clients, computer-vision and graph pipelines in Python. Creator and lead "
+    "AI focused, building across the stack: .NET and Node.js backends, React and React "
+    "Native clients, computer-vision, language-model and graph pipelines in Python. Creator and lead "
     "developer of two shipped products."
 )
 
@@ -209,7 +215,7 @@ OPEN_SOURCE = [
             "Removing the five most critical zones costs 34.1% of network flow; removing "
             "JFK Airport splits the graph from one connected component into sixteen.",
         ],
-        "stack": "PySpark · GraphFrames · NetworkX · Pandas",
+        "stack": "Pandas · NetworkX · PySpark · GraphFrames",
         "short": "38.3M NYC taxi trips as one graph: PageRank, Louvain communities and a "
                  "node-removal simulation over 258 zones. Removing JFK splits the network "
                  "into sixteen components.",
@@ -342,14 +348,9 @@ EDUCATION = [
      "dates": "Graduated 2019", "where": "Balıkesir"},
 ]
 
-SKILLS = [
-    ("Languages", "Java, C++, C, C#, Python, JavaScript, SQL, HTML/CSS"),
-    ("Frameworks & Libraries", ".NET, Spring Boot, Django, Flutter, React Native, "
-                               "Scikit-learn, TensorFlow (basic), NumPy, Pandas"),
-    ("Tools & Platforms", "Git, Docker, Jira, Maven, Firebase, MSSQL, MySQL, SQL Server"),
-    ("Core Concepts", "Object-Oriented Programming, Data Structures, Machine Learning, "
-                      "Deep Learning"),
-]
+# From tools/skills.py, shared with the website.
+SKILLS = skills.for_pdf()
+SKILLS_SHORT = skills.for_pdf(short=True)
 
 LANGUAGES = "Turkish — native  ·  English — Advanced (C1)"
 

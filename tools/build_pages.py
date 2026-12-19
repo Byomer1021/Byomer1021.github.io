@@ -16,6 +16,8 @@ each page declares below. A page may also carry <name>.head.html (injected into
 import pathlib
 import sys
 
+import skills
+
 NL = chr(10)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -253,7 +255,7 @@ SHELL = """<!DOCTYPE html>
 <div class="flex items-center gap-space-sm">
 <div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-low" style="border: 1px solid rgba(255,255,255,0.08);">
 <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
-<span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">.NET • SPRING BOOT • PYTORCH • FLUTTER</span>
+<span class="font-label-code-sm text-label-code-sm text-on-surface-variant tracking-wider uppercase">.NET • NODE.JS • REACT NATIVE • PYTORCH</span>
 </div>
 <button aria-pressed="true" class="flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-low text-primary hover:bg-surface-container-high transition-colors" data-motion-toggle="" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
 <span class="material-symbols-outlined text-[14px]">motion_photos_on</span>
@@ -320,9 +322,15 @@ def build():
             page_script = (
                 "<script>\n"
                 + script_file.read_text(encoding="utf-8").rstrip()
+                .replace("/* SKILLS:EN */", skills.terminal("en"))
+                .replace("/* SKILLS:TR */", skills.terminal("tr"))
                 + "\n</script>\n"
             )
         body = body_file.read_text(encoding="utf-8").rstrip()
+
+        # The skill lists come from skills.py, the same file the PDFs read.
+        body = (body.replace("<!-- SKILLS:CARDS -->", skills.cards())
+                    .replace("<!-- SKILLS:ROWS -->", skills.rows()))
 
         # Expand the project footer from PROJECT_RING.
         ring_nav = next_nav(name)

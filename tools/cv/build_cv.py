@@ -82,9 +82,9 @@ def css(short):
     values = {
         "@PAGE_MARGIN@": "10mm 12mm" if short else "13mm 14mm",
         "@BASE@": "8.5" if short else "9.4",
-        "@LH@": "1.30" if short else "1.42",
+        "@LH@": "1.30" if short else "1.35",
         "@H2TOP@": "2.7" if short else "4.2",
-        "@ENTRYGAP@": "1.8" if short else "2.8",
+        "@ENTRYGAP@": "1.8" if short else "2.5",
     }
     out = CSS_TEMPLATE
     for token, value in values.items():
@@ -193,7 +193,7 @@ def render(short=False):
         p.append("</div>")
 
     p.append("<h2>Technical Skills</h2>")
-    for key, val in C.SKILLS:
+    for key, val in (C.SKILLS_SHORT if short else C.SKILLS):
         p.append(f'<div class="skills-row"><span class="skills-key">{esc(key)}</span>'
                  f'<span class="inline-list">{esc(val)}</span></div>')
 
