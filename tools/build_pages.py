@@ -10,10 +10,13 @@ on one page and right on the others.
 
 Bodies live in tools/bodies/<name>.html and are written into the output path
 each page declares below. A page may also carry <name>.head.html (injected into
-<head>) and <name>.script.js (inlined before </body>).
+<head>) and <name>.script.js (inlined before </body>). A body line that says
+<!-- FIGURE:name --> is replaced with tools/figures/name.html, which a
+make_*_figures.py script draws from the project's results.
 """
 
 import pathlib
+import re
 import sys
 
 import skills
@@ -22,6 +25,7 @@ NL = chr(10)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BODIES = ROOT / "tools" / "bodies"
+FIGURES = ROOT / "tools" / "figures"
 SITE = "https://omercanatli.com"
 
 NAV = [
@@ -57,7 +61,7 @@ PAGES = [
      "A Turkish traffic-sign dataset labelled from scratch on own dashcam footage, and the two-stage recogniser trained on it."),
     ("smart-city", "projects/smart-city/index.html", "projects",
      "smart-city-traffic-analysis — Ömer Can Atlı",
-     "38.3 million New York taxi trips modelled as a graph to find the structural bottlenecks in the city's traffic."),
+     "Every New York taxi, Uber and Lyft trip of 2023 as one graph, 271.6 million of them. Close a zone and see which neighbours are left with its trips."),
     ("plakatanima", "projects/plakatanima/index.html", "projects",
      "plakatanima — Ömer Can Atlı",
      "Turkish licence plate recognition measured end to end: 18 of 34 plates read fully automatically, a constrained decoder in C++, and TensorRT FP16 on a T4."),
@@ -285,7 +289,6 @@ def check_inline_scripts(path, text):
     Turkish suffixes attach with one ("Play'de", "18'i"), so this has broken the
     terminal three times. Flag it at build time rather than in the browser.
     """
-    import re
     problems = []
     for block in re.findall(r"<script(?![^>]*'\ssrc=)[^>]*>(.*?)</script>", text, re.S):
         for n, line in enumerate(block.split(NL), 1):
@@ -337,6 +340,7 @@ def build():
                 + "\n</script>\n"
             )
         body = body_file.read_text(encoding="utf-8").rstrip()
+        body = re.sub(r"<!-- FIGURE:([\w-]+) -->", lambda m: (FIGURES / f"{m[1]}.html").read_text(encoding="utf-8").rstrip(), body)
 
         # The skill lists come from skills.py, the same file the PDFs read.
         body = (body.replace("<!-- SKILLS:CARDS -->", skills.cards())

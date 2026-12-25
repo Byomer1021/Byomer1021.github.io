@@ -9,12 +9,12 @@
 
 <div class="flex flex-wrap items-center gap-space-sm">
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-tertiary-fixed-dim tracking-tight">smart-city-traffic-analysis</h1>
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);">38,310,226 ROWS</span>
+<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);"><span data-lang="en">271.6M TRIPS</span><span data-lang="tr">271,6M YOLCULUK</span></span>
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">38.3 million New York taxi trips modelled as a single graph to find where the city's traffic actually bottlenecks. PageRank ranks the critical zones, Louvain finds the communities, and a node-removal simulation measures what breaks when they close.</span>
-<span data-lang="tr">38,3 milyon New York taksi yolculuğu tek bir graph olarak modellenip şehrin trafiğinin gerçekte nerede tıkandığı bulunuyor. PageRank kritik bölgeleri sıralıyor, Louvain toplulukları çıkarıyor, düğüm silme simülasyonu da bunlar kapandığında neyin bozulduğunu ölçüyor.</span>
+<span data-lang="en">If one part of New York shut down, who would be left with its trips? Every taxi, Uber and Lyft trip of 2023 goes into one graph, and the zones are closed one at a time. Two big zones would more than double the load next door. Both are airports.</span>
+<span data-lang="tr">New York'un bir bölgesi kapansa yolculukları kime kalır? 2023'ün bütün taksi, Uber ve Lyft yolculukları tek bir graph'a giriyor, bölgeler tek tek kapatılıyor. Kapanınca komşularının yükünü ikiye katlayacak iki büyük bölge var. İkisi de havalimanı.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
@@ -24,224 +24,167 @@
 </a>
 <a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-on-surface-variant font-label-code-sm text-label-code-sm tracking-wider uppercase hover:text-on-surface hover:bg-surface-container-high transition-colors" href="https://github.com/Byomer1021/smart-city-traffic-analysis/blob/main/docs/VERIFICATION.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <span class="material-symbols-outlined text-[16px]">fact_check</span>
-<span data-lang="en">VERIFICATION REPORT</span><span data-lang="tr">DOĞRULAMA RAPORU</span>
+<span data-lang="en">HOW THE NUMBERS WERE CHECKED</span><span data-lang="tr">SAYILARIN KONTROLÜ</span>
 </a>
 </div>
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary">38,310,226</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">raw records</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">ham kayıt</span>
+<span class="font-label-code-md text-label-code-md text-primary"><span data-lang="en">271,587,306</span><span data-lang="tr">271.587.306</span></span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">trips read</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">okunan yolculuk</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">97.63%</span>
+<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim"><span data-lang="en">99.6%</span><span data-lang="tr">%99,6</span></span>
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">survived cleaning</span>
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">temizlikten geçti</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-secondary">258 / 9,990</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">nodes / edges</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">düğüm / kenar</span>
+<span class="font-label-code-md text-label-code-md text-secondary"><span data-lang="en">258 / 30,870</span><span data-lang="tr">258 / 30.870</span></span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">zones / routes</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">bölge / rota</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">40.7 s</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">full run, t3.xlarge</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">tam koşu, t3.xlarge</span>
+<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">177 s</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">in Spark, on one laptop</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">Spark'ta, tek dizüstünde</span>
 </div>
 </div>
 </header>
 
-<!-- ============================ HERO ============================ -->
-<section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
-<div class="bg-[#0b0b0f] flex items-center justify-center">
-<img alt="Geographic map of the New York taxi network coloured by community, with JFK Airport as an outlying hub" class="w-full h-auto" loading="lazy" src="/assets/img/smartcity-geomap.png"/>
-</div>
-<div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
-<p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
-<span data-lang="en">Three communities Louvain found, drawn on their real coordinates. JFK sits far out on its own and still pulls long edges into the Manhattan core — which is exactly why removing it does so much damage.</span>
-<span data-lang="tr">Louvain'in bulduğu üç topluluk, gerçek koordinatlarına çizilmiş. JFK tek başına uzakta duruyor ve buna rağmen Manhattan çekirdeğine uzun kenarlar çekiyor — çıkarılınca bu kadar hasar vermesinin sebebi tam olarak bu.</span>
-</p>
-</div>
-</section>
-
 <!-- ============================ INTERACTIVE MAP ============================ -->
 <section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Walk the network yourself</span><span data-lang="tr">Ağda kendin dolaş</span>
+<span data-lang="en">Close a zone yourself</span><span data-lang="tr">Bir bölgeyi kendin kapat</span>
 </h2>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">258 ZONES ON THEIR REAL COORDINATES</span>
-</div>
-
 <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">Every circle is a taxi zone, sized by PageRank and coloured by the community Louvain found; the lines are the 299 heaviest flows between them. Click a zone for its numbers. Then step through the removal simulation and watch what happens at step four.</span>
-<span data-lang="tr">Her daire bir taksi bölgesi — büyüklüğü PageRank'e, rengi Louvain'in bulduğu topluluğa göre; çizgiler aralarındaki en ağır 299 akış. Sayıları için bir bölgeye tıkla. Sonra silme simülasyonunu adım adım ilerlet ve dördüncü adımda ne olduğuna bak.</span>
+<span data-lang="en">Every circle is a taxi zone, sized by the trips that start or end there. Click one to close it. Its trips move to the zones that touch it, and the orange rings show how much each of them would then carry. JFK is closed to begin with. Set the time to four in the morning on a weekday and its load on the neighbours almost doubles.</span>
+<span data-lang="tr">Her daire bir taksi bölgesi, büyüklüğü orada başlayan ya da biten yolculuklar kadar. Birine tıkla, kapansın. Yolculukları ona değen bölgelere geçer, turuncu halkalar her birinin o zaman ne kadar taşıyacağını gösterir. Başlangıçta JFK kapalı. Saati hafta içi sabah dörde al, komşularına bindirdiği yük neredeyse ikiye katlanıyor.</span>
 </p>
-
-<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
-
-<div class="w-full px-space-md py-space-sm bg-surface-container-low/90 backdrop-blur-md flex flex-wrap items-center justify-between gap-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-<div class="flex flex-wrap items-center gap-space-md font-label-code-sm text-label-code-sm">
-<span class="flex items-center gap-space-3xs"><span class="w-2.5 h-2.5 rounded-full" style="background:#69f6b9"></span><span class="text-on-surface-variant">OUTER · 182</span></span>
-<span class="flex items-center gap-space-3xs"><span class="w-2.5 h-2.5 rounded-full" style="background:#8f9fe8"></span><span class="text-on-surface-variant">SOUTH · 44</span></span>
-<span class="flex items-center gap-space-3xs"><span class="w-2.5 h-2.5 rounded-full" style="background:#e8c33f"></span><span class="text-on-surface-variant">CORE · 32</span></span>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="scm scm--page" id="sc-map"></div>
 </div>
-<label class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-on-surface-variant cursor-pointer">
-<input checked class="accent-primary-container" id="sc-edges" type="checkbox"/>
-<span data-lang="en">show flows</span><span data-lang="tr">akışları göster</span>
-</label>
-</div>
-
-<div class="relative">
-<div id="sc-map"></div>
-<div class="absolute inset-0 flex items-center justify-center bg-[#0b0b0f] font-label-code-md text-label-code-md text-outline z-[500]" id="sc-loading">Loading 258 zones…</div>
-</div>
-
-<div class="p-space-md bg-surface-container-low/60 backdrop-blur-md flex flex-col gap-space-md" hidden id="sc-controls" style="border-top: 1px solid rgba(255,255,255,0.08);">
-<div class="flex flex-wrap items-center justify-between gap-space-md">
-<div class="flex flex-wrap items-center gap-space-xs">
-<button class="inline-flex items-center gap-space-2xs px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface-variant font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-surface-container-high hover:text-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="sc-back" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
-<span class="material-symbols-outlined text-[14px]">undo</span>
-<span data-lang="en">BACK</span><span data-lang="tr">GERİ</span>
-</button>
-<button class="inline-flex items-center gap-space-2xs px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="sc-next" style="border: 1px solid rgba(255,255,255,0.2);" type="button">
-<span data-lang="en">REMOVE NEXT ZONE</span><span data-lang="tr">SONRAKİ BÖLGEYİ ÇIKAR</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-</button>
-<button class="inline-flex items-center gap-space-2xs px-space-md py-space-xs rounded-full bg-surface-container-lowest text-outline font-label-code-sm text-label-code-sm tracking-wider uppercase hover:text-on-surface transition-colors" id="sc-reset" style="border: 1px solid rgba(255,255,255,0.08);" type="button">
-<span class="material-symbols-outlined text-[14px]">restart_alt</span>
-<span data-lang="en">RESET</span><span data-lang="tr">SIFIRLA</span>
-</button>
-</div>
-<div class="flex flex-wrap items-center gap-space-lg">
-<div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary" id="sc-flow">100.0%</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">flow remaining</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">kalan akış</span>
-</div>
-<div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim" id="sc-components">1</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">connected components</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">bağlı bileşen</span>
-</div>
-<div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-on-surface" id="sc-step">0 / 5</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">removal step</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">silme adımı</span>
-</div>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-outline" id="sc-removed">Nothing removed — the network as it stands.</p>
-</div>
-</div>
-
-<p class="font-body-sm text-body-sm text-outline max-w-3xl">
-<span data-lang="en">The simulation removes zones in order of criticality and recomputes the graph each time. Steps one to three cost flow but leave the network whole. Step four is JFK, and the component count goes from one to sixteen — the same finding the static figures below report.</span>
-<span data-lang="tr">Simülasyon bölgeleri kritiklik sırasıyla çıkarıp çizgeyi her seferinde yeniden hesaplıyor. Birinci ve üçüncü adımlar akışa mal oluyor ama ağı bütün bırakıyor. Dördüncü adım JFK ve bileşen sayısı birden on altıya çıkıyor — aşağıdaki durağan figürlerin raporladığı bulgunun aynısı.</span>
-</p>
 </section>
 
 <!-- ============================ FINDINGS ============================ -->
 <section class="flex flex-col gap-space-lg">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Three findings</span><span data-lang="tr">Üç bulgu</span>
+<span data-lang="en">What the trips say</span><span data-lang="tr">Yolculuklar ne diyor</span>
 </h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
-<div class="p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-2xs reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-md text-label-code-md text-primary">1 → 16</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">COMPONENTS AFTER REMOVING JFK</span>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Closing one airport does not slow the network down, it cuts it apart. The graph stops being one connected piece and becomes sixteen.</span>
-<span data-lang="tr">Bir havalimanını kapatmak ağı yavaşlatmıyor, kesip ayırıyor. Graph tek bağlı parça olmaktan çıkıp on altıya bölünüyor.</span>
-</p>
-</div>
-<div class="p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-2xs reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-md text-label-code-md text-error">34.1%</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">FLOW LOST TO THE TOP FIVE ZONES</span>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Removing the five most critical zones one at a time costs just over a third of the flow between them.</span>
-<span data-lang="tr">En kritik beş bölgeyi teker teker çıkarmak, aralarındaki akışın üçte birinden fazlasına mal oluyor.</span>
-</p>
-</div>
-<div class="p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-2xs reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-md text-label-code-md text-secondary">17th</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">EAST HARLEM SOUTH ON PAGERANK</span>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">It has the highest betweenness of any zone at 1.00 while ranking 17th on PageRank. It is a bridge, not a destination — and only one of the two measures sees it.</span>
-<span data-lang="tr">1,00 ile en yüksek arasındalığa sahip ama PageRank'te 17. sırada. Bir varış noktası değil köprü — ve bunu iki ölçütten yalnızca biri görüyor.</span>
-</p>
-</div>
-</div>
-</section>
 
-<!-- ============================ FIGURES ============================ -->
-<section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">The analysis</span><span data-lang="tr">Analiz</span>
-</h2>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">NYC TLC 2023</span>
-</div>
-
-<div class="grid grid-cols-1 gap-space-lg">
-<figure class="group rounded-xl overflow-hidden bg-surface-container-low/50 flex flex-col reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<a class="block bg-[#0b0b0f]" href="/assets/img/smartcity-dashboard.png" rel="noreferrer" target="_blank">
-<img alt="Four-panel dashboard: top zones by PageRank, the removal simulation, PageRank against betweenness, and the community split" class="w-full h-auto group-hover:opacity-90 transition-opacity" loading="lazy" src="/assets/img/smartcity-dashboard.png"/>
-</a>
-<figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.06);">
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim uppercase tracking-widest block mb-space-2xs">The whole analysis on one sheet</span>
-<span data-lang="en">Upper East Side North leads on PageRank at 0.02573. The scatter in the lower left is where the two centrality measures disagree, and that disagreement is the interesting part.</span>
-<span data-lang="tr">PageRank'te başı Upper East Side North çekiyor: 0,02573. Sol alttaki dağılım iki merkezilik ölçütünün ayrıştığı yer ve asıl ilginç kısım o ayrışma.</span>
+<figure class="sc-figure p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Two big zones would more than double the load next door</span>
+<span data-lang="tr">İki büyük bölge komşularının yükünü ikiye katlar</span>
+</h3>
+<!-- FIGURE:smartcity-closure -->
+<figcaption class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+<span data-lang="en">A zone's trips divided by the trips of the zones that touch it. Past 1, the neighbours would have to carry more than twice what they carry today. JFK stands at 2.63 and LaGuardia at 1.48, and no other big zone gets there. The hollow marks are the same sum over yellow taxis alone. They put JFK at 29, because yellow cabs make a fifth of the airport's trips and under 2% of the trips around it.</span>
+<span data-lang="tr">Bölgenin yolculukları, ona değen bölgelerin yolculuklarına bölünüyor. 1'i geçince komşular bugünkünün iki katından fazlasını taşımak zorunda kalıyor. JFK 2,63'te, LaGuardia 1,48'de, başka hiçbir büyük bölge oraya ulaşmıyor. İçi boş işaretler aynı hesabın yalnız sarı taksiyle yapılmış hâli. Orada JFK 29 çıkıyor, çünkü sarı taksiler havalimanındaki yolculukların beşte birini, çevresindekilerin ise %2'den azını yapıyor.</span>
 </figcaption>
 </figure>
 
-<figure class="group rounded-xl overflow-hidden bg-surface-container-low/50 flex flex-col reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<a class="block bg-[#0b0b0f]" href="/assets/img/smartcity-simulation.png" rel="noreferrer" target="_blank">
-<img alt="Flow remaining in the network as the most critical zones are removed one at a time" class="w-full h-auto group-hover:opacity-90 transition-opacity" loading="lazy" src="/assets/img/smartcity-simulation.png"/>
-</a>
-<figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.06);">
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim uppercase tracking-widest block mb-space-2xs">Closing zones one at a time</span>
-<span data-lang="en">Each step removes the next most critical zone and re-measures. The curve falls steadily rather than off a cliff, which says the network has redundancy — right up until JFK goes.</span>
-<span data-lang="tr">Her adım bir sonraki en kritik bölgeyi çıkarıp yeniden ölçüyor. Eğri uçurumdan düşmüyor, düzenli iniyor; bu da ağda yedeklilik olduğunu söylüyor — JFK gidene kadar.</span>
+<figure class="sc-figure p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The boroughs fall out of the trips</span>
+<span data-lang="tr">İlçeler yolculuklardan çıkıyor</span>
+</h3>
+<!-- FIGURE:smartcity-boroughs -->
+<figcaption class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+<span data-lang="en">Louvain only got the number of trips between each pair of zones, and it put 240 of 258 zones in the group of their real borough. The outlined zones went elsewhere, and not at random. Harlem and Washington Heights travel with the Bronx, Ridgewood with Brooklyn, LaGuardia with Manhattan.</span>
+<span data-lang="tr">Louvain yalnız bölge çiftleri arasındaki yolculuk sayısını aldı ve 258 bölgenin 240'ını gerçek ilçesinin grubuna koydu. Çerçeveli bölgeler başka gruba gitti, ama rastgele değil. Harlem ve Washington Heights Bronx'la, Ridgewood Brooklyn'le, LaGuardia Manhattan'la birlikte hareket ediyor.</span>
 </figcaption>
 </figure>
-</div>
+
+<figure class="sc-figure p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The busiest zone depends on the hour</span>
+<span data-lang="tr">En yoğun bölge saate göre değişiyor</span>
+</h3>
+<!-- FIGURE:smartcity-hours -->
+<figcaption class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+<span data-lang="en">The share of the city's trips that start or end in the zone, by pickup hour. At four on a weekday morning, one trip in seven touches LaGuardia. On weekend nights the East Village leads the whole city.</span>
+<span data-lang="tr">Biniş saatine göre, şehirdeki yolculukların ne kadarı bu bölgede başlıyor ya da bitiyor. Hafta içi sabah dörtte her yedi yolculuktan biri LaGuardia'ya dokunuyor. Hafta sonu geceleri bütün şehirde ilk sırada East Village var.</span>
+</figcaption>
+</figure>
+
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+<span data-lang="en">One thing did not pay off. PageRank was supposed to find critical zones that a plain count would miss. Removing its top five costs 16.9% of the flow between zones. Removing the five busiest costs 17.5%, and five random zones cost 3.8%.</span>
+<span data-lang="tr">Bir şey de işe yaramadı. PageRank'in, düz sayımın kaçırdığı kritik bölgeleri bulması gerekiyordu. İlk beşini çıkarmak bölgeler arası akışın %16,9'una mal oluyor. En yoğun beş bölgeyi çıkarmak %17,5'ine, rastgele beş bölgeyi çıkarmak ise %3,8'ine.</span>
+</p>
 </section>
 
-<!-- ============================ TWO ENGINES ============================ -->
+<!-- ============================ V1 ============================ -->
 <section class="flex flex-col gap-space-lg">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Laptop scale and cluster scale, same code path</span>
-<span data-lang="tr">Dizüstü ölçeği ve küme ölçeği, aynı kod yolu</span>
+<span data-lang="en">The first version was wrong</span><span data-lang="tr">İlk sürüm yanılıyordu</span>
 </h2>
-<div class="rounded-xl overflow-hidden reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">Version one was a course project with Kamil Duru, on 38.3 million yellow taxi trips. This page used to repeat its findings. When the other 233 million trips went in and the code was read again line by line, none of the headline findings held.</span>
+<span data-lang="tr">İlk sürüm Kamil Duru ile yapılan bir ders projesiydi ve 38,3 milyon sarı taksi yolculuğuna bakıyordu. Bu sayfa da onun bulgularını tekrarlıyordu. Kalan 233 milyon yolculuk eklenip kod satır satır yeniden okununca ana bulguların hiçbiri ayakta kalmadı.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
 <div class="overflow-x-auto">
-<table class="w-full min-w-[640px] text-left border-collapse">
+<table class="sc-v1 w-full font-body-md text-body-md">
 <thead>
-<tr class="bg-surface-container-low/60 font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">
-<th class="p-space-md font-medium">Mode</th>
-<th class="p-space-md font-medium">Engine</th>
-<th class="p-space-md font-medium">Data size</th>
-<th class="p-space-md font-medium">Where it runs</th>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">version one said</span><span data-lang="tr">ilk sürüm ne diyordu</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">with every trip</span><span data-lang="tr">bütün yolculuklarla</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">why it was wrong</span><span data-lang="tr">neden yanlıştı</span></th>
 </tr>
 </thead>
-<tbody class="font-body-md text-body-md">
+<tbody class="text-on-surface-variant align-top">
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium">Local demo</td>
-<td class="p-space-md text-on-surface-variant">Pandas + NetworkX</td>
-<td class="p-space-md text-on-surface-variant">&lt; 10M rows</td>
-<td class="p-space-md text-on-surface-variant">Laptop / PC</td>
+<td class="p-space-md"><span data-lang="en">Removing JFK splits the network into 16 parts</span><span data-lang="tr">JFK çıkınca ağ 16 parçaya bölünüyor</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">It stays in one piece</span><span data-lang="tr">Tek parça kalıyor</span></td>
+<td class="p-space-md"><span data-lang="en">Yellow cabs rarely reach the outer zones, and routes under 50 trips a year were dropped. The two together made the number.</span><span data-lang="tr">Sarı taksi dış bölgelere pek gitmiyor, yılda 50 yolculuğun altındaki rotalar da atılmıştı. Sayıyı bu ikisi birlikte üretti.</span></td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium">Cloud production</td>
-<td class="p-space-md text-on-surface-variant">PySpark + GraphFrames</td>
-<td class="p-space-md text-on-surface-variant">10M+ rows</td>
-<td class="p-space-md text-on-surface-variant">AWS EMR / Google Dataproc</td>
+<td class="p-space-md"><span data-lang="en">Upper East Side North is the most critical zone</span><span data-lang="tr">En kritik bölge Upper East Side North</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">JFK, then LaGuardia</span><span data-lang="tr">JFK, sonra LaGuardia</span></td>
+<td class="p-space-md"><span data-lang="en">Yellow cabs make 14% of the trips, and 90% of their load is in Manhattan.</span><span data-lang="tr">Sarı taksi yolculukların %14'ünü yapıyor, yükünün %90'ı da Manhattan'da.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">East Harlem South is the strongest bridge</span><span data-lang="tr">En güçlü köprü East Harlem South</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">No stable answer</span><span data-lang="tr">Kararlı bir cevap yok</span></td>
+<td class="p-space-md"><span data-lang="en">A bug. Trip counts were passed as distances, so the emptiest routes counted as the shortest. Three sensible distances give three different winners.</span><span data-lang="tr">Kod hatası. Yolculuk sayısı uzaklık diye verilmişti, yani en boş rotalar en kısa sayılıyordu. Makul üç uzaklık tanımı üç ayrı birinci veriyor.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">The city has three traffic communities</span><span data-lang="tr">Şehirde üç trafik topluluğu var</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">Five, close to the five boroughs</span><span data-lang="tr">Beş tane, beş ilçeye çok yakın</span></td>
+<td class="p-space-md"><span data-lang="en">Yellow cabs again. A second bug also hid half of the trips from Louvain.</span><span data-lang="tr">Yine sarı taksi. İkinci bir hata da yolculukların yarısını Louvain'den saklıyordu.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">Node2Vec finds the zones that resemble JFK</span><span data-lang="tr">Node2Vec, JFK'ye benzeyen bölgeleri buluyor</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">Removed</span><span data-lang="tr">Kaldırıldı</span></td>
+<td class="p-space-md"><span data-lang="en">Two runs with the same settings shared 29% of their top five on average.</span><span data-lang="tr">Aynı ayarla iki koşunun ilk beşi ortalama %29 örtüşüyordu.</span></td>
 </tr>
 </tbody>
 </table>
 </div>
+</div>
+</section>
+
+<!-- ============================ ENGINES + LIMITS ============================ -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl items-start">
+<div class="flex flex-col gap-space-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">One table, two engines</span><span data-lang="tr">Tek tablo, iki motor</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">Reading the raw rows is the only expensive step, so it happens once. 271.6 million rows become a table of 2.4 million, and every figure on this page comes from that table. Pandas builds it in 262 seconds on a six-core laptop, Spark in 177. The two tables are identical, down to the last second of travel time, and a test compares the engines on every run.</span>
+<span data-lang="tr">Pahalı olan tek adım ham satırları okumak, o yüzden bir kez yapılıyor. 271,6 milyon satır 2,4 milyon satırlık bir tabloya iniyor, bu sayfadaki her şekil o tablodan çıkıyor. Altı çekirdekli bir dizüstünde Pandas bunu 262 saniyede, Spark 177 saniyede yapıyor. İki tablo son saniyesine kadar aynı ve bir test her koşuda iki motoru karşılaştırıyor.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What this does not show</span><span data-lang="tr">Bunun göstermediği</span>
+</h2>
+<ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed list-disc pl-5">
+<li><span data-lang="en">Where passengers would really go. The ratio measures spare capacity next door, and it has not been compared with a real closure.</span><span data-lang="tr">Yolcuların gerçekte nereye gideceğini. Oran, yan bölgelerdeki yedek kapasiteyi ölçüyor ve gerçek bir kapanmayla karşılaştırılmadı.</span></li>
+<li><span data-lang="en">Private cars, buses and the subway. The data only has recorded taxi and app trips.</span><span data-lang="tr">Özel araçları, otobüsleri ve metroyu. Veride yalnız kayıtlı taksi ve uygulama yolculukları var.</span></li>
+<li><span data-lang="en">Spark on a cluster. It ran on one machine, not on S3 or HDFS.</span><span data-lang="tr">Spark'ın bir kümedeki hâlini. Tek makinede çalıştı, S3 ya da HDFS üzerinde denenmedi.</span></li>
+</ul>
 </div>
 </section>
 
@@ -251,18 +194,6 @@
 <span data-lang="en">Read further</span><span data-lang="tr">Devamını oku</span>
 </h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
-<a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/smart-city-traffic-analysis/blob/main/docs/FINAL_REPORT.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
-<div class="flex items-center justify-between gap-space-sm">
-<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-<span data-lang="en">Final report</span><span data-lang="tr">Nihai rapor</span>
-</span>
-<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">The full write-up: method, results and what each number does and does not support.</span>
-<span data-lang="tr">Tam metin: yöntem, sonuçlar ve her sayının neyi destekleyip neyi desteklemediği.</span>
-</span>
-</a>
 <a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/smart-city-traffic-analysis/blob/main/docs/VERIFICATION.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <div class="flex items-center justify-between gap-space-sm">
 <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
@@ -271,8 +202,8 @@
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">Every headline number recomputed from the raw data, so the claims can be checked.</span>
-<span data-lang="tr">Bütün ana sayılar ham veriden yeniden hesaplanmış; iddialar kontrol edilebilsin diye.</span>
+<span data-lang="en">What was tried to break each finding, and what changed when it was tried.</span>
+<span data-lang="tr">Her bulguyu bozmak için ne denendi, deneyince ne değişti.</span>
 </span>
 </a>
 <a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/smart-city-traffic-analysis/blob/main/docs/MODULES.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
@@ -283,8 +214,20 @@
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">Which module does what, and where the Pandas and Spark paths diverge.</span>
-<span data-lang="tr">Hangi modül ne yapıyor ve Pandas ile Spark yolları nerede ayrılıyor.</span>
+<span data-lang="en">Which file does what, and what each test guards.</span>
+<span data-lang="tr">Hangi dosya ne yapıyor, hangi test neyi koruyor.</span>
+</span>
+</a>
+<a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/smart-city-traffic-analysis/blob/main/docs/FINAL_REPORT.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+<span data-lang="en">The version one report</span><span data-lang="tr">İlk sürümün raporu</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">
+<span data-lang="en">The course report as it was handed in, with its old numbers.</span>
+<span data-lang="tr">Teslim edildiği hâliyle ders raporu, eski sayılarıyla.</span>
 </span>
 </a>
 </div>

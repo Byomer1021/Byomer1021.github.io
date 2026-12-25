@@ -90,8 +90,9 @@ PRODUCTS = [
         "bullets": [
             "A multi-tenant SaaS point-of-sale system for restaurants: one Node.js/Express "
             "backend serves many tenants, each with isolated data and self-service sign-up.",
-            "Layered backend (routes → services → repositories) with tenant scoping in the "
-            "service layer, JWT authentication and per-restaurant module access.",
+            "Layered backend (routes → services → repositories) with JWT authentication and "
+            "per-restaurant module access. Tests that try to cross from one restaurant into "
+            "another have to pass before every deploy.",
             "Live table plan, kitchen display system, recipe-based stock tracking, shift "
             "and cash management, and discount authorisation with an audit log.",
         ],
@@ -208,17 +209,18 @@ OPEN_SOURCE = [
     {
         "name": "smart-city-traffic-analysis",
         "url": "https://github.com/Byomer1021/smart-city-traffic-analysis",
-        "tagline": "38.3 million New York taxi trips modelled as a graph",
+        "tagline": "Every New York taxi, Uber and Lyft trip of 2023 as one graph",
         "bullets": [
-            "PageRank, Louvain communities and a node-removal simulation over 258 zones and "
-            "9,990 edges; full pipeline runs in 40.7 s.",
-            "Removing the five most critical zones costs 34.1% of network flow; removing "
-            "JFK Airport splits the graph from one connected component into sixteen.",
+            "271.6 million raw rows become one hour-level table. Pandas and Spark build it "
+            "separately and a test keeps the two identical (177 s in Spark on one laptop).",
+            "Of the big zones, only JFK and LaGuardia would more than double their neighbours' "
+            "load if they closed. Communities found in the trips alone put 240 of 258 zones in "
+            "their real borough.",
         ],
-        "stack": "Pandas · NetworkX · PySpark · GraphFrames",
-        "short": "38.3M NYC taxi trips as one graph: PageRank, Louvain communities and a "
-                 "node-removal simulation over 258 zones. Removing JFK splits the network "
-                 "into sixteen components.",
+        "stack": "Pandas · PySpark · NetworkX",
+        "short": "271.6M NYC taxi, Uber and Lyft trips as one graph, built with both Pandas and "
+                 "Spark. Of the big zones, only the two airports would more than double their "
+                 "neighbours' load if they closed.",
     },
     {
         "name": "plakatanima",

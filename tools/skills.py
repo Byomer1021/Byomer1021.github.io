@@ -48,7 +48,7 @@ WHERE = {
     "YOLO": "otonomarac, trafikisaret, plakatanima, gozcu", "OpenCV": "floorplan-parser, otonomarac",
     "RAG": "mevzuat-rag, dosya-arama", "MCP": "dosya-arama, cad-guidance-plugin",
     "scikit-learn": "ada-llm-gnn, smart-city", "NumPy": "most Python projects",
-    "Pandas": "smart-city", "PySpark": "smart-city, run on AWS EMR", "NetworkX": "smart-city, floorplan-parser",
+    "Pandas": "smart-city", "PySpark": "smart-city, run on one laptop", "NetworkX": "smart-city, floorplan-parser",
     "ONNX": "plakatanima", "TensorRT": "plakatanima",
     "OpenVINO": "gozcu",
     "SQL Server": "Shorties", "PostgreSQL": "respos", "SQLite": "dosya-arama",

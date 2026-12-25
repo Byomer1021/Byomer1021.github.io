@@ -44,10 +44,23 @@ inactive one, so the page is readable before any script runs.
 
 ## The smart-city map
 
-`/projects/smart-city/` carries an interactive Leaflet map built from
-`assets/data/smartcity-map.json` — 258 taxi zones on their real coordinates,
-the 299 heaviest flows between them, and the node-removal simulation. The data
-is exported from the project's own results, not hand-written.
+`/projects/smart-city/` carries an interactive Leaflet map. Click a taxi zone to
+close it, and the map shows what the zones that touch it would then carry. The
+script, its stylesheet and `assets/data/smartcity-map.json` are copies of the files
+in [the project's repo](https://github.com/Byomer1021/smart-city-traffic-analysis),
+so the site and the repo run the same code. The three charts on the page and the
+card picture are drawn from the project's results as well. Refresh all of it after
+the project changes:
+
+```bash
+python tools/make_smartcity_figures.py ../smart-city-traffic-analysis
+python tools/build_pages.py
+```
+
+The first script also compares the main numbers in `tools/bodies/smart-city.html`
+with the project's `findings.json`, and stops if one of them no longer holds. Its
+output lands in `tools/figures/`. A body pulls a file from there with
+`<!-- FIGURE:name -->`.
 
 Tiles come from Esri's Dark Gray Canvas, which needs no API key. CARTO's dark
 basemap now watermarks every tile with "API KEY REQUIRED" and OpenStreetMap's
