@@ -129,15 +129,15 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
 <div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Every request carries a tenant, every query is scoped to it, and a restaurant can sign itself up without an operator touching anything. The layering is what makes that safe: tenant scoping lives in the service layer, so no route can reach the database without going through it.</span>
-<span data-lang="tr">Her istek bir tenant taşıyor, her sorgu ona göre kapsamlanıyor ve bir restoran hiçbir operatör müdahalesi olmadan kendi kaydını açabiliyor. Bunu güvenli kılan şey katmanlama: tenant kapsamlaması servis katmanında yaşıyor, yani hiçbir route oradan geçmeden veritabanına ulaşamıyor.</span>
+<span data-lang="en">Every request carries a tenant, and a restaurant can sign itself up without an operator touching anything. Handlers either filter their queries by that tenant or check who owns the record first. Tests that try to reach one restaurant's data from another have to pass before every deploy.</span>
+<span data-lang="tr">Her istek bir tenant taşıyor ve bir restoran hiçbir operatör müdahalesi olmadan kendi kaydını açabiliyor. Handler'lar ya sorguyu o tenant'a göre süzüyor ya da önce kaydın kime ait olduğuna bakıyor. Bir restoranın verisine diğerinden ulaşmaya çalışan testler geçmeden hiçbir sürüm yayına çıkmıyor.</span>
 </p>
 <div class="font-label-code-md text-label-code-md bg-surface-container-lowest rounded-lg p-space-md" style="border: 1px solid rgba(255,255,255,0.06);">
 <div class="text-outline uppercase tracking-widest text-label-code-sm mb-space-xs">Request path</div>
 <div class="flex flex-col gap-space-2xs">
-<div class="flex items-center gap-space-xs"><span class="text-primary-container">routes</span><span class="text-outline">→</span><span class="text-on-surface-variant">HTTP surface, validation, auth guard</span></div>
-<div class="flex items-center gap-space-xs"><span class="text-secondary">services</span><span class="text-outline">→</span><span class="text-on-surface-variant">business rules, tenant scoping</span></div>
-<div class="flex items-center gap-space-xs"><span class="text-tertiary-fixed-dim">repositories</span><span class="text-outline">→</span><span class="text-on-surface-variant">data access, one tenant at a time</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-primary-container">routes</span><span class="text-outline">→</span><span class="text-on-surface-variant">HTTP surface, validation, auth guard, tenant check</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-secondary">services</span><span class="text-outline">→</span><span class="text-on-surface-variant">business rules</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-tertiary-fixed-dim">repositories</span><span class="text-outline">→</span><span class="text-on-surface-variant">data access</span></div>
 </div>
 </div>
 </div>
