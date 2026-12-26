@@ -5,6 +5,7 @@
 
 Writes, all of it from the repository's tables, nothing typed by hand:
 
+    tools/figures/smartcity-panel.html      four questions, each answered with all trips and with yellow taxis only
     tools/figures/smartcity-closure.html    load pushed onto the neighbours, all trips and yellow taxis only
     tools/figures/smartcity-boroughs.html   communities found in the trips next to the real boroughs
     tools/figures/smartcity-hours.html      three zones through the day
@@ -51,10 +52,198 @@ def two(en, tr, tag="span"):
     return f'<{tag} data-lang="en">{en}</{tag}><{tag} data-lang="tr">{tr}</{tag}>'
 
 
+def turkish(en):
+    """1,234.5 -> 1.234,5"""
+    return en.replace(",", "_").replace(".", ",").replace("_", ".")
+
+
 def number(x, digits):
     """1234.5 in both notations."""
     en = f"{x:,.{digits}f}"
-    return two(en, en.replace(",", "_").replace(".", ",").replace("_", "."))
+    return two(en, turkish(en))
+
+
+def percent(x, digits):
+    en = f"{x:.{digits}f}"
+    return two(f"{en}%", f"%{turkish(en)}")
+
+
+# ------------------------------------------------------------------ panel
+# Inside a group the boroughs always come in this order, so the colours that touch are ones
+# everybody can tell apart. Checked with the same palette checker, on #131317.
+IN_A_GROUP = ["Brooklyn", "Queens", "Bronx", "Manhattan", "Staten Island"]
+LISTED, CLOSED, ROWS = 10, 5, 12
+
+
+def answers(by_hour, cfg, found, min_trips):
+    """What the four charts need, from one table. The numbers findings.json also has must come out the same."""
+    G = core.build_graph(core.od_table(by_hour, cfg.pseudo_zones), min_trips)
+    score, flow = core.pagerank(G), core.total_flow(G)
+    trips = {n: G.in_degree(n, "weight") + G.out_degree(n, "weight") for n in G}
+    first, second = (sorted(s, key=lambda n: (-s[n], n)) for s in (score, trips))
+    lost = {"rank": [core.flow_lost(G, first[:k]) for k in range(CLOSED + 1)],
+            "busy": [core.flow_lost(G, second[:k]) for k in range(CLOSED + 1)],
+            "random": [0.0] + [float(core.random_flow_lost(G, k).mean()) for k in range(1, CLOSED + 1)]}
+    groups = [sorted(c, key=lambda n: (IN_A_GROUP.index(cfg.districts[n]) if cfg.districts[n] in IN_A_GROUP else 9, -trips[n])) for c in core.communities(G)]
+    leads = [collections.Counter(cfg.districts[n] for n in c).most_common(1)[0] for c in groups]
+    out = {"score": score, "share": {n: 100 * trips[n] / flow for n in G}, "by_score": first, "by_trips": second,
+           "lost": lost, "groups": groups, "at_home": 100 * sum(n for _, n in leads) / len(G),
+           "spearman": found["critical"]["spearman_with_trips"], "rows": found["rows"]["raw"],
+           "stay": 100 * sum(w for u, v, w in G.edges(data="weight") if cfg.districts[u] == cfg.districts[v] == "Staten Island")
+           / max(1, sum(w for u, _, w in G.edges(data="weight") if cfg.districts[u] == "Staten Island"))}
+    assert [cfg.get_zone_name(z) for z in first[:LISTED]] == [r["name"] for r in found["critical"]["top"]]
+    assert [round(lost[k][-1], 1) for k in ("rank", "busy", "random")] == [found["critical"]["lost_pct"][k] for k in ("pagerank_top5", "busiest5", "random5_mean")]
+    assert [len(c) for c in groups] == found["communities"]["sizes"]
+    assert round(out["at_home"], 1) == found["communities"]["districts"]["in_main_district_pct"]
+    return out
+
+
+def either(a, b, tag="span", more=""):
+    """The answer with every trip and the one with yellow taxis only. The switch shows one of the two."""
+    return f'<{tag}{more} data-of="all">{a}</{tag}><{tag}{more} data-of="yellow">{b}</{tag}>'
+
+
+def panel(every, yellow, cfg):
+    """Both answers are on the page. Where the same mark is in both, it carries two positions
+    (--x --y and --u --v), and the switch only changes which pair the style sheet reads."""
+    zones = every["by_trips"]
+    name, borough = cfg.get_zone_name, lambda z: cfg.districts[z]
+    kind = lambda z: IN_A_GROUP.index(borough(z)) if borough(z) in IN_A_GROUP else 5
+    left_out = [z for z in zones if z not in yellow["score"]]
+    tile = lambda i, title, hero, note, chart: (f'<article class="sp-tile"><h3 id="sp-{i}">{title}</h3>\n<p class="sp-hero">{hero}</p>\n'
+                                                f'<p class="sp-note">{note}</p>\n{chart}</article>')
+
+    # 1. the ten zones with the highest score
+    lists = [every["by_score"][:LISTED], yellow["by_score"][:LISTED]]
+    widest = max(s["score"][s["by_score"][0]] for s in (every, yellow))
+    rows = []
+    for z in lists[0] + [z for z in lists[1] if z not in lists[0]]:
+        a, b = (t.index(z) if z in t else LISTED for t in lists)
+        gone = " ".join(c for c, at in (("no-all", a), ("no-yellow", b)) if at == LISTED)
+        p, q = (100 * s["score"][z] for s in (every, yellow))
+        rows.append(f'<li class="{gone}" data-z="{zones.index(z)}" style="--c:{BOROUGH[borough(z)]};--y:{a};--v:{b};--x:{p / widest:.1f}%;--u:{q / widest:.1f}%">'
+                    f'<span>{name(z)}</span><i></i><b>{either(percent(p, 2), percent(q, 2))}</b></li>'.replace(' class=""', ""))
+    ranked = (f'<div class="sp-rank" role="img" aria-labelledby="sp-1" tabindex="0"><ol>{"".join("<li></li>" for _ in range(LISTED))}</ol>\n'
+              f'<ul>{"".join(rows)}</ul></div>')
+
+    # 2. trips lost while five zones close
+    top = 36
+    points = lambda v: " ".join(f"{k},{top - x:.2f}" for k, x in enumerate(v))
+    lines = "".join(f'<g class="sp-lines" data-line="{of}"><polygon points="0,{top} {points(s["lost"]["rank"])} {CLOSED},{top}"/><polyline class="busy" points="{points(s["lost"]["busy"])}"/>'
+                    f'<polyline class="random" points="{points(s["lost"]["random"])}"/><polyline class="rank" points="{points(s["lost"]["rank"])}"/></g>'
+                    for of, s in (("all", every), ("yellow", yellow)))
+    dots = "".join(f'<i style="--x:{100 * k / CLOSED:.0f};--y:{100 * a / top:.2f};--v:{100 * b / top:.2f}"></i>'
+                   for k, (a, b) in enumerate(zip(every["lost"]["rank"], yellow["lost"]["rank"])) if k)
+    grid = "".join(f'<line x1="0" x2="{CLOSED}" y1="{top - y}" y2="{top - y}"/>' for y in range(0, top, 10))
+    ys = "".join(f'<span class="sp-y" style="bottom:{100 * y / top:.1f}%">{percent(y, 0)}</span>' for y in range(0, top, 10))
+    xs = "".join(f'<span class="sp-x" style="left:{100 * k / CLOSED:.0f}%">{k}</span>' for k in range(CLOSED + 1))
+    last = lambda k: either(*(percent(s["lost"][k][-1], 1) for s in (every, yellow)))
+    steeper = yellow["lost"]["rank"][-1] / every["lost"]["rank"][-1]
+    loss = (f'<div class="sp-plot sp-loss" role="img" aria-labelledby="sp-2" tabindex="0" style="--grow:{steeper:.3f}">{ys}{xs}'
+            f'<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 {CLOSED} {top}"><defs><linearGradient id="sp-fade" x1="0" x2="0" y1="0" y2="1">'
+            f'<stop offset="0" stop-color="{INK}" stop-opacity=".2"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></linearGradient></defs>'
+            f'<g class="sc-grid">{grid}</g>{lines}</svg>{dots}</div>\n'
+            f'<p class="sp-axis">{two("zones closed", "kapanan bölge")}</p>\n'
+            f'<ul class="sp-read"><li class="rank">{two("PageRank&rsquo;s first five", "PageRank&rsquo;in ilk beşi")}<b>{last("rank")}</b></li>'
+            f'<li class="busy">{two("the five busiest", "en yoğun beş")}<b>{last("busy")}</b></li>'
+            f'<li class="random">{two("five at random", "rastgele beş")}<b>{last("random")}</b></li></ul>')
+
+    # 3. the place of every zone in the two lists
+    place = {id(s): ({z: i for i, z in enumerate(s["by_trips"])}, {z: i for i, z in enumerate(s["by_score"])}, len(s["score"]) - 1) for s in (every, yellow)}
+    marks = []
+    for z in zones:
+        x, y, n = place[id(every)]
+        style = f"--x:{100 - 100 * x[z] / n:.1f};--y:{100 - 100 * y[z] / n:.1f}"
+        u, v, m = place[id(yellow)]
+        if z in u:
+            style += f";--u:{100 - 100 * u[z] / m:.1f};--v:{100 - 100 * v[z] / m:.1f}"
+        css = " ".join(c for c, on in (("island", borough(z) == "Staten Island"), ("no-yellow", z not in u)) if on)
+        marks.append(f'<i class="{css}" style="{style}"></i>'.replace(' class=""', ""))
+    island = [z for z in zones if borough(z) == "Staten Island"]
+    x, y, n = place[id(every)]
+    lead = min(island, key=y.get)
+    cloud = (f'<div class="sp-plot sp-cloud" role="img" aria-labelledby="sp-3" tabindex="0">'
+             f'<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1 1"><line x1="0" x2="1" y1="1" y2="0"/></svg>'
+             f'<span class="sp-up">{two("↑ higher PageRank", "↑ daha yüksek PageRank")}</span>'
+             f'{"".join(marks)}<span class="sp-word" style="left:{104 - 100 * x[lead] / n:.0f}%;bottom:{100 - 100 * y[lead] / n:.0f}%">Staten Island</span></div>\n<p class="sp-axis">{two("more trips →", "daha çok yolculuk →")}</p>')
+
+    # 4. the groups found in the trips, one square per zone
+    cell, counts = {}, []
+    for of, s in (("all", every), ("yellow", yellow)):
+        column = 0
+        for c in s["groups"] + ([left_out] if of == "yellow" else []):
+            counts.append(f'<span data-of="{of}" style="--x:{column}">{len(c)}</span>')
+            for i, z in enumerate(c):
+                cell.setdefault(z, []).append((column + i // ROWS, i % ROWS))
+            column += -(-len(c) // ROWS) + 1
+        width = column - 1 if of == "all" else max(width, column - 1)
+    squares = "".join(f'<i class="b{kind(z)}{" no-yellow" if z in left_out else ""}" style="--x:{cell[z][0][0]};--y:{cell[z][0][1]};--u:{cell[z][1][0]};--v:{cell[z][1][1]}"></i>' for z in zones)
+    cells = f'<div class="sp-cells" role="img" aria-labelledby="sp-4" tabindex="0" style="--n:{width};--m:{ROWS}"><p>{"".join(counts)}</p><div>{squares}</div></div>'
+
+    def option(value, s, en, tr, on=""):
+        size = f'{s["rows"] / 1e6:.1f}'
+        return (f'<label><input type="radio" name="sp-data" value="{value}"{on}/><b>{two(size + "M", turkish(size) + "M")}</b>'
+                f'<span>{two(en, tr)}</span></label>')
+
+    key = "".join(f'<span style="--c:{c}">{b}</span>' for b, c in BOROUGH.items())
+    left = len([z for z in island if z in yellow["score"]])
+    # The Turkish endings after these percentages are written for these numbers.
+    assert [round(x) for x in (every["stay"], every["at_home"], yellow["at_home"])] == [92, 93, 54]
+    data = json.dumps({"names": [name(z) for z in zones], "boroughs": [borough(z).replace("EWR", "Newark") for z in zones],
+                       "score": [[round(100 * s["score"][z], 2) if z in s["score"] else None for z in zones] for s in (every, yellow)],
+                       "lost": [{k: [round(x, 1) for x in v] for k, v in s["lost"].items()} for s in (every, yellow)],
+                       "closed": [[[name(z) for z in s[k][:CLOSED]] for k in ("by_score", "by_trips")] for s in (every, yellow)]}, ensure_ascii=False, separators=(",", ":"))
+    return "\n".join([
+        '<div class="sp" data-show="all">', '<div class="sp-bar">',
+        f'<fieldset class="sp-switch"><legend>{two("Trips in the data", "Verideki yolculuklar")}</legend>',
+        option("all", every, "all trips", "bütün yolculuklar", " checked"),
+        option("yellow", yellow, "yellow taxis only", "yalnız sarı taksi"), "</fieldset>",
+        f'<p class="sp-key">{key}</p>', "</div>", '<div class="sp-tiles">',
+        tile(1, two("Most critical zones", "En kritik bölgeler"), either(name(lists[0][0]), name(lists[1][0])),
+             two("PageRank: how often you would be in the zone if you kept taking the next trip at random.",
+                 "PageRank: hep rastgele bir sonraki yolculuğa binsen bu bölgede ne sıklıkta olurdun."), ranked),
+        tile(2, two("Five zones close, one by one", "Beş bölge sırayla kapanıyor"), last("rank"),
+             two("of the trips between zones are gone once PageRank&rsquo;s first five close. The five busiest cost slightly more.",
+                 "PageRank&rsquo;in ilk beşi kapanınca bölgeler arası yolculukların kaybolan kısmı. En yoğun beş bölge biraz daha pahalı."), loss),
+        tile(3, two("PageRank or a plain count", "PageRank mı, düz sayım mı"), either(*(number(s["spearman"], 2) for s in (every, yellow))),
+             either(two(f"rank correlation of the two lists. On the line, a zone has the same place in both. Staten Island stands above it: {every['stay']:.0f}% of its trips stay on the island, so a random rider gets stuck there.",
+                        f"iki listenin sıra korelasyonu. Çizgiye oturan bölge ikisinde de aynı sırada. Staten Island çizginin üstünde kalıyor: yolculuklarının %{every['stay']:.0f}&rsquo;si adada kalıyor, rastgele yolcu oraya takılıyor."),
+                    two(f"rank correlation of the two lists. On the line, a zone has the same place in both. Yellow taxis leave {left} of the {len(island)} Staten Island zones, and the lists are nearly the same.",
+                        f"iki listenin sıra korelasyonu. Çizgiye oturan bölge ikisinde de aynı sırada. Sarı taksiyle Staten Island&rsquo;ın {len(island)} bölgesinden {left} tanesi kalıyor ve listeler neredeyse aynı.")), cloud),
+        tile(4, two("Communities in the trips", "Yolculuklardaki topluluklar"),
+             either(*(two(f"{len(s['groups'])} groups", f"{len(s['groups'])} topluluk") for s in (every, yellow))),
+             either(two(f"Each square is a zone in the colour of its real borough. {every['at_home']:.0f}% are in a group where their own borough leads.",
+                        f"Her kare bir bölge, rengi gerçek ilçesi. %{every['at_home']:.0f}&rsquo;ü kendi ilçesinin çoğunlukta olduğu grupta."),
+                    two(f"Each square is a zone in the colour of its real borough. {yellow['at_home']:.0f}% are in a group where their own borough leads. The {len(left_out)} hollow ones drop out, no route there has 365 yellow taxi trips a year.",
+                        f"Her kare bir bölge, rengi gerçek ilçesi. %{yellow['at_home']:.0f}&rsquo;ü kendi ilçesinin çoğunlukta olduğu grupta. İçi boş {len(left_out)} bölge dışarıda kaldı, oradaki hiçbir rotada yılda 365 sarı taksi yolculuğu yok.")), cells),
+        "</div>", tables(every, yellow, cfg), f'<script class="sp-data" type="application/json">{data}</script>', "</div>"])
+
+
+def tables(every, yellow, cfg):
+    """The same numbers to read instead of look at."""
+    name = cfg.get_zone_name
+    both = lambda span: f'<th colspan="{span}">{two("all trips", "bütün yolculuklar")}</th><th colspan="{span}">{two("yellow taxis only", "yalnız sarı taksi")}</th>'
+    head = lambda span, cells: f'<thead><tr><th></th>{both(span)}</tr><tr>{cells}</tr></thead>'
+    th = lambda *texts: "".join(f"<th>{two(*t) if t else ''}</th>" for t in texts)
+    pair = (("zone", "bölge"), ("PageRank", "PageRank"), ("share of trips", "yolculuk payı"))
+    ranked = "".join(f"<tr><td>{i + 1}</td>" + "".join(f'<td>{name(z)}</td><td>{percent(100 * s["score"][z], 2)}</td><td>{percent(s["share"][z], 2)}</td>'
+                                                       for s in (every, yellow) for z in [s["by_score"][i]]) + "</tr>" for i in range(LISTED))
+    lost = "".join(f"<tr><td>{k}</td>" + "".join(f'<td>{percent(s["lost"][m][k], 1)}</td>' for s in (every, yellow) for m in ("rank", "busy", "random")) + "</tr>"
+                   for k in range(1, CLOSED + 1))
+    ways = (("PageRank", "PageRank"), ("busiest", "en yoğun"), ("random", "rastgele"))
+    made_of = lambda c: ", ".join(f"{n} {b.replace('EWR', 'Newark')}" for b, n in collections.Counter(cfg.districts[z] for z in c).most_common())
+    grouped = "".join(f"<tr><td>{i + 1}</td>" + "".join(f'<td>{made_of(s["groups"][i]) if i < len(s["groups"]) else ""}</td>' for s in (every, yellow)) + "</tr>"
+                      for i in range(max(len(s["groups"]) for s in (every, yellow))))
+    table = lambda title, top, body, css="": f'<table{css}><caption>{title}</caption>{top}<tbody>{body}</tbody></table>'
+    return "\n".join([
+        f'<details class="sp-tables"><summary>{two("The same numbers as tables", "Aynı sayılar tablo olarak")}</summary>', "<div>",
+        table(two("The ten highest PageRanks. The share is the part of the trips between zones that start or end there.",
+                  "En yüksek on PageRank. Pay, bölgeler arası yolculukların ne kadarının orada başladığı ya da bittiği."),
+              head(3, th(None, *pair, *pair)), ranked),
+        table(two("Trips between zones that are lost", "Bölgeler arası yolculuklardan kaybolan"),
+              head(3, th(("closed", "kapanan"), *ways, *ways)), lost, ' class="sp-figures"'),
+        table(two("Zones in each group, by real borough", "Her gruptaki bölgeler, gerçek ilçesine göre"), head(1, ""), grouped).replace("<tr></tr>", ""),
+        "</div></details>"])
 
 
 # ------------------------------------------------------------------ closure
@@ -251,10 +440,11 @@ def main():
              for name, t in (("all", by_hour), ("yellow", yellow))}
     share = {w: share_by_hour(by_hour, cfg, list(LINES), w) for w in (False, True)}
     G = core.build_graph(core.od_table(by_hour, cfg.pseudo_zones), found["min_trips"])
+    every, only = answers(by_hour, cfg, found["whole"], found["min_trips"]), answers(yellow, cfg, found["part"], found["min_trips"])
 
     FIGURES.mkdir(exist_ok=True)
     maps, moved = boroughs(G, cfg, shapes)
-    for name, html in (("closure", closure(found["whole"], ratio["yellow"])), ("boroughs", maps), ("hours", hours(share, cfg))):
+    for name, html in (("panel", panel(every, only, cfg)), ("closure", closure(found["whole"], ratio["yellow"])), ("boroughs", maps), ("hours", hours(share, cfg))):
         (FIGURES / f"smartcity-{name}.html").write_text(html + "\n", encoding="utf-8")
         print(f"  wrote tools/figures/smartcity-{name}.html ({len(html) / 1024:.0f} KB)")
     card(shapes, near, ratio["all"], ROOT / "assets/img/smartcity-card.png")
