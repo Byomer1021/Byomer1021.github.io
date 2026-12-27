@@ -148,8 +148,7 @@ IN_DEVELOPMENT = [
 ]
 
 # Team project, code closed, still running. Three-page PDF and website only. The
-# model results are the team's measurements, so they are labelled as such. Update
-# the numbers when the second training round is done.
+# numbers are from the second training round, on a test set that was opened once.
 GRADUATION = [
     {
         "name": "cad-guidance-plugin",
@@ -158,15 +157,15 @@ GRADUATION = [
         "url": "https://omercanatli.com/projects/cad-guidance/",
         "bullets": [
             "A FreeCAD assistant for architecture students. A rule checker finds what breaks "
-            "the course rubric, and a fine-tuned 2-billion-parameter model running offline "
-            "explains each error and how to fix it.",
-            "My part: the rule checker (17 rules from the instructor's grading form, 21 from "
-            "ISO standards for machine drawings) and the MCP server around it, the pipeline "
-            "that anonymises five years of student drawings, the synthetic drawing generators and 11,105 of the 21,594 "
-            "teacher-labelled training examples.",
-            "Team result: faulty feedback went from 67.7% of 300 test reports with the untuned "
-            "model to 0 of 1,094 test answers after fine-tuning. Instructors have not "
-            "evaluated the answers yet.",
+            "the course rubric and the housing rules, and a fine-tuned 2-billion-parameter "
+            "model running offline explains each error and answers questions.",
+            "My part: the core of the rule checker and the MCP server around it, the pipeline "
+            "that anonymises five years of student drawings, the synthetic drawing generators, "
+            "the second round of training and a local LLM judge (Gemma 4 26B) that scores the "
+            "models. In its own exam the judge caught 113 of 114 planted errors.",
+            "On a test set opened once, all 350 explanations passed the automatic checks, up "
+            "from 322 after the first round. Of 54 chat answers 53 passed, but only 44 were "
+            "right when read one by one. No real student has used it yet.",
         ],
         "stack": "Python · Shapely · MCP · FreeCAD · Qwen3.5-2B · LoRA · llama.cpp",
     },

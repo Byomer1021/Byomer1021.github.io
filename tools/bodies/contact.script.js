@@ -127,7 +127,7 @@
       en: ["# Open source"].concat(OPEN_SOURCE.en, [
         "",
         "# Graduation project",
-        project("cad-guidance", "cad-guidance-plugin", ["a FreeCAD assistant for architecture students, team of four", "my part: rule checker, MCP server, data pipeline"]),
+        project("cad-guidance", "cad-guidance-plugin", ["a FreeCAD assistant for architecture students, team of four", "my part: rule checker, MCP server, second training round, local judge"]),
         "",
         "# In development",
         project("dosya-arama", "dosya-arama", ["case-file search for a lawyer who works with ChatGPT", "MCP tools, hybrid search, local OCR"]),
@@ -141,7 +141,7 @@
       tr: ["# Açık kaynak"].concat(OPEN_SOURCE.tr, [
         "",
         "# Bitirme projesi",
-        project("cad-guidance", "cad-guidance-plugin", ["mimarlık öğrencileri için FreeCAD asistanı, dört kişilik ekip", "benim kısmım: kural denetleyicisi, MCP sunucusu, veri hattı"]),
+        project("cad-guidance", "cad-guidance-plugin", ["mimarlık öğrencileri için FreeCAD asistanı, dört kişilik ekip", "benim kısmım: kural denetleyicisi, MCP sunucusu, ikinci eğitim, yerel hakem"]),
         "",
         "# Geliştiriliyor",
         project("dosya-arama", "dosya-arama", ["ChatGPT ile çalışan bir avukat için dava dosyası araması", "MCP araçları, hibrit arama, yerel OCR"]),

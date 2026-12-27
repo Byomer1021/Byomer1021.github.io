@@ -1,0 +1,13 @@
+<style>
+/* Result tables. On a phone every column has to stay in view: with a scrolling
+   table the first thing a visitor sees is the untuned model and nothing else. */
+.cad-num td:not(:first-child) { white-space: nowrap; }
+@media (max-width: 640px) {
+  .cad-num { font-size: 14px; line-height: 20px; }
+  .cad-num th { font-size: 10px; line-height: 14px; letter-spacing: 0; vertical-align: bottom; }
+  .cad-num td { font-size: 12px; line-height: 17px; }
+  .cad-num th, .cad-num td { padding: 10px 6px; }
+  .cad-num th:first-child, .cad-num td:first-child { padding-left: 14px; }
+  .cad-num th:last-child, .cad-num td:last-child { padding-right: 14px; }
+}
+</style>

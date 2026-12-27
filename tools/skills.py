@@ -44,7 +44,7 @@ WHERE = {
     "Express": "respos", "React": "respos, Jarvis", "React Native (Expo)": "Shorties, respos",
     "Flutter": "Mobile Fitness Tracker (team)",
     "PyTorch": "plakatanima, ada-llm-gnn", "PyTorch Geometric": "ada-llm-gnn",
-    "Transformers": "ada-llm-gnn, otonomarac", "LoRA": "ada-llm-gnn",
+    "Transformers": "ada-llm-gnn, otonomarac", "LoRA": "ada-llm-gnn, cad-guidance-plugin",
     "YOLO": "otonomarac, trafikisaret, plakatanima, gozcu", "OpenCV": "floorplan-parser, otonomarac",
     "RAG": "mevzuat-rag, dosya-arama", "MCP": "dosya-arama, cad-guidance-plugin",
     "scikit-learn": "ada-llm-gnn, smart-city", "NumPy": "most Python projects",
