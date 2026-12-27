@@ -20,6 +20,8 @@ literal to form money_lit / duration_lit. This keeps the lexer regular.
 from dataclasses import dataclass
 from typing import List
 
+from money import MINOR_UNITS
+
 
 # ---------------------------------------------------------------------------
 # Tokens
@@ -52,11 +54,17 @@ KEYWORDS = {
     # domain operator
     "split",
     # currency codes
-    "USD", "EUR", "TRY", "GBP", "JPY",
+    *MINOR_UNITS,
     # duration unit names (singular and plural)
     "day", "days", "week", "weeks",
     "month", "months", "year", "years",
 }
+
+# The specification allows only these in names and numbers.  Python's own
+# isalpha() and isdigit() say yes to far more: "\u00b2" (a small raised 2)
+# counts as a digit there, and turning it into a number then fails.
+LETTERS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_")
+DIGITS = frozenset("0123456789")
 
 # Two-char operators must be tried before single-char ones to get longest match.
 TWO_CHAR_OPS = {"==", "!=", "<=", ">=", "&&", "||", "->"}
@@ -160,7 +168,7 @@ class Lexer:
         chars.append(self._advance())
         while self.pos < len(self.src):
             ch = self._peek()
-            if ch.isalnum() or ch == "_":
+            if ch in LETTERS or ch in DIGITS:
                 chars.append(self._advance())
             else:
                 break
@@ -188,15 +196,15 @@ class Lexer:
         """
         start_line, start_col = self.line, self.col
         chars = []
-        while self.pos < len(self.src) and self._peek().isdigit():
+        while self._peek() in DIGITS:
             chars.append(self._advance())
 
         is_decimal = False
         # decimal part?  guard against `.` that's not followed by a digit
-        if self._peek() == "." and self._peek(1).isdigit():
+        if self._peek() == "." and self._peek(1) in DIGITS:
             is_decimal = True
             chars.append(self._advance())  # the dot
-            while self.pos < len(self.src) and self._peek().isdigit():
+            while self._peek() in DIGITS:
                 chars.append(self._advance())
 
         # percent suffix?
@@ -262,9 +270,9 @@ class Lexer:
             if self.pos >= len(self.src):
                 break
             ch = self._peek()
-            if ch.isalpha() or ch == "_":
+            if ch in LETTERS:
                 tokens.append(self._read_ident_or_keyword())
-            elif ch.isdigit():
+            elif ch in DIGITS:
                 tokens.append(self._read_number())
             elif ch == '"':
                 tokens.append(self._read_string())

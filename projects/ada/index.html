@@ -4,19 +4,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ada-llm-gnn — Ömer Can Atlı</title>
-<meta name="description" content="Wheelchair accessibility of IFC buildings under the 2010 ADA Standards: an LLM generates the labelled buildings, a 7B student takes over, and three GNN agents check them."/>
+<meta name="description" content="Wheelchair accessibility of IFC buildings under the 2010 ADA Standards: an LLM generates the labelled buildings, and three GNN agents check them, whatever the number of rooms."/>
 <link href="https://omercanatli.com/projects/ada/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="https://omercanatli.com/projects/ada/" property="og:url"/>
 <meta content="ada-llm-gnn — Ömer Can Atlı" property="og:title"/>
-<meta content="Wheelchair accessibility of IFC buildings under the 2010 ADA Standards: an LLM generates the labelled buildings, a 7B student takes over, and three GNN agents check them." property="og:description"/>
+<meta content="Wheelchair accessibility of IFC buildings under the 2010 ADA Standards: an LLM generates the labelled buildings, and three GNN agents check them, whatever the number of rooms." property="og:description"/>
 <meta content="https://omercanatli.com/assets/img/og-card.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Ömer Can Atlı" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="ada-llm-gnn — Ömer Can Atlı" name="twitter:title"/>
-<meta content="Wheelchair accessibility of IFC buildings under the 2010 ADA Standards: an LLM generates the labelled buildings, a 7B student takes over, and three GNN agents check them." name="twitter:description"/>
+<meta content="Wheelchair accessibility of IFC buildings under the 2010 ADA Standards: an LLM generates the labelled buildings, and three GNN agents check them, whatever the number of rooms." name="twitter:description"/>
 <meta content="https://omercanatli.com/assets/img/og-card.jpg" name="twitter:image"/>
 <meta content="#0e0e12" name="theme-color"/>
 <link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -28,6 +28,60 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
 <link href="/assets/css/base.css" rel="stylesheet"/>
+<style>
+.ad-figure h4 { margin: 0 0 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #e5e1e7; }
+
+/* A line chart over its own table: --name is the width of the first column, the plot starts after it. */
+.ad-sizes { --name: 104px; font-size: 13px; line-height: 18px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.ad-plot { position: relative; height: 260px; margin: 8px 0 0 var(--name); }
+.ad-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ad-plot svg polyline { stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ad-plot svg line { vector-effect: non-scaling-stroke; stroke-width: 1; }
+.ad-grid { stroke: #2c2e36; }
+.ad-chance { stroke: #849495; stroke-dasharray: 4 3; }
+.ad-chance-text { position: absolute; left: 8px; margin-top: 4px; font-size: 12px; color: #93a3a4; }
+.ad-ticks span { font-size: 12px; color: #93a3a4; }
+.ad-ticks > span { position: absolute; left: -40px; width: 32px; margin-top: -9px; text-align: right; }
+.ad-plot i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-shadow: 0 0 0 2px #0e0e12; }
+.ad-plot .ad-v1 { background: #7b8691; }
+.ad-plot .ad-v2 { background: #338ced; }
+.ad-unseen { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(255,255,255,0.04); }
+.ad-unseen span { font-size: 12px; color: #93a3a4; }
+.ad-unseen > span { position: absolute; left: 10px; top: 46%; }
+.ad-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px; }
+.ad-table th, .ad-table td { padding: 7px 0; text-align: center; font-weight: 400; }
+.ad-table th[scope=row] { width: var(--name); text-align: left; white-space: nowrap; }
+.ad-table thead th { color: #93a3a4; border-bottom: 1px solid #3a3d47; }
+.ad-table th i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; }
+.ad-table .ad-v2 i { background: #338ced; }
+.ad-table .ad-v1 i { background: #7b8691; }
+.ad-table .ad-v2 { color: #e5e1e7; }
+.ad-table .ad-v2 td { font-weight: 600; }
+.ad-table .ad-v1 { color: #93a3a4; }
+
+.ad-limits { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.ad-limits th { padding: 14px 16px; font-weight: 400; font-size: 12px; line-height: 16px; color: #93a3a4; text-align: right; vertical-align: bottom; }
+.ad-limits td { padding: 10px 16px; text-align: right; white-space: nowrap; border-top: 1px solid rgba(255,255,255,0.06); }
+.ad-limits th:first-child, .ad-limits td:first-child { text-align: left; white-space: normal; }
+.ad-limits td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+
+@media (max-width: 640px) {
+  /* The names move above the numbers, so the plot gets the whole width. */
+  .ad-sizes { --name: 0px; font-size: 12px; }
+  .ad-plot { height: 220px; margin-left: 0; }
+  .ad-ticks > span { left: 0; text-align: left; margin-top: -17px; }
+  .ad-chance-text { left: auto; right: 0; }
+  .ad-table, .ad-table thead, .ad-table tbody { display: block; }
+  .ad-table tr { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .ad-table th[scope=row] { grid-column: 1 / -1; width: auto; padding: 8px 0 0; }
+  .ad-table thead th[scope=row] { display: none; }
+  .ad-table td, .ad-table thead th { padding: 4px 0; }
+  .ad-limits { font-size: 14px; }
+  .ad-limits th, .ad-limits td { padding: 9px 8px; }
+  .ad-limits th:first-child, .ad-limits td:first-child { padding-left: 14px; }
+  .ad-limits th:last-child, .ad-limits td:last-child { padding-right: 14px; }
+}
+</style>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="/assets/js/tw-config.js"></script>
@@ -88,8 +142,8 @@
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">An IFC building model goes in; out comes whether a wheelchair user can reach every room, and if not, which door or room breaks which rule of the 2010 ADA Standards. Three graph neural network agents check the doors, the rooms and the route, and a main agent gives the verdict. There was no labelled data to learn from, so a large LLM generated it and a 7B model took over the generation.</span>
-<span data-lang="tr">Bir IFC bina modeli girer; tekerlekli sandalye kullanan biri her odaya ulaşabiliyor mu, ulaşamıyorsa hangi kapı ya da oda 2010 ADA Standartları'nın hangi kuralını bozuyor, o çıkar. Üç graph neural network ajanı kapıları, odaları ve rotayı denetliyor, bir ana ajan kararı veriyor. Öğrenilecek etiketli veri yoktu; onu büyük bir LLM üretti, üretimi de 7B bir model devraldı.</span>
+<span data-lang="en">An IFC building model goes in. Out comes whether a wheelchair user can reach every room, and if not, which door or room breaks which rule of the 2010 ADA Standards. Three graph neural network agents check the doors, the rooms and the route, and a main agent gives the verdict. There was no labelled data to learn from, so a large LLM generated it and a 7B model took over. The first version only knew buildings with two rooms. The second one does not care how many there are.</span>
+<span data-lang="tr">Bir IFC bina modeli giriyor. Tekerlekli sandalye kullanan biri her odaya ulaşabiliyor mu, ulaşamıyorsa hangi kapı ya da oda 2010 ADA Standartları'nın hangi kuralını bozuyor, o çıkıyor. Üç graph neural network ajanı kapıları, odaları ve rotayı denetliyor, bir ana ajan kararı veriyor. Öğrenilecek etiketli veri yoktu, onu büyük bir LLM üretti, sonra 7B bir model devraldı. İlk sürüm sadece iki odalı binaları tanıyordu. İkincisi için oda sayısı fark etmiyor.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
@@ -109,9 +163,9 @@
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary">0.938</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">building verdict macro F1, test</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">bina kararı macro F1, test</span>
+<span class="font-label-code-md text-label-code-md text-primary">398 / 400</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">verdicts right on buildings with 20 rooms</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">20 odalı binalarda doğru karar</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
 <span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">2,244</span>
@@ -124,9 +178,9 @@
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">geçerli bina, ince ayarlı 7B / eğitilmemiş</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">3 / 225</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">inaccessible buildings missed, 30% of values deleted</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">değerlerin %30'u silinince kaçan erişilemez bina</span>
+<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">334 / 336</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">right on the paper's two-room test buildings</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">makalenin iki odalı test binalarında doğru</span>
 </div>
 </div>
 </header>
@@ -134,13 +188,142 @@
 <!-- ============================ HERO ============================ -->
 <section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
 <div class="bg-white flex items-center justify-center">
-<img alt="Two 3D views: a two-room test building with its inner door in red, and the ground floor of a public house model with three inner doors in red" class="w-full h-auto" data-alt-en="Two 3D views: a two-room test building with its inner door in red, and the ground floor of a public house model with three inner doors in red" data-alt-tr="İki 3B görünüm: iç kapısı kırmızı, iki odalı bir test binası ve üç iç kapısı kırmızı, açık bir ev modelinin zemin katı" loading="lazy" src="/assets/img/ada-card.png"/>
+<img alt="3D view of a drawn storey with 20 rooms along three corridors. The door D5 at the end of the first corridor is red, all others are green" class="w-full h-auto" data-alt-en="3D view of a drawn storey with 20 rooms along three corridors. The door D5 at the end of the first corridor is red, all others are green" data-alt-tr="Üç koridor boyunca 20 odalı, çizilmiş bir katın 3B görünümü. İlk koridorun ucundaki D5 kapısı kırmızı, ötekiler yeşil" src="/assets/img/ada-plan.png"/>
 </div>
 <div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
-<span data-lang="en">Left: a test building no model saw in training. D2 leaves 1196 mm of clear floor on its push side, 24 mm short of ADA 404.2.4, so R2 cannot be reached. Right: the ground floor of a public model (FZK-Haus). Its inner doors fail on an estimated width, a number this page does not trust; see the last section.</span>
-<span data-lang="tr">Solda: hiçbir modelin eğitimde görmediği bir test binası. D2'nin itme tarafında 1196 mm boş alan var, ADA 404.2.4'ün 24 mm altında; bu yüzden R2'ye ulaşılamıyor. Sağda: açık bir modelin (FZK-Haus) zemin katı. İç kapıları tahmini bir genişlikle kalıyor; o sayıya bu sayfa güvenmiyor, son bölüme bak.</span>
+<span data-lang="en">A storey with 20 rooms, drawn by code. No agent saw it, or anything this large, in training. D5 leaves 1378 mm of clear floor on its pull side, 147 mm short of ADA 404.2.4, so the room behind it cannot be reached. It is one of the examples in the live demo.</span>
+<span data-lang="tr">Kodun çizdiği 20 odalı bir kat. Ajanlar bunu da bu büyüklükte başka bir binayı da eğitimde görmedi. D5'in çekme tarafında 1378 mm boş alan var, ADA 404.2.4'ün 147 mm altında, bu yüzden arkasındaki odaya ulaşılamıyor. Canlı demodaki örneklerden biri.</span>
 </p>
+</div>
+</section>
+
+<!-- ============================ BUILDING SIZE ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">It only knew two rooms</span>
+<span data-lang="tr">Sadece iki oda biliyordu</span>
+</h2>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The LLMs write buildings with two rooms, so that is what the first version learned and what the paper reports. Larger ones were marked as untested. I tested them. At 20 rooms the first version scores 0.390, and giving the same answer every time scores 0.333.</span>
+<span data-lang="tr">LLM'ler iki odalı binalar yazıyor, ilk sürüm de onu öğrendi ve makale onu raporluyor. Daha büyükleri için “denenmedi” yazıyordu. Denedim. İlk sürüm 20 odada 0.390 alıyor. Her seferinde aynı cevabı vermek 0.333 alır.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The second version was trained on the LLM buildings and on 4,000 plans with corridors and 2 to 8 rooms that my code draws. Each point below is 400 fresh buildings, half of them accessible.</span>
+<span data-lang="tr">İkinci sürüm, LLM binalarının yanında kodumun çizdiği 4.000 planla eğitildi. Bunlarda koridor ve 2 ile 8 arası oda var. Aşağıdaki her nokta 400 yeni bina, yarısı erişilebilir.</span>
+</p>
+</div>
+<figure class="ad-figure rounded-xl bg-surface-container-lowest p-space-md md:p-space-lg reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<figcaption>
+<h4><span data-lang="en">Building verdict, macro F1, by number of rooms</span><span data-lang="tr">Bina kararı, macro F1, oda sayısına göre</span></h4>
+</figcaption>
+<div class="ad-sizes">
+<div class="ad-plot" aria-hidden="true">
+<div class="ad-unseen" style="left:62.50%"><span><span data-lang="en">never seen in training</span><span data-lang="tr">eğitimde hiç görülmedi</span></span></div>
+<svg preserveAspectRatio="none" viewBox="0 0 100 100"><line class="ad-grid" x1="0" x2="100" y1="85.71" y2="85.71"/><line class="ad-grid" x1="0" x2="100" y1="57.14" y2="57.14"/><line class="ad-grid" x1="0" x2="100" y1="28.57" y2="28.57"/><line class="ad-grid" x1="0" x2="100" y1="0.00" y2="0.00"/><line class="ad-chance" x1="0" x2="100" y1="95.24" y2="95.24"/><polyline fill="none" stroke="#7b8691" points="6.25,39.31 18.75,46.80 31.25,30.72 43.75,48.81 56.25,57.35 68.75,72.63 81.25,84.19 93.75,87.10"/><polyline fill="none" stroke="#338ced" points="6.25,1.07 18.75,1.79 31.25,1.43 43.75,0.00 56.25,0.00 68.75,1.07 81.25,0.71 93.75,0.71"/></svg>
+<div class="ad-ticks"><span style="top:85.71%"><span data-lang="en">0.4</span><span data-lang="tr">0,4</span></span><span style="top:57.14%"><span data-lang="en">0.6</span><span data-lang="tr">0,6</span></span><span style="top:28.57%"><span data-lang="en">0.8</span><span data-lang="tr">0,8</span></span><span style="top:0.00%"><span data-lang="en">1.0</span><span data-lang="tr">1,0</span></span></div><i class="ad-v1" style="left:6.25%;top:39.31%"></i><i class="ad-v1" style="left:18.75%;top:46.80%"></i><i class="ad-v1" style="left:31.25%;top:30.72%"></i><i class="ad-v1" style="left:43.75%;top:48.81%"></i><i class="ad-v1" style="left:56.25%;top:57.35%"></i><i class="ad-v1" style="left:68.75%;top:72.63%"></i><i class="ad-v1" style="left:81.25%;top:84.19%"></i><i class="ad-v1" style="left:93.75%;top:87.10%"></i><i class="ad-v2" style="left:6.25%;top:1.07%"></i><i class="ad-v2" style="left:18.75%;top:1.79%"></i><i class="ad-v2" style="left:31.25%;top:1.43%"></i><i class="ad-v2" style="left:43.75%;top:0.00%"></i><i class="ad-v2" style="left:56.25%;top:0.00%"></i><i class="ad-v2" style="left:68.75%;top:1.07%"></i><i class="ad-v2" style="left:81.25%;top:0.71%"></i><i class="ad-v2" style="left:93.75%;top:0.71%"></i>
+<span class="ad-chance-text" style="top:95.24%"><span data-lang="en">always the same answer</span><span data-lang="tr">hep aynı cevap</span></span>
+</div>
+<table class="ad-table"><thead><tr>
+<th scope="row"><span data-lang="en">rooms</span><span data-lang="tr">oda</span></th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">6</th>
+<th scope="col">8</th>
+<th scope="col">12</th>
+<th scope="col">16</th>
+<th scope="col">20</th>
+</tr></thead><tbody>
+<tr class="ad-v2"><th scope="row"><i></i><span data-lang="en">version 2</span><span data-lang="tr">ikinci sürüm</span></th><td><span data-lang="en">0.993</span><span data-lang="tr">0,993</span></td><td><span data-lang="en">0.987</span><span data-lang="tr">0,987</span></td><td><span data-lang="en">0.990</span><span data-lang="tr">0,990</span></td><td><span data-lang="en">1.000</span><span data-lang="tr">1,000</span></td><td><span data-lang="en">1.000</span><span data-lang="tr">1,000</span></td><td><span data-lang="en">0.993</span><span data-lang="tr">0,993</span></td><td><span data-lang="en">0.995</span><span data-lang="tr">0,995</span></td><td><span data-lang="en">0.995</span><span data-lang="tr">0,995</span></td></tr>
+<tr class="ad-v1"><th scope="row"><i></i><span data-lang="en">version 1</span><span data-lang="tr">ilk sürüm</span></th><td><span data-lang="en">0.725</span><span data-lang="tr">0,725</span></td><td><span data-lang="en">0.672</span><span data-lang="tr">0,672</span></td><td><span data-lang="en">0.785</span><span data-lang="tr">0,785</span></td><td><span data-lang="en">0.658</span><span data-lang="tr">0,658</span></td><td><span data-lang="en">0.599</span><span data-lang="tr">0,599</span></td><td><span data-lang="en">0.492</span><span data-lang="tr">0,492</span></td><td><span data-lang="en">0.411</span><span data-lang="tr">0,411</span></td><td><span data-lang="en">0.390</span><span data-lang="tr">0,390</span></td></tr>
+</tbody></table>
+</div>
+</figure>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">New data alone did most of the work. The old networks, trained on the same new buildings, reach 0.965 at 20 rooms, and out of all 3,200 verdicts in the figure they get 184 wrong where the first version got 1,163. The second version gets 19. These four repairs are the rest.</span>
+<span data-lang="tr">İşin çoğunu yeni veri tek başına yaptı. Aynı yeni binalarla eğitilen eski ağlar 20 odada 0.965 alıyor. Şekildeki 3.200 kararın 184'ü yanlış, ilk sürümde 1.163'tü. İkinci sürümde 19. Kalan fark bu dört düzeltmeden geliyor.</span>
+</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The limits were soft</span>
+<span data-lang="tr">Sınırlar yumuşaktı</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">An agent that is wrong about one door in twenty is fine in a building with two doors and useless in one with twenty. The values sit millimetres from the limit and a plain network draws a soft line there. The new agents have steps whose place and sharpness are learned.</span>
+<span data-lang="tr">Yirmi kapıda bir yanılan ajan iki kapılı binada iş görür, yirmi kapılı binada görmez. Değerler sınırın birkaç milimetre yanında duruyor ve sıradan bir ağ oraya yumuşak bir çizgi çekiyor. Yeni ajanlarda yeri ve keskinliği öğrenilen basamaklar var.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The route agent saw four rooms far</span>
+<span data-lang="tr">Rota ajanı dört oda ötesini görüyordu</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Four rounds of message passing reach four rooms, however long the corridor is. The new agent repeats one learned step until nothing changes: a room is reached if a neighbour is reached, the door between them is passable and the neighbour can be crossed.</span>
+<span data-lang="tr">Dört tur mesaj geçirme dört odaya ulaşır, koridor ne kadar uzun olursa olsun. Yeni ajan öğrendiği tek adımı hiçbir şey değişmeyene kadar tekrarlıyor: komşusuna ulaşıldıysa, aradaki kapı geçiliyorsa ve komşunun içinden geçilebiliyorsa o odaya da ulaşılır.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Guesses piled up</span>
+<span data-lang="tr">Tahminler birikiyordu</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Training counts the rare answer “fails” up to twenty times, so for a value that is not in the file the agent said one in two and meant one in twenty. With forty such guesses every building was condemned. That factor is taken out of the finished network again.</span>
+<span data-lang="tr">Eğitim, nadir görülen “bozuk” cevabını yirmi kata kadar fazla sayıyor. Dosyada olmayan bir değer için ajan bu yüzden yirmide bir demek isterken ikide bir diyordu. Kırk tahmin birikince her bina mahkûm oluyordu. O çarpan artık biten ağdan geri çıkarılıyor.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Second doors were lost</span>
+<span data-lang="tr">İkinci kapılar kayboluyordu</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The graph kept one door for each pair of rooms. Nobody notices in a building with two rooms. In the public building models 65 of 473 doors never reached the agents.</span>
+<span data-lang="tr">Graph her oda çifti için tek kapı tutuyordu. İki odalı binada kimse fark etmez. Halka açık bina modellerinde 473 kapının 65'i ajanlara hiç ulaşmamıştı.</span>
+</p>
+</div>
+</div>
+</section>
+
+<!-- ============================ LEARNED LIMITS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Nobody told them the numbers</span>
+<span data-lang="tr">Sayıları onlara kimse söylemedi</span>
+</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+<div class="flex flex-col gap-space-md">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The agents see measured values and a yes or a no. The limits of the standard are never part of the input. To read them back I take a door where everything complies, move one value in half-millimetre steps and note where the answer changes.</span>
+<span data-lang="tr">Ajanlar ölçülen değerleri ve bir evet ya da hayır görüyor. Standardın sınırları girdide hiç yok. Geri okumak için her şeyi uygun bir kapı alıyorum, tek bir değeri yarım milimetre adımlarla kaydırıyorum ve cevabın değiştiği yeri yazıyorum.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">All seven lines are within 5.7 mm of the standard. This works because many of the training values sit right beside a limit. With values spread evenly the lines would be softer.</span>
+<span data-lang="tr">Yedi çizginin hepsi standarda en çok 5.7 mm uzakta. Bunun sebebi eğitimdeki değerlerin çoğunun sınırın hemen yanında durması. Değerler eşit dağılsaydı çizgiler daha yumuşak olurdu.</span>
+</p>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<table class="ad-limits">
+<thead><tr>
+<th><span data-lang="en">what is measured, mm</span><span data-lang="tr">ölçülen, mm</span></th>
+<th><span data-lang="en">ADA</span><span data-lang="tr">ADA</span></th>
+<th><span data-lang="en">the agent says no from</span><span data-lang="tr">ajan şurada hayır diyor</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span data-lang="en">Door, clear width</span><span data-lang="tr">Kapı, temiz geçiş genişliği</span></td><td>≥ 815</td><td>< <span data-lang="en">814.2</span><span data-lang="tr">814,2</span></td></tr>
+<tr><td><span data-lang="en">Door, threshold</span><span data-lang="tr">Kapı, eşik</span></td><td>≤ 13</td><td>> <span data-lang="en">13.5</span><span data-lang="tr">13,5</span></td></tr>
+<tr><td><span data-lang="en">Door, lowest handle</span><span data-lang="tr">Kapı, en alçak kol</span></td><td>≥ 865</td><td>< <span data-lang="en">863.0</span><span data-lang="tr">863,0</span></td></tr>
+<tr><td><span data-lang="en">Door, highest handle</span><span data-lang="tr">Kapı, en yüksek kol</span></td><td>≤ 1220</td><td>> <span data-lang="en">1222.8</span><span data-lang="tr">1222,8</span></td></tr>
+<tr><td><span data-lang="en">Floor in front, pull side</span><span data-lang="tr">Kapı önü, çekme tarafı</span></td><td>≥ 1525</td><td>< <span data-lang="en">1520.8</span><span data-lang="tr">1520,8</span></td></tr>
+<tr><td><span data-lang="en">Floor in front, push side</span><span data-lang="tr">Kapı önü, itme tarafı</span></td><td>≥ 1220</td><td>< <span data-lang="en">1213.8</span><span data-lang="tr">1213,8</span></td></tr>
+<tr><td><span data-lang="en">Room, turning space</span><span data-lang="tr">Oda, dönüş alanı</span></td><td>≥ 1525</td><td>< <span data-lang="en">1523.2</span><span data-lang="tr">1523,2</span></td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 
@@ -152,12 +335,12 @@
 </h2>
 <div class="flex flex-col gap-space-md max-w-3xl">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">There is no labelled set of IFC buildings with accessibility verdicts. A large LLM describes a building as JSON; my code writes the IFC file, a rule engine checks every value and writes the labels, and only buildings that match the scenario they were asked for are kept. The LLM never writes IFC itself.</span>
-<span data-lang="tr">Erişilebilirlik kararıyla etiketlenmiş bir IFC bina veri seti yok. Büyük bir LLM binayı JSON olarak tarif ediyor; IFC dosyasını benim kodum yazıyor, bir kural motoru her değeri kontrol edip etiketleri yazıyor ve sadece istenen senaryoya uyan binalar kalıyor. LLM hiçbir zaman IFC'yi kendisi yazmıyor.</span>
+<span data-lang="en">There is no labelled set of IFC buildings with accessibility verdicts. A large LLM describes a building as JSON. My code writes the IFC file, a rule engine checks every value and writes the labels, and only buildings that match the scenario they were asked for are kept. The LLM never writes IFC itself.</span>
+<span data-lang="tr">Erişilebilirlik kararıyla etiketlenmiş bir IFC bina veri seti yok. Büyük bir LLM binayı JSON olarak tarif ediyor. IFC dosyasını benim kodum yazıyor, bir kural motoru her değeri kontrol edip etiketleri yazıyor ve sadece istenen senaryoya uyan binalar kalıyor. LLM hiçbir zaman IFC'yi kendisi yazmıyor.</span>
 </p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
 <span data-lang="en">Asked in independent requests, a model repeats itself: in an early run 27 of 36 doors had the same 1000 mm handle height. So code, not the model, now fixes the layout and the exact values near each limit. The teacher's 231 verified answers fine-tuned Qwen2.5-7B with LoRA in 20 minutes on one GPU, and the student generated the remaining 2,013 buildings.</span>
-<span data-lang="tr">Birbirinden bağımsız isteklerde model kendini tekrar ediyor: ilk denemelerden birinde 36 kapının 27'sinin kol yüksekliği aynı 1000 mm'ydi. Bu yüzden yerleşimi ve her sınırın hemen yanındaki değerleri artık model değil kod belirliyor. Öğretmenin doğrulanmış 231 cevabıyla Qwen2.5-7B tek GPU'da 20 dakikada LoRA ile eğitildi; kalan 2.013 binayı bu öğrenci üretti.</span>
+<span data-lang="tr">Birbirinden bağımsız isteklerde model kendini tekrar ediyor: ilk denemelerden birinde 36 kapının 27'sinin kol yüksekliği aynı 1000 mm'ydi. Bu yüzden yerleşimi ve her sınırın hemen yanındaki değerleri artık model değil kod belirliyor. Öğretmenin doğrulanmış 231 cevabıyla Qwen2.5-7B tek GPU'da 20 dakikada LoRA ile eğitildi. Kalan 2.013 binayı bu öğrenci üretti.</span>
 </p>
 </div>
 <div class="rounded-xl overflow-hidden bg-white" style="border: 1px solid rgba(255,255,255,0.1);">
@@ -205,12 +388,12 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
 <div class="flex flex-col gap-space-md">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">Rooms are nodes and doors are edges. A room too small to turn in can still be crossed in a straight line, if the door you enter by and the door you leave by are on opposite walls; on adjacent walls a 90° turn is needed and the rooms behind are cut off. That depends on two doors of the same room at once.</span>
-<span data-lang="tr">Odalar düğüm, kapılar kenar. Dönülemeyecek kadar küçük bir oda yine de düz bir çizgide geçilebilir: girdiğin ve çıktığın kapılar karşılıklı duvarlardaysa. Komşu duvarlardaysa 90° dönmek gerekir ve arkadaki odalara ulaşılamaz. Bu, aynı odanın iki kapısına birden bağlı.</span>
+<span data-lang="en">Rooms are nodes and doors are edges. A room too small to turn in can still be crossed in a straight line, if the door you enter by and the door you leave by face each other. On adjacent walls a 90° turn is needed and the rooms behind are cut off. That depends on two doors of the same room at once.</span>
+<span data-lang="tr">Odalar düğüm, kapılar kenar. Dönülemeyecek kadar küçük bir oda yine de düz bir çizgide geçilebilir: girdiğin ve çıktığın kapılar karşı karşıyaysa. Komşu duvarlardaysa 90° dönmek gerekir ve arkadaki odalara ulaşılamaz. Bu, aynı odanın iki kapısına birden bağlı.</span>
 </p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">Message passing along door edges got 28 of the 40 such test buildings wrong. On a transit graph, where a node is "entering a room through a door" and an edge is "crossing it from one door to the other" and carries both walls, it got 4 wrong. Door, room and route agents reach F1 0.926, 0.960 and 0.879 on the failing class.</span>
-<span data-lang="tr">Kapı kenarları boyunca mesaj geçirme, bu türden 40 test binasının 28'ini yanlış bildi. Düğümün "bir odaya bir kapıdan girmek", kenarın "odayı bir kapıdan öbürüne geçmek" olduğu ve iki duvarı birden taşıdığı transit graph'ta yanlış sayısı 4'e indi. Kapı, oda ve rota ajanları bozuk sınıfta F1 0.926, 0.960 ve 0.879'a ulaşıyor.</span>
+<span data-lang="en">Message passing along door edges got 28 of the 40 such test buildings wrong. On a transit graph, where a node is "entering a room through a door" and an edge is "crossing it from one door to the other" and carries both walls, it got 4 wrong. The second version keeps that idea, a pair of doors decides, and drops the fixed number of rounds.</span>
+<span data-lang="tr">Kapı kenarları boyunca mesaj geçirme, bu türden 40 test binasının 28'ini yanlış bildi. Düğümün "bir odaya bir kapıdan girmek", kenarın "odayı bir kapıdan öbürüne geçmek" olduğu ve iki duvarı birden taşıdığı transit graph'ta yanlış sayısı 4'e indi. İkinci sürüm bu fikri koruyor, kararı yine bir kapı çifti veriyor, ama sabit tur sayısı kalktı.</span>
 </p>
 </div>
 <div class="rounded-xl overflow-hidden bg-white" style="border: 1px solid rgba(255,255,255,0.1);">
@@ -226,8 +409,8 @@
 <span data-lang="tr">Hakemin LLM olması gerekiyor mu?</span>
 </h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">The main agent gets the three agents' findings and decides. All rows below see the same findings for the same 336 test buildings; the two groups differ only in how the agents were trained.</span>
-<span data-lang="tr">Ana ajan üç ajanın bulgularını alıp karar veriyor. Aşağıdaki bütün satırlar aynı 336 test binası için aynı bulguları görüyor; iki grup arasındaki tek fark ajanların nasıl eğitildiği.</span>
+<span data-lang="en">The main agent gets the three agents' findings and decides. This comparison is from the paper and uses the agents of version one. All rows see the same findings for the same 336 test buildings. The two columns differ only in how the agents were trained.</span>
+<span data-lang="tr">Ana ajan üç ajanın bulgularını alıp karar veriyor. Bu karşılaştırma makaleden, ajanlar ilk sürümün ajanları. Bütün satırlar aynı 336 test binası için aynı bulguları görüyor. İki sütun arasındaki tek fark ajanların nasıl eğitildiği.</span>
 </p>
 <div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
 <div class="overflow-x-auto">
@@ -261,8 +444,8 @@
 </div>
 </div>
 <p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
-<span data-lang="en">Building verdict, macro F1. The untuned 7B model read the failing values correctly but called most accessible buildings inaccessible; four worked examples did not change that (0.566). Fine-tuned, it beat path tracing while the agents still erred near the limits (8 buildings to 1, McNemar p = 0.039): it re-checked the raw value. With better agents the gap closed (3 to 8, p = 0.23). Its explanations stay fluent and are sometimes wrong, as in "clear width 824 mm &lt; 815 mm".</span>
-<span data-lang="tr">Bina kararı, macro F1. Eğitilmemiş 7B model bozuk değerleri doğru okudu ama erişilebilir binaların çoğuna erişilemez dedi; dört örnek göstermek bunu değiştirmedi (0.566). İnce ayardan sonra, ajanlar sınıra yakın değerlerde hâlâ yanılırken yol izlemeyi geçti (8 binaya 1, McNemar p = 0.039): ham değeri kendisi yeniden kontrol ediyordu. Ajanlar iyileşince fark kapandı (3'e 8, p = 0.23). Açıklamaları akıcı kalıyor ama bazen yanlış, örneğin "clear width 824 mm &lt; 815 mm".</span>
+<span data-lang="en">Building verdict, macro F1. The untuned 7B model read the failing values correctly but called most accessible buildings inaccessible, and four worked examples did not change that (0.566). Fine-tuned, it beat path tracing while the agents still erred near the limits (8 buildings to 1, McNemar p = 0.039): it re-checked the raw value. With better agents the gap closed (3 to 8, p = 0.23). Its explanations stay fluent and are sometimes wrong, as in "clear width 824 mm &lt; 815 mm". So the default main agent is path tracing, and the language model was not trained again for larger buildings.</span>
+<span data-lang="tr">Bina kararı, macro F1. Eğitilmemiş 7B model bozuk değerleri doğru okudu ama erişilebilir binaların çoğuna erişilemez dedi. Dört örnek göstermek bunu değiştirmedi (0.566). İnce ayardan sonra, ajanlar sınıra yakın değerlerde hâlâ yanılırken yol izlemeyi geçti (8 binaya 1, McNemar p = 0.039): ham değeri kendisi yeniden kontrol ediyordu. Ajanlar iyileşince fark kapandı (3'e 8, p = 0.23). Açıklamaları akıcı kalıyor ama bazen yanlış, örneğin "clear width 824 mm &lt; 815 mm". Varsayılan ana ajan bu yüzden yol izleme, dil modeli de büyük binalar için yeniden eğitilmedi.</span>
 </p>
 </section>
 
@@ -273,8 +456,8 @@
 <span data-lang="tr">Değer dosyada yoksa</span>
 </h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">A rule engine can only skip an unknown value, and miss broken buildings, or fail it, and raise false alarms. On the test set a share of the values was deleted at random after reading the file; every system saw the same deletions, three times over.</span>
-<span data-lang="tr">Bir kural motoru bilinmeyen bir değeri ya atlar, bozuk binaları kaçırır, ya da bozuk sayar, yanlış alarm verir. Test kümesinde dosya okunduktan sonra değerlerin bir kısmı rastgele silindi; her sistem aynı silmeleri gördü, üç kez tekrarlandı.</span>
+<span data-lang="en">A rule engine can skip an unknown value and miss broken buildings, or fail it and raise false alarms. An agent may guess from the rest of the building. On the 336 test buildings 30% of the values were deleted at random, three times over, and every system saw the same gaps.</span>
+<span data-lang="tr">Bir kural motoru bilinmeyen değeri ya atlar ve bozuk binaları kaçırır ya da bozuk sayar ve yanlış alarm verir. Ajan ise binanın geri kalanına bakıp tahmin edebilir. 336 test binasında değerlerin %30'u rastgele silindi, bu üç kez tekrarlandı ve her sistem aynı boşlukları gördü.</span>
 </p>
 <div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
 <div class="overflow-x-auto">
@@ -283,30 +466,34 @@
 <tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
 <th class="text-left p-space-md font-normal"><span data-lang="en">30% of values deleted</span><span data-lang="tr">değerlerin %30'u silinmiş</span></th>
 <th class="text-right p-space-md font-normal">macro F1</th>
-<th class="text-right p-space-md font-normal"><span data-lang="en">missed / 225</span><span data-lang="tr">kaçan / 225</span></th>
-<th class="text-right p-space-md font-normal"><span data-lang="en">false alarms / 111</span><span data-lang="tr">yanlış alarm / 111</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">missed / 229</span><span data-lang="tr">kaçan / 229</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">false alarms / 107</span><span data-lang="tr">yanlış alarm / 107</span></th>
 </tr>
 </thead>
 <tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">version one, guessing</span><span data-lang="tr">ilk sürüm, tahminle</span></td>
+<td class="p-space-md text-right">0.749</td><td class="p-space-md text-right">3</td><td class="p-space-md text-right text-error">58</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">version two</span><span data-lang="tr">ikinci sürüm</span></td>
+<td class="p-space-md text-right text-primary">0.777</td><td class="p-space-md text-right">73</td><td class="p-space-md text-right">0</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md"><span data-lang="en">rule engine, skip unknown</span><span data-lang="tr">kural motoru, bilinmeyeni atla</span></td>
-<td class="p-space-md text-right">0.782</td><td class="p-space-md text-right text-error">72</td><td class="p-space-md text-right">0</td>
+<td class="p-space-md text-right">0.780</td><td class="p-space-md text-right">72</td><td class="p-space-md text-right">0</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md"><span data-lang="en">rule engine, unknown fails</span><span data-lang="tr">kural motoru, bilinmeyen bozuk</span></td>
-<td class="p-space-md text-right">0.423</td><td class="p-space-md text-right">0</td><td class="p-space-md text-right text-error">109</td>
-</tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md"><span data-lang="en">agents trained with deleted values</span><span data-lang="tr">silinmiş değerle eğitilen ajanlar</span></td>
-<td class="p-space-md text-right">0.756</td><td class="p-space-md text-right text-primary">3</td><td class="p-space-md text-right">58</td>
+<td class="p-space-md text-right">0.428</td><td class="p-space-md text-right">0</td><td class="p-space-md text-right text-error">105</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
-<span data-lang="en">On macro F1 the skipping rule engine stays ahead, and on complete data it is right by construction: it wrote the labels. What the agents offer is the middle: almost no missed buildings with half the false alarms. Training with deleted values also made them better on complete data (doors 0.901 to 0.926, rooms 0.925 to 0.960).</span>
-<span data-lang="tr">Macro F1'de atlayan kural motoru önde kalıyor; tam veride de tanım gereği haklı, çünkü etiketleri o yazdı. Ajanların sunduğu şey ortası: neredeyse hiç kaçan bina yok, yanlış alarm yarı yarıya. Silinmiş değerlerle eğitim ajanları tam veride de iyileştirdi (kapı 0.901'den 0.926'ya, oda 0.925'ten 0.960'a).</span>
+<span data-lang="en">I used to lead with the 3 missed buildings of the first row. The same row condemns half of the accessible ones. The second version says “not checked” instead of guessing, and speaks up only when the rest of the building gives the failure away, for example a room too narrow to turn in. With two rooms that is no better than the rule engine. With twenty it scores 0.935 against 0.919. A gap in the file stays a gap in the answer.</span>
+<span data-lang="tr">Eskiden ilk satırdaki 3 kaçan binayı öne çıkarıyordum. Aynı satır erişilebilir binaların yarısını mahkûm ediyor. İkinci sürüm tahmin etmek yerine “kontrol edilmedi” diyor, sadece binanın geri kalanı hatayı ele veriyorsa konuşuyor, örneğin oda dönülemeyecek kadar darsa. İki odalı binada bu, kural motorundan iyi değil. Yirmi odada 0.919'a karşı 0.935 alıyor. Dosyadaki boşluk cevapta da boşluk kalıyor.</span>
 </p>
 </section>
 
@@ -325,20 +512,20 @@
 <span data-lang="tr">Gerçek binalar</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">20 public IFC models were read; 2 have no spaces and cannot be checked. All 18 others came out inaccessible, mostly on estimated door widths, and the width field means the leaf in Revit 2011 but includes the frame in Revit 2024. No verdict on a real file has been checked by hand.</span>
-<span data-lang="tr">20 açık IFC modeli okundu; 2'sinde oda yok, kontrol edilemiyor. Kalan 18'inin hepsi erişilemez çıktı, çoğu tahmini kapı genişliği yüzünden; o genişlik alanı Revit 2011'de kanadın kendisi, Revit 2024'te kasa dahil. Gerçek bir dosyadaki hiçbir karar elle kontrol edilmedi.</span>
+<span data-lang="en">20 public IFC models were read. 2 have no spaces and cannot be checked. All 18 others came out inaccessible, mostly on estimated door widths, and that field means the leaf in Revit 2011 but includes the frame in Revit 2024. None of them contains a threshold or a handle height. No verdict on a real file has been checked by hand.</span>
+<span data-lang="tr">20 açık IFC modeli okundu. 2'sinde oda yok, kontrol edilemiyor. Kalan 18'inin hepsi erişilemez çıktı, çoğu tahmini kapı genişliği yüzünden. O alan Revit 2011'de kanadın kendisi, Revit 2024'te kasa dahil. Hiçbirinde eşik ya da kol yüksekliği yazmıyor. Gerçek bir dosyadaki hiçbir karar elle kontrol edilmedi.</span>
 </p>
 </div>
 
 <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
 <span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">OUT OF SCOPE</span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">Two rooms, one storey</span>
-<span data-lang="tr">İki oda, tek kat</span>
+<span data-lang="en">Drawn plans, one storey</span>
+<span data-lang="tr">Çizilmiş planlar, tek kat</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Every building in training and test has two rooms. Corridors and larger plans are untested, and a multi-storey file is cut down to its entrance storey.</span>
-<span data-lang="tr">Eğitimdeki ve testteki her binada iki oda var. Koridorlar ve daha büyük planlar denenmedi; çok katlı bir dosya giriş katına indiriliyor.</span>
+<span data-lang="en">Every larger plan here comes from one program: rectangular rooms, straight corridors, no open-plan areas. A real floor plan will find gaps these do not have. A multi-storey file is cut down to its entrance storey.</span>
+<span data-lang="tr">Buradaki büyük planların hepsini tek bir program çizdi: dikdörtgen odalar, düz koridorlar, açık plan yok. Gerçek bir kat planı bunlarda olmayan boşlukları bulacaktır. Çok katlı bir dosya giriş katına indiriliyor.</span>
 </p>
 </div>
 
@@ -349,8 +536,8 @@
 <span data-lang="tr">Etiketler benim kurallarımdan</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The rule engine is my reading of the standard: adjacent walls need a turn, ADA 404.2.4 is simplified to a front approach, clear floor space is bounded by the room's depth. No architect has reviewed it, and the agents learn exactly this reading.</span>
-<span data-lang="tr">Kural motoru standardı benim okuma biçimim: komşu duvarlar dönüş gerektirir, ADA 404.2.4 önden yaklaşmaya sadeleştirildi, kapı önü alan odanın derinliğiyle sınırlı. Hiçbir mimar bunu incelemedi ve ajanlar tam olarak bu okumayı öğreniyor.</span>
+<span data-lang="en">The rule engine is my reading of the standard: adjacent walls need a turn, opposite doors may be offset by a fifth of the room's depth, ADA 404.2.4 is simplified to a front approach. No architect has reviewed it, and the agents learn exactly this reading.</span>
+<span data-lang="tr">Kural motoru standardı benim okuma biçimim: komşu duvarlar dönüş gerektirir, karşılıklı iki kapı oda derinliğinin en çok beşte biri kadar kayık olabilir, ADA 404.2.4 önden yaklaşmaya sadeleştirildi. Hiçbir mimar bunu incelemedi ve ajanlar tam olarak bu okumayı öğreniyor.</span>
 </p>
 </div>
 
@@ -369,8 +556,8 @@
 <span class="material-symbols-outlined text-[20px] text-primary">description</span>
 <span class="font-headline-sm text-headline-sm text-on-surface">main.pdf</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">The paper in IEEE format: generation and distillation, the agents, the main agents compared, the missing-value experiment and the test on public models.</span>
-<span data-lang="tr">IEEE biçiminde makale: üretim ve damıtma, ajanlar, ana ajanların kıyası, eksik değer deneyi ve açık modellerdeki test.</span>
+<span data-lang="en">The paper about version one in IEEE format: generation and distillation, the agents, the main agents compared, the missing-value experiment and the test on public models.</span>
+<span data-lang="tr">İlk sürümün IEEE biçiminde makalesi: üretim ve damıtma, ajanlar, ana ajanların kıyası, eksik değer deneyi ve açık modellerdeki test.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>
@@ -378,12 +565,12 @@
 </span>
 </a>
 
-<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/ada-llm-gnn#readme" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/ada-llm-gnn/blob/main/docs/bigger-buildings.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">table_chart</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">README.md</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">bigger-buildings.md</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">Results at a glance, the commands that reproduce each step, and what the project cannot do.</span>
-<span data-lang="tr">Sonuçlar bir bakışta, her adımı yeniden üreten komutlar ve projenin yapamadıkları.</span>
+<span data-lang="en">Version two: the full tables by building size, what was wrong, the learned limits, missing values and what is still open.</span>
+<span data-lang="tr">İkinci sürüm: bina boyuna göre bütün tablolar, neyin yanlış olduğu, öğrenilen sınırlar, eksik değerler ve hâlâ açık olanlar.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>
@@ -395,8 +582,8 @@
 <span class="material-symbols-outlined text-[20px] text-secondary">play_circle</span>
 <span class="font-headline-sm text-headline-sm text-on-surface">Hugging Face Space</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">The live demo. Pick a test building the agents never saw, or upload an IFC file: the verdict, the broken rule, the expected label beside it, what could not be checked and a 3D view. The examples are chosen by result, one of them a building the system gets wrong. Runs on a CPU with the rule-based main agent; the LLM main agents need a GPU.</span>
-<span data-lang="tr">Canlı demo. Ajanların hiç görmediği bir test binası seç ya da bir IFC dosyası yükle; karar, bozulan kural, yanında beklenen etiket, kontrol edilemeyenler ve 3B görünüm gelsin. Örnekler sonuca göre seçildi, biri sistemin yanıldığı bir bina. İşlemcide kural tabanlı ana ajanla çalışıyor; LLM ana ajanlar GPU istiyor.</span>
+<span data-lang="en">The live demo. Pick a building the agents never saw, with 2, 12 or 20 rooms, or upload an IFC file. You get the verdict, the broken rule, the expected label beside it, what could not be checked and a 3D view. One of the examples is a building the system gets wrong. Runs on a CPU with the rule-based main agent.</span>
+<span data-lang="tr">Canlı demo. Ajanların hiç görmediği 2, 12 ya da 20 odalı bir bina seç ya da bir IFC dosyası yükle. Karar, bozulan kural, yanında beklenen etiket, kontrol edilemeyenler ve 3B görünüm geliyor. Örneklerden biri sistemin yanıldığı bir bina. İşlemcide, kural tabanlı ana ajanla çalışıyor.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>

@@ -66,6 +66,25 @@ Tiles come from Esri's Dark Gray Canvas, which needs no API key. CARTO's dark
 basemap now watermarks every tile with "API KEY REQUIRED" and OpenStreetMap's
 own servers block generic clients, so neither is usable here.
 
+## Figures drawn from the projects' own results
+
+Four more pages work like the smart-city one. Each script reads the result tables
+in the project's repository, writes its figures to `tools/figures/`, compares the
+numbers in the page's text with the results, and stops if one of them no longer
+holds:
+
+```bash
+python tools/make_otonomarac_figures.py ../otonomarac
+python tools/make_ada_figures.py ../ada-llm-gnn
+python tools/make_trafikisaret_figures.py ../trafikisaret
+python tools/make_plakatanima_figures.py ../plakatanima
+python tools/build_pages.py
+```
+
+Each script says at the top what it needs. The sheet of traffic signs is cut from the
+original frames, which are not public. Without the frames the script leaves the sheet
+as it is.
+
 ## The hobby projects
 
 `/projects/meydan/`, `/projects/kart/` and `/projects/jarvis/` are the three
@@ -113,7 +132,7 @@ numbers. Replace them when the locked test split has been opened.
 ## The PayFlow playground
 
 `/projects/payflow/` runs a real programming language in the visitor's browser.
-`assets/payflow/` holds the five modules copied verbatim from
+`assets/payflow/` holds the six modules copied verbatim from
 [the payflow repo](https://github.com/Byomer1021/payflow), plus `_runner.py`,
 which is the only file written for this site. Pyodide loads them into a
 browser filesystem and the page calls `run_source()` across that boundary as
@@ -121,11 +140,15 @@ JSON.
 
 The copy is deliberate. Fetching the modules from raw.githubusercontent.com
 would mean the playground silently changes whenever that repo does, including
-in ways that break it. Re-copy when the language changes:
+in ways that break it. When the language changes:
 
 ```bash
-cp ../payflow/src/{lexer,parser,ast_nodes,type_checker,interpreter}.py assets/payflow/
+python tools/sync_payflow.py ../payflow
+python tools/build_pages.py
 ```
+
+This copies the modules, runs every example of the playground, draws the page's
+figure and compares its numbers with the repository.
 
 Pyodide is ~10 MB and is fetched only when the visitor presses RUN, so the page
 costs one script tag until then.

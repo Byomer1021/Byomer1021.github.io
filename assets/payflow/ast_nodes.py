@@ -11,7 +11,7 @@ implement _dump(indent) which returns a list of lines.
 """
 
 from dataclasses import dataclass, field
-from typing import List, Optional, Union
+from typing import List, Optional, Tuple, Union
 
 
 # ---------------------------------------------------------------------------
@@ -22,12 +22,16 @@ class Node:
     """Base class. All AST nodes have a source line number."""
     line: int = 0
 
+    # Levels of nodes below and including this one.  The parser keeps it
+    # small, so that every later phase may walk the tree by recursion.
+    height: int = 1
+
     def _dump(self, indent: int) -> List[str]:
         # Default fallback: class name and any non-private attributes.
         pad = "  " * indent
         out = [f"{pad}{type(self).__name__}"]
         for k, v in self.__dict__.items():
-            if k == "line":
+            if k in ("line", "height") or (k == "currency" and v is None):
                 continue
             if isinstance(v, Node):
                 out.append(f"{pad}  {k}:")
@@ -37,6 +41,9 @@ class Node:
                 for item in v:
                     if isinstance(item, Node):
                         out.extend(item._dump(indent + 2))
+                    elif isinstance(item, tuple):   # (name, value) in a record
+                        out.append(f"{pad}    {item[0]}:")
+                        out.extend(item[1]._dump(indent + 3))
                     else:
                         out.append(f"{pad}    {item!r}")
                 out.append(f"{pad}  ]")
@@ -133,9 +140,12 @@ class TypeRef(Node):
 
     `name` is one of the primitive type keywords or a user-declared
     record name (an IDENT that the type checker will resolve).
+    `currency` is set for `money(USD)` and None for a plain `money`, whose
+    currency the type checker works out.
     """
     name: str
     line: int = 0
+    currency: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------
@@ -283,12 +293,25 @@ class Call(Node):
 
 
 @dataclass
-class FieldAccess(Node):
-    """`target . field_name` — record field projection.
+class RecordExpr(Node):
+    """`Name(field: expr, ...)`: a record value.
 
-    The target must evaluate to a record value at run time; the type
-    checker resolves it via the record-type table.  Chaining is
-    expressed by nesting (e.g. `a.b.c` is FieldAccess(FieldAccess(a, 'b'), 'c')).
+    The names tell it apart from a call, whose arguments have none.  The
+    fields stay in the order in which they were written, because that is the
+    order in which they are evaluated.
+    """
+    name: str
+    fields: List[Tuple[str, "Expr"]]
+    line: int = 0
+
+
+@dataclass
+class FieldAccess(Node):
+    """`target . field_name`: a field of a record value, or of a plan when
+    the target is the name of one (`Pro.price`).
+
+    Chaining is expressed by nesting (e.g. `a.b.c` is
+    FieldAccess(FieldAccess(a, 'b'), 'c')).
     """
     target: "Expr"
     field_name: str
@@ -298,5 +321,5 @@ class FieldAccess(Node):
 Expr = Union[
     BinOp, SplitExpr, UnaryOp,
     IntLit, DecLit, MoneyLit, PercentLit, DurationLit,
-    StringLit, BoolLit, Ident, Call, FieldAccess,
+    StringLit, BoolLit, Ident, Call, RecordExpr, FieldAccess,
 ]

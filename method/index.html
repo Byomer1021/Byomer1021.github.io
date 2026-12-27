@@ -135,8 +135,8 @@
 <span data-lang="en">Publish what fails too</span><span data-lang="tr">Bozulanı da yayımla</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Every repo has a section on where it breaks. The trafikisaret demo keeps a night frame with one sign found, because that is how the model performs there.</span>
-<span data-lang="tr">Her reponun nerede kırıldığını anlatan bölümü var. trafikisaret demosunda tek işaretin bulunduğu gece karesi duruyor, çünkü model orada böyle çalışıyor.</span>
+<span data-lang="en">Every repo has a section on where it breaks. The plakatanima page draws all 272 plates it was tested on, with the ones it could not read in grey.</span>
+<span data-lang="tr">Her reponun nerede kırıldığını anlatan bölümü var. plakatanima sayfası sınandığı 272 plakanın hepsini çiziyor, okuyamadıkları gri duruyor.</span>
 </p>
 </div>
 
@@ -147,7 +147,7 @@
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
 <span data-lang="en">The plate plan needed a Jetson board I do not have, so the edge-latency phase is marked out of scope rather than estimated.</span>
-<span data-lang="tr">Plaka planı bende olmayan bir Jetson kartı gerektiriyordu; uç cihaz gecikme fazı tahmin edilmek yerine kapsam dışı işaretlendi.</span>
+<span data-lang="tr">Plaka planı bende olmayan bir Jetson kartı gerektiriyordu. Uç cihaz gecikmesi için tahmin yazmadım, o aşamayı kapsam dışı bıraktım.</span>
 </p>
 </div>
 
@@ -181,22 +181,34 @@
 </thead>
 <tbody class="font-body-md text-body-md">
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium whitespace-nowrap">trafikisaret</td>
-<td class="p-space-md text-outline">Bigger inference resolution is better</td>
-<td class="p-space-md"><span class="text-on-surface-variant">recall</span> <span class="text-error">0.379</span> <span class="text-outline">@640</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">0.724</span> <span class="text-outline">@960</span> <span class="text-outline">→</span> <span class="text-error">0.448</span> <span class="text-outline">@1280</span></td>
-<td class="p-space-md text-on-surface-variant">Inference runs at 960 px. There is an optimum, and 1280 measuring worse is what proves it.</td>
+<td class="p-space-md text-on-surface font-medium whitespace-nowrap">otonomarac</td>
+<td class="p-space-md text-outline">How far a car is tells how soon we reach it</td>
+<td class="p-space-md"><span class="text-on-surface-variant">time to collision within 20% of the laser's:</span> <span class="text-error">23.7%</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">69.2%</span> <span class="text-outline">of cases</span></td>
+<td class="p-space-md text-on-surface-variant">Small errors in a distance become large ones in its change. The time now comes from how fast the car's box grows, and never uses a distance.</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md text-on-surface font-medium whitespace-nowrap">trafikisaret</td>
-<td class="p-space-md text-outline">Leakage inflates a score</td>
-<td class="p-space-md"><span class="text-on-surface-variant">mAP50</span> <span class="text-error">0.694</span> <span class="text-outline">dirty</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">0.726</span> <span class="text-outline">clean</span></td>
-<td class="p-space-md text-on-surface-variant">Leakage made the number meaningless, not higher. Locked behind a test; the dirty run was kept, not deleted.</td>
+<td class="p-space-md text-outline">The detector is weak in rain and at night</td>
+<td class="p-space-md"><span class="text-on-surface-variant">day against dark, same model:</span> <span class="text-error">0.608 / 0.361</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">0.423 / 0.317</span> <span class="text-outline">with corrected labels</span></td>
+<td class="p-space-md text-on-surface-variant">A third of the signs had no label and the boxes were loose. The labels were fixed before the model.</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-on-surface font-medium whitespace-nowrap">trafikisaret</td>
+<td class="p-space-md text-outline">Six seconds apart is a different sign</td>
+<td class="p-space-md"><span class="text-error">22 of 75</span> <span class="text-outline">test boxes showed a sign that was also in the training frames</span></td>
+<td class="p-space-md text-on-surface-variant">Signs are followed through the video and have an identity now. All frames that show a sign stay on the same side.</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md text-on-surface font-medium whitespace-nowrap">plakatanima</td>
 <td class="p-space-md text-outline">±35° horizontal yaw</td>
 <td class="p-space-md"><span class="text-tertiary-fixed-dim">~7°</span> <span class="text-outline">over 272 labelled plates</span></td>
 <td class="p-space-md text-on-surface-variant">The generator was recalibrated against the labels instead of the plan.</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-on-surface font-medium whitespace-nowrap">plakatanima</td>
+<td class="p-space-md text-outline">34 test plates can tell two set-ups apart</td>
+<td class="p-space-md"><span class="text-error">18 and 22 of 34</span> <span class="text-outline">(p = 0.34)</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">155 and 184 of 272</span> <span class="text-outline">(p &lt; 0.001)</span></td>
+<td class="p-space-md text-on-surface-variant">The training runs eight times now, and every labelled plate is a test plate once.</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md text-on-surface font-medium whitespace-nowrap">plakatanima</td>
@@ -217,6 +229,12 @@
 <td class="p-space-md text-on-surface-variant">The example agreed with the rule without being able to distinguish it from the alternative. Replaced with percentages where the two rules disagree.</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-on-surface font-medium whitespace-nowrap">payflow</td>
+<td class="p-space-md text-outline">A program that passes the type checker will run</td>
+<td class="p-space-md"><span class="text-on-surface-variant">random programs that passed and then went wrong:</span> <span class="text-error">2,185 / 5,451</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">0 / 8,454</span></td>
+<td class="p-space-md text-on-surface-variant">Fifty tests on hand-written programs had all passed. Random programs found the gaps, and the type checker was rewritten.</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md text-on-surface font-medium whitespace-nowrap">cse331</td>
 <td class="p-space-md text-outline">$signed(a) &gt;&gt;&gt; shamt is an arithmetic shift</td>
 <td class="p-space-md"><span class="text-on-surface-variant">sra 0x80000001 by 4:</span> <span class="text-error">0x08000000</span> <span class="text-outline">, expected</span> <span class="text-tertiary-fixed-dim">0xF8000000</span></td>
@@ -233,6 +251,12 @@
 <td class="p-space-md text-outline">Message passing along door edges can tell whether a room is reachable</td>
 <td class="p-space-md"><span class="text-on-surface-variant">crossable small room, wrong:</span> <span class="text-error">28 / 40</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">4 / 40</span></td>
 <td class="p-space-md text-on-surface-variant">Whether a room too small to turn in can be crossed depends on the walls of two of its doors at once, which one door edge never sees. The route agent moved to a transit graph whose edge crosses a room and carries both walls.</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-on-surface font-medium whitespace-nowrap">ada-llm-gnn</td>
+<td class="p-space-md text-outline">An agent that is right on two rooms is right on a building</td>
+<td class="p-space-md"><span class="text-on-surface-variant">macro F1 with 20 rooms:</span> <span class="text-error">0.390</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">0.995</span></td>
+<td class="p-space-md text-on-surface-variant">Every building in the first test had two rooms, so nothing could show it. A fixed number of layers sees only that far. The route agent now repeats one learned step until nothing changes any more.</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md text-on-surface font-medium whitespace-nowrap">mevzuat-rag</td>

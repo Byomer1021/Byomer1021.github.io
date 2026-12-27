@@ -1,9 +1,10 @@
 """Bridge between the PayFlow pipeline and the browser playground.
 
-The five modules beside this file are copied verbatim from
-github.com/Byomer1021/payflow (src/), so the playground runs the same
-lexer, parser, type checker and interpreter the repository ships --
-not a JavaScript re-implementation that could drift from it.
+The other modules beside this file are copied verbatim from
+github.com/Byomer1021/payflow (src/) by tools/sync_payflow.py, so the
+playground runs the same lexer, parser, type checker and interpreter the
+repository ships -- not a JavaScript re-implementation that could drift
+from it.
 
 `run_source` returns a JSON string rather than a dict: Pyodide maps a
 Python dict to a JS Map, and JSON keeps the boundary boring.
@@ -14,8 +15,8 @@ import json
 
 from lexer import LexError, tokenize
 from parser import ParseError, parse
-from type_checker import PayflowTypeError, check as type_check
-from interpreter import Interpreter, RuntimeFault
+from type_checker import PayflowTypeError, signatures
+from interpreter import InternalError, Interpreter, RuntimeFault
 
 
 def _token_lines(source, limit=400):
@@ -47,6 +48,7 @@ def run_source(source, region="US"):
         "output": "",
         "tokens": "",
         "ast": "",
+        "signatures": "",
     }
 
     result["tokens"] = _token_lines(source)
@@ -66,17 +68,17 @@ def run_source(source, region="US"):
 
     # ---- phase 2: type check -------------------------------------------
     try:
-        type_check(program)
+        result["signatures"] = "\n".join(signatures(program))
     except PayflowTypeError as e:
         result["phase"] = "type"
-        result["error"] = str(e)
+        result["error"] = "\n".join(str(error) for error in e.errors)
         return json.dumps(result)
 
     # ---- phase 3: interpret --------------------------------------------
     buf = io.StringIO()
     try:
         Interpreter(out=buf).run(program, region=region)
-    except RuntimeFault as e:
+    except (RuntimeFault, InternalError) as e:
         result["phase"] = "runtime"
         result["error"] = str(e)
         result["output"] = buf.getvalue()

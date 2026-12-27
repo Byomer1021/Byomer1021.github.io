@@ -34,25 +34,25 @@
 
   var OPEN_SOURCE = {
     en: [
-      project("otonomarac", "otonomarac", ["driving perception and a bird's-eye map from one camera", "eight weeks · live demo"]),
-      project("trafikisaret", "trafikisaret", ["Turkish traffic-sign dataset and a two-stage model", "717 boxes labelled by hand over 787 frames"]),
+      project("otonomarac", "otonomarac", ["distance and time to collision from one dashcam", "6.8% median distance error against a laser · live demo"]),
+      project("trafikisaret", "trafikisaret", ["Turkish traffic-sign dataset and a two-stage model", "1018 signs by day, in rain and at night · AP50 0.916"]),
       project("smart-city", "smart-city-traffic-analysis", ["271.6 million New York taxi, Uber and Lyft trips as one graph", "closing JFK would raise its neighbours' load by 263%"]),
-      project("plakatanima", "plakatanima", ["Turkish plate recognition, measured end to end", "18 of 34 plates fully automatic · TensorRT FP16 24.7x"]),
-      project("payflow", "payflow", ["a programming language for subscription billing", "lexer, parser, type checker, interpreter · runs in the browser"]),
+      project("plakatanima", "plakatanima", ["Turkish plate recognition, measured end to end", "155 of 272 plates fully automatic · TensorRT FP16 24.7x"]),
+      project("payflow", "payflow", ["a programming language for subscription billing", "0 of 8,454 accepted random programs went wrong · runs in the browser"]),
       project("cse331", "cse331-computer-organization", ["a MIPS program and the CPU built to run it", "assembly, gate-level datapath, MIPS32 core, multiplier"]),
       project("floorplan", "floorplan-parser", ["floor plans to walls, doors and rooms, no learned models", "test door F1 0.904, wall IoU 0.913 · live demo"]),
-      project("ada", "ada-llm-gnn", ["wheelchair access (ADA) checked on IFC buildings", "LLM-made data, GNN agents · macro F1 0.938 · live demo"]),
+      project("ada", "ada-llm-gnn", ["wheelchair access (ADA) checked on IFC buildings", "right on 398 of 400 unseen buildings with 20 rooms · live demo"]),
       project("mevzuat", "mevzuat-rag", ["Turkish QA over GTÜ regulations, team of four", "e5 evidence R@5 0.429 to 0.618 · live demo"])
     ],
     tr: [
-      project("otonomarac", "otonomarac", ["tek kameradan sürüş algısı ve kuşbakışı harita", "sekiz hafta · canlı demo"]),
-      project("trafikisaret", "trafikisaret", ["Türk trafik işareti veri seti ve iki aşamalı model", "787 karede elle etiketlenmiş 717 kutu"]),
+      project("otonomarac", "otonomarac", ["tek dashcam'den mesafe ve çarpışmaya kalan süre", "lazere karşı mesafede medyan hata %6,8 · canlı demo"]),
+      project("trafikisaret", "trafikisaret", ["Türk trafik işareti veri seti ve iki aşamalı model", "Gündüz, yağmur ve gecede 1018 levha · AP50 0,916"]),
       project("smart-city", "smart-city-traffic-analysis", ["271,6 milyon New York taksi, Uber ve Lyft yolculuğu tek bir graph'ta", "JFK kapansa komşularının yükü %263 artar"]),
-      project("plakatanima", "plakatanima", ["Türk plakası tanıma, uçtan uca ölçüldü", "34 plakanın 18'i tam otomatik · TensorRT FP16 24,7x"]),
-      project("payflow", "payflow", ["abonelik faturalandırması için bir programlama dili", "lexer, ayrıştırıcı, tip denetleyicisi · tarayıcıda çalışıyor"]),
+      project("plakatanima", "plakatanima", ["Türk plakası tanıma, uçtan uca ölçüldü", "272 plakanın 155 tanesi tam otomatik · TensorRT FP16 24,7x"]),
+      project("payflow", "payflow", ["abonelik faturalandırması için bir programlama dili", "kabul edilen 8.454 rastgele programdan yanlış giden 0 · tarayıcıda çalışıyor"]),
       project("cse331", "cse331-computer-organization", ["bir MIPS programı ve onu çalıştıran işlemci", "assembly, kapı seviyesi datapath, MIPS32 çekirdek, çarpan"]),
       project("floorplan", "floorplan-parser", ["kat planından duvar, kapı ve oda, öğrenilmiş model yok", "testte kapı F1 0,904, duvar IoU 0,913 · canlı demo"]),
-      project("ada", "ada-llm-gnn", ["IFC binalarda tekerlekli sandalye erişimi (ADA)", "LLM verisi, GNN ajanları · macro F1 0,938 · canlı demo"]),
+      project("ada", "ada-llm-gnn", ["IFC binalarda tekerlekli sandalye erişimi (ADA)", "20 odalı 400 yeni binanın 398'inde doğru karar · canlı demo"]),
       project("mevzuat", "mevzuat-rag", ["GTÜ yönetmeliklerinde Türkçe soru-cevap, dört kişilik ekip", "e5 kanıt R@5 0,429'dan 0,618'e · canlı demo"])
     ]
   };

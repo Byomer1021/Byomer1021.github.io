@@ -4,19 +4,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>otonomarac — Ömer Can Atlı</title>
-<meta name="description" content="Monocular driving perception and bird's-eye-view mapping: detection, tracking, depth, segmentation and time-to-collision, with a live demo."/>
+<meta name="description" content="Distance and time to collision from one dashcam, checked against KITTI's laser on drives kept aside for the end, with a bird's-eye map and a live demo."/>
 <link href="https://omercanatli.com/projects/otonomarac/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="https://omercanatli.com/projects/otonomarac/" property="og:url"/>
 <meta content="otonomarac — Ömer Can Atlı" property="og:title"/>
-<meta content="Monocular driving perception and bird's-eye-view mapping: detection, tracking, depth, segmentation and time-to-collision, with a live demo." property="og:description"/>
+<meta content="Distance and time to collision from one dashcam, checked against KITTI's laser on drives kept aside for the end, with a bird's-eye map and a live demo." property="og:description"/>
 <meta content="https://omercanatli.com/assets/img/og-card.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Ömer Can Atlı" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="otonomarac — Ömer Can Atlı" name="twitter:title"/>
-<meta content="Monocular driving perception and bird's-eye-view mapping: detection, tracking, depth, segmentation and time-to-collision, with a live demo." name="twitter:description"/>
+<meta content="Distance and time to collision from one dashcam, checked against KITTI's laser on drives kept aside for the end, with a bird's-eye map and a live demo." name="twitter:description"/>
 <meta content="https://omercanatli.com/assets/img/og-card.jpg" name="twitter:image"/>
 <meta content="#0e0e12" name="theme-color"/>
 <link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -28,6 +28,77 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
 <link href="/assets/css/base.css" rel="stylesheet"/>
+<style>
+.sc-figure h4 { margin: 0; font-size: 14px; line-height: 22px; font-weight: 500; color: #e5e1e7; }
+
+/* Two histograms on one axis, the true time in the middle of the band. */
+.ot-ttc { --side: 8px; font-size: 12px; line-height: 18px; color: #93a3a4; font-variant-numeric: tabular-nums; }
+.ot-ttc > div + div { margin-top: 20px; }
+.ot-head p { margin: 0; font-size: 13px; }
+.ot-plot { height: 120px; margin: 8px var(--side) 0; border-bottom: 1px solid #3a3d47; }
+.ot-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ot-plot line { stroke: #849495; stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.ot-band { fill: #ffffff; fill-opacity: 0.05; }
+.ot-ttc > .ot-x { position: relative; height: 18px; margin: 6px var(--side) 0; }
+.ot-x > span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ot-x > span:first-child { transform: none; }
+.ot-x > span:last-child { transform: translateX(-100%); }
+.ot-label { margin: 2px var(--side) 0; text-align: center; }
+
+.ot-scores { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.ot-scores th { padding: 14px 16px; font-weight: 400; font-size: 12px; line-height: 16px; color: #93a3a4; text-align: right; vertical-align: bottom; }
+.ot-scores td { padding: 12px 16px; text-align: right; border-top: 1px solid rgba(255,255,255,0.06); }
+.ot-scores th:first-child, .ot-scores td:first-child { text-align: left; }
+.ot-scores td:nth-child(2) { color: #93a3a4; }
+.ot-scores td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+.ot-scores .ot-worse td:nth-child(3) { color: #ffb4ab; }
+
+/* Share of right times per clip: a table whose second column is the plot. */
+.sc-closure { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.sc-closure th { font-weight: 400; font-size: 12px; color: #93a3a4; vertical-align: bottom; text-align: right; padding: 0 0 6px 12px; }
+.sc-closure td { text-align: right; padding: 0 0 0 12px; height: 34px; }
+.sc-closure th:first-child, .sc-closure td:first-child { text-align: left; padding-left: 0; }
+.sc-closure th:nth-child(2), .sc-closure td:nth-child(2) { width: 58%; }
+.sc-closure td:nth-child(4) { color: #93a3a4; }
+.sc-closure td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+.sc-axis, .sc-track { position: relative; margin: 0 8px; }
+.sc-axis { height: 18px; }
+.sc-axis span { position: absolute; }
+.sc-axis > span { transform: translateX(-50%); }
+.sc-axis > span > span { position: static; }
+.sc-track { height: 34px; background: linear-gradient(#2c2e36, #2c2e36) center / 100% 1px no-repeat; }
+.sc-track i { position: absolute; top: 50%; }
+.sc-link { height: 2px; margin-top: -1px; background: #4a4e5a; }
+.sc-ring, .sc-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
+.sc-ring { background: #17171c; border: 2px solid #93a3a4; }
+.sc-dot { background: #338ced; box-shadow: 0 0 0 2px #17171c; }
+
+@media (max-width: 640px) {
+  .ot-x > span:nth-child(6) { display: none; }
+  .ot-scores { font-size: 14px; line-height: 20px; }
+  .ot-scores th, .ot-scores td { padding: 10px 8px; }
+  .ot-scores th:first-child, .ot-scores td:first-child { padding-left: 14px; }
+  .ot-scores th:last-child, .ot-scores td:last-child { padding-right: 14px; }
+  /* The plot moves under the name, over the whole width. */
+  .sc-closure, .sc-closure thead, .sc-closure tbody { display: block; }
+  .sc-closure tr { display: grid; grid-template-columns: 1fr 56px 72px; align-items: end; padding-top: 8px; }
+  .sc-closure th { font-size: 11px; line-height: 14px; }
+  .sc-closure td { height: auto; }
+  .sc-closure th:nth-child(2), .sc-closure td:nth-child(2) { grid-area: 2 / 1 / 3 / -1; width: auto; padding: 0; }
+  .sc-track { height: 22px; }
+  /* Three columns do not fit, so each row becomes a short block and says which column it is. */
+  .sc-v1, .sc-v1 tbody { display: block; }
+  .sc-v1 thead { display: none; }
+  .sc-v1 tr { display: grid; gap: 6px; padding: 16px; }
+  .sc-v1 td { padding: 0; }
+  .sc-v1 td::before { color: #93a3a4; content: "Version one: "; }
+  .sc-v1 td:nth-child(2)::before { content: "Measured: "; }
+  .sc-v1 td:nth-child(3)::before { content: "Why: "; }
+  html[lang=tr] .sc-v1 td::before { content: "İlk sürüm: "; }
+  html[lang=tr] .sc-v1 td:nth-child(2)::before { content: "Ölçünce: "; }
+  html[lang=tr] .sc-v1 td:nth-child(3)::before { content: "Neden: "; }
+}
+</style>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="/assets/js/tw-config.js"></script>
@@ -75,7 +146,6 @@
 <main class="w-full pt-16 bg-surface-container-lowest flex-1">
 <div class="max-w-[1200px] mx-auto px-gutter-mobile lg:px-gutter-desktop py-space-2xl flex flex-col gap-space-3xl">
 
-
 <!-- ============================ HEADER ============================ -->
 <header class="flex flex-col gap-space-md">
 <a class="inline-flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-outline hover:text-primary transition-colors tracking-widest uppercase w-fit" href="/projects/">
@@ -85,12 +155,12 @@
 
 <div class="flex flex-wrap items-center gap-space-sm">
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-primary-container tracking-tight">otonomarac</h1>
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);">COMPLETE • LIVE DEMO</span>
+<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);"><span data-lang="en">LIVE DEMO</span><span data-lang="tr">CANLI DEMO</span></span>
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">A perception pipeline that takes a single forward-facing camera and answers: what is in the scene, how it moves between frames, how far away it is, where the drivable area is, and whether a collision is close. The output is a two-panel video — the annotated camera view on the left, a live bird's-eye map on the right.</span>
-<span data-lang="tr">Tek bir ileri bakan kameradan alıp şunu cevaplayan bir algı pipeline'ı: sahnede ne var, kareler arasında nasıl hareket ediyor, ne kadar uzakta, sürülebilir alan nerede ve çarpışma yakın mı. Çıktı iki panelli bir video — solda işaretlenmiş kamera görüntüsü, sağda canlı kuşbakışı harita.</span>
+<span data-lang="en">One dashcam goes in. Out comes a video that says how many metres away each vehicle is and how many seconds are left before a collision, next to a bird's-eye map of the road. For the second version both numbers were checked against a laser scanner, on drives that were kept aside until the method was finished.</span>
+<span data-lang="tr">Tek bir ön kamera giriyor. Çıkan videoda her aracın kaç metre uzakta olduğu ve çarpışmaya kaç saniye kaldığı yazıyor, yanında da yolun kuşbakışı haritası var. İkinci sürümde iki sayı da lazer tarayıcıyla karşılaştırıldı. Karşılaştırma, yöntem bitene kadar kenarda tutulan sürüşlerde yapıldı.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
@@ -106,24 +176,24 @@
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary">8</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">weeks, start to demo</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">hafta, baştan demoya</span>
+<span class="font-label-code-md text-label-code-md text-primary"><span data-lang="en">6.8%</span><span data-lang="tr">%6,8</span></span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">median distance error</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">mesafede medyan hata</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">7</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">pipeline layers</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">pipeline katmanı</span>
+<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim"><span data-lang="en">69%</span><span data-lang="tr">%69</span></span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">of times within a fifth</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">süre beşte bir içinde</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-secondary">2,827</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">lines in src/perception</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">satır, src/perception</span>
+<span class="font-label-code-md text-label-code-md text-secondary">348</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">cars, ten unseen drives</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">araç, görülmemiş on sürüş</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
 <span class="font-label-code-md text-label-code-md text-primary-fixed-dim">CPU</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">free Spaces tier</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">ücretsiz Spaces katmanı</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">no graphics card needed</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">ekran kartı gerekmiyor</span>
 </div>
 </div>
 </header>
@@ -134,12 +204,12 @@
 <div class="flex items-center gap-space-md font-label-code-sm text-label-code-sm text-on-surface-variant">
 <span class="flex items-center gap-space-3xs text-primary">
 <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-DETECT → TRACK → DEPTH → BEV
+DETECT → TRACK → DISTANCE → TIME
 </span>
 <span class="hidden md:inline text-outline">|</span>
-<span class="hidden md:inline">OWN DASHCAM FOOTAGE • MALTEPE / İSTANBUL</span>
+<span class="hidden md:inline"><span data-lang="en">DASHCAM FOOTAGE • MALTEPE / İSTANBUL</span><span data-lang="tr">DASHCAM GÖRÜNTÜSÜ • MALTEPE / İSTANBUL</span></span>
 </div>
-<span class="hidden sm:inline font-label-code-sm text-label-code-sm text-primary-container">TTC &lt; 2.0s → RED</span>
+<span class="hidden sm:inline font-label-code-sm text-label-code-sm text-primary-container"><span data-lang="en">&lt; 4 s AMBER • &lt; 2 s RED</span><span data-lang="tr">&lt; 4 sn TURUNCU • &lt; 2 sn KIRMIZI</span></span>
 </div>
 <div class="bg-black flex items-center justify-center">
 <video autoplay class="w-full h-auto" controls loop muted playsinline poster="/assets/img/otonomarac-poster.jpg" preload="metadata">
@@ -148,357 +218,216 @@ DETECT → TRACK → DEPTH → BEV
 </div>
 <div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
-<span data-lang="en">Gaps in the map are directions no camera saw — every vehicle casts an occlusion shadow. Map distances are measured from the calibration reference row, not the vehicle's nose.</span>
-<span data-lang="tr">Haritadaki boşluklar hiçbir kameranın görmediği yönler — her araç bir örtme gölgesi bırakıyor. Harita mesafeleri aracın burnundan değil, kalibrasyon referans satırından ölçülüyor.</span>
+<span data-lang="en">Each box carries a track number and a distance, and the seconds left when the vehicle is closing in. The map on the right shows the same vehicles on the road plane, over the drivable area and the lane paint. Gaps in it are directions the camera could not see.</span>
+<span data-lang="tr">Her kutuda takip numarası ve mesafe var, araç yaklaşıyorsa kalan saniye de yazıyor. Sağdaki harita aynı araçları yol düzleminde, sürülebilir alan ve şerit çizgilerinin üzerinde gösteriyor. Haritadaki boşluklar kameranın göremediği yönler.</span>
 </p>
 </div>
 </section>
 
-<!-- ============================ PIPELINE DIAGRAM ============================ -->
-<section class="flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="flex flex-wrap items-center justify-between gap-space-sm px-space-lg py-space-sm bg-surface-container-low/60" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-<div class="flex items-center gap-space-md">
-<div class="flex items-center gap-space-2xs">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span>
-<span class="font-label-code-md text-label-code-md text-primary-container tracking-[0.08em] font-semibold">otonomarac</span>
-<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">LAYER FLOW</span>
-</div>
-<span class="font-label-code-sm text-label-code-sm text-outline hidden md:inline">|</span>
-<span class="font-label-code-sm text-label-code-sm text-on-surface-variant hidden md:inline">ONE FRAME IN, ONE RENDERED FRAME OUT</span>
-</div>
-<div class="flex items-center gap-space-md font-label-code-sm text-label-code-sm">
-<span class="text-primary-fixed-dim">3 PARALLEL BRANCHES</span>
-<span class="text-outline">•</span>
-<span class="text-tertiary-fixed-dim">1 FUSION POINT</span>
-</div>
+<!-- ============================ LASER ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Checked against a laser</span><span data-lang="tr">Lazerle karşılaştırıldı</span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">KITTI is a public set of drives, recorded with a camera and a laser scanner on the same car. The method was chosen on six of them. Ten others were opened once, at the end, and the numbers here come from those ten. Version one runs with its original formula on the same boxes.</span>
+<span data-lang="tr">KITTI herkese açık bir sürüş arşivi, aynı araca takılı kamera ve lazer tarayıcıyla kaydedilmiş. Yöntem bu sürüşlerin altısında seçildi. Başka on sürüş en sonda, bir kez açıldı ve buradaki sayılar o ondan geliyor. İlk sürüm de kendi eski formülüyle aynı kutular üzerinde çalıştırıldı.</span>
+</p>
+
+<figure class="sc-figure p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Version one kept silent or spoke too early</span>
+<span data-lang="tr">İlk sürüm ya susuyor ya erken söylüyordu</span>
+</h3>
+<div class="ot-ttc">
+<div><div class="ot-head"><h4><span data-lang="en">Version one, distance read where the wheels touch the road</span><span data-lang="tr">İlk sürüm, mesafe tekerin yere değdiği satırdan</span></h4><p><span data-lang="en">1,678 times given for 8,220 observations, 24% within a fifth of the truth</span><span data-lang="tr">8.220 gözlemde 1.678 süre, %24'i gerçeğin beşte biri içinde</span></p></div><div class="ot-plot"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><rect class="ot-band" x="40" y="0" width="20" height="100"/><g fill="#7b8691"><rect x="7.62" y="98.98" width="2.26" height="1.02"/><rect x="10.12" y="97.97" width="2.26" height="2.03"/><rect x="12.62" y="96.66" width="2.26" height="3.34"/><rect x="15.12" y="95.06" width="2.26" height="4.94"/><rect x="17.62" y="91.42" width="2.26" height="8.58"/><rect x="20.12" y="86.92" width="2.26" height="13.08"/><rect x="22.62" y="83.58" width="2.26" height="16.42"/><rect x="25.12" y="85.61" width="2.26" height="14.39"/><rect x="27.62" y="82.56" width="2.26" height="17.44"/><rect x="30.12" y="81.69" width="2.26" height="18.31"/><rect x="32.62" y="84.30" width="2.26" height="15.70"/><rect x="35.12" y="80.23" width="2.26" height="19.77"/><rect x="37.62" y="85.61" width="2.26" height="14.39"/><rect x="40.12" y="86.92" width="2.26" height="13.08"/><rect x="42.62" y="89.97" width="2.26" height="10.03"/><rect x="45.12" y="93.02" width="2.26" height="6.98"/><rect x="47.62" y="94.33" width="2.26" height="5.67"/><rect x="50.12" y="95.49" width="2.26" height="4.51"/><rect x="52.62" y="92.73" width="2.26" height="7.27"/><rect x="55.12" y="95.06" width="2.26" height="4.94"/><rect x="57.62" y="94.77" width="2.26" height="5.23"/><rect x="60.12" y="94.91" width="2.26" height="5.09"/><rect x="62.62" y="97.09" width="2.26" height="2.91"/><rect x="65.12" y="97.09" width="2.26" height="2.91"/><rect x="67.62" y="98.11" width="2.26" height="1.89"/><rect x="70.12" y="97.09" width="2.26" height="2.91"/><rect x="72.62" y="98.26" width="2.26" height="1.74"/><rect x="75.12" y="98.26" width="2.26" height="1.74"/><rect x="77.62" y="97.97" width="2.26" height="2.03"/><rect x="80.12" y="98.40" width="2.26" height="1.60"/><rect x="82.62" y="98.55" width="2.26" height="1.45"/><rect x="85.12" y="98.98" width="2.26" height="1.02"/><rect x="87.62" y="99.27" width="2.26" height="0.73"/><rect x="90.12" y="98.84" width="2.26" height="1.16"/><rect x="92.62" y="98.98" width="2.26" height="1.02"/><rect x="95.12" y="98.11" width="2.26" height="1.89"/><rect x="97.62" y="93.31" width="2.26" height="6.69"/></g><line x1="50" x2="50" y1="0" y2="100"/></svg></div></div>
+<div><div class="ot-head"><h4><span data-lang="en">Version two, from how fast the box grows</span><span data-lang="tr">İkinci sürüm, kutunun büyüme hızından</span></h4><p><span data-lang="en">5,654 times given for 8,220 observations, 69% within a fifth of the truth</span><span data-lang="tr">8.220 gözlemde 5.654 süre, %69'i gerçeğin beşte biri içinde</span></p></div><div class="ot-plot"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><rect class="ot-band" x="40" y="0" width="20" height="100"/><g fill="#338ced"><rect x="7.62" y="99.56" width="2.26" height="0.44"/><rect x="10.12" y="99.13" width="2.26" height="0.87"/><rect x="12.62" y="99.85" width="2.26" height="0.15"/><rect x="15.12" y="98.40" width="2.26" height="1.60"/><rect x="17.62" y="97.38" width="2.26" height="2.62"/><rect x="20.12" y="96.08" width="2.26" height="3.92"/><rect x="22.62" y="94.19" width="2.26" height="5.81"/><rect x="25.12" y="92.01" width="2.26" height="7.99"/><rect x="27.62" y="89.24" width="2.26" height="10.76"/><rect x="30.12" y="83.58" width="2.26" height="16.42"/><rect x="32.62" y="77.47" width="2.26" height="22.53"/><rect x="35.12" y="71.95" width="2.26" height="28.05"/><rect x="37.62" y="63.08" width="2.26" height="36.92"/><rect x="40.12" y="56.25" width="2.26" height="43.75"/><rect x="42.62" y="39.97" width="2.26" height="60.03"/><rect x="45.12" y="21.80" width="2.26" height="78.20"/><rect x="47.62" y="0.00" width="2.26" height="100.00"/><rect x="50.12" y="4.36" width="2.26" height="95.64"/><rect x="52.62" y="11.77" width="2.26" height="88.23"/><rect x="55.12" y="34.88" width="2.26" height="65.12"/><rect x="57.62" y="62.35" width="2.26" height="37.65"/><rect x="60.12" y="77.62" width="2.26" height="22.38"/><rect x="62.62" y="79.65" width="2.26" height="20.35"/><rect x="65.12" y="85.03" width="2.26" height="14.97"/><rect x="67.62" y="87.06" width="2.26" height="12.94"/><rect x="70.12" y="91.42" width="2.26" height="8.58"/><rect x="72.62" y="90.55" width="2.26" height="9.45"/><rect x="75.12" y="94.48" width="2.26" height="5.52"/><rect x="77.62" y="96.08" width="2.26" height="3.92"/><rect x="80.12" y="96.95" width="2.26" height="3.05"/><rect x="82.62" y="96.66" width="2.26" height="3.34"/><rect x="85.12" y="98.26" width="2.26" height="1.74"/><rect x="87.62" y="98.69" width="2.26" height="1.31"/><rect x="90.12" y="98.26" width="2.26" height="1.74"/><rect x="92.62" y="99.13" width="2.26" height="0.87"/><rect x="95.12" y="98.84" width="2.26" height="1.16"/><rect x="97.62" y="96.22" width="2.26" height="3.78"/></g><line x1="50" x2="50" y1="0" y2="100"/></svg></div></div>
+<div class="ot-x"><span style="left:0%"><span data-lang="en">0</span><span data-lang="tr">0</span></span><span style="left:20%"><span data-lang="en">0.4</span><span data-lang="tr">0,4</span></span><span style="left:40%"><span data-lang="en">0.8</span><span data-lang="tr">0,8</span></span><span style="left:50%"><span data-lang="en">1</span><span data-lang="tr">1</span></span><span style="left:60%"><span data-lang="en">1.2</span><span data-lang="tr">1,2</span></span><span style="left:80%"><span data-lang="en">1.6</span><span data-lang="tr">1,6</span></span><span style="left:100%"><span data-lang="en">2 or more</span><span data-lang="tr">2 ve üstü</span></span></div><p class="ot-label"><span data-lang="en">time said / true time (laser)</span><span data-lang="tr">söylenen süre / gerçek süre (lazer)</span></p></div>
+<figcaption class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+<span data-lang="en">The time the system gave, divided by the true time from the laser. At 1 the two agree. Version one gave a time for 20% of the observations of a closing car, and 24% of those were within a fifth of the truth. Version two gives one for 69%, and 69% of its times are that close.</span>
+<span data-lang="tr">Sistemin söylediği süre, lazerin verdiği gerçek süreye bölünüyor. 1'de ikisi aynı. İlk sürüm yaklaşan araç gözlemlerinin %20'sinde süre veriyordu ve bunların %24'ü gerçeğin beşte biri içindeydi. İkinci sürüm %69'unda veriyor, verdiği sürelerin %69'u o kadar yakın.</span>
+</figcaption>
+</figure>
+
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<table class="ot-scores">
+<thead><tr>
+<th><span data-lang="en">ten unseen drives</span><span data-lang="tr">görülmemiş on sürüş</span></th>
+<th><span data-lang="en">version one</span><span data-lang="tr">ilk sürüm</span></th>
+<th><span data-lang="en">version two</span><span data-lang="tr">ikinci sürüm</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span data-lang="en">Median distance error</span><span data-lang="tr">Mesafede medyan hata</span></td><td><span data-lang="en">9.5%</span><span data-lang="tr">%9,5</span></td><td><span data-lang="en">6.8%</span><span data-lang="tr">%6,8</span></td></tr>
+<tr><td><span data-lang="en">Times given, of the observations of a closing car</span><span data-lang="tr">Yaklaşan araç gözlemlerinin kaçında süre verdi</span></td><td><span data-lang="en">20%</span><span data-lang="tr">%20</span></td><td><span data-lang="en">69%</span><span data-lang="tr">%69</span></td></tr>
+<tr><td><span data-lang="en">Those within a fifth of the truth</span><span data-lang="tr">Bunlardan beşte birden az şaşan</span></td><td><span data-lang="en">24%</span><span data-lang="tr">%24</span></td><td><span data-lang="en">69%</span><span data-lang="tr">%69</span></td></tr>
+<tr><td><span data-lang="en">Times given to cars that were not closing in</span><span data-lang="tr">Yaklaşmayan araca verilen süre</span></td><td>118</td><td>25</td></tr>
+<tr><td><span data-lang="en">Warning frames that were right</span><span data-lang="tr">Haklı çıkan uyarı kareleri</span></td><td><span data-lang="en">28%</span><span data-lang="tr">%28</span></td><td><span data-lang="en">72%</span><span data-lang="tr">%72</span></td></tr>
+<tr><td><span data-lang="en">Cars warned about, of the 23 that needed it</span><span data-lang="tr">Uyarı gereken 23 araçtan uyarılan</span></td><td>9</td><td>20</td></tr>
+<tr class=ot-worse><td><span data-lang="en">Cars warned about without need</span><span data-lang="tr">Gereksiz yere uyarılan araç</span></td><td>5</td><td>10</td></tr>
+</tbody>
+</table>
 </div>
 
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">One row got worse. Version two warns about 20 of the 23 cars that called for it, but also about 10 cars that did not, where version one had 5. Nine of those ten are borderline: the true time was four to six seconds, or the car was just beside our path. A depth network was tried as well: Depth Anything, rescaled to the road ahead, is off by 7.9% on the same cars. It costs a second network and does not help with the time, so it stays switched off.</span>
+<span data-lang="tr">Bir satır kötüleşti. İkinci sürüm uyarı gerektiren 23 aracın 20'sinde uyarıyor ama gerekmeyen 10 araca da uyarı veriyor, ilk sürümde bu 5'ti. Bu on aracın dokuzu sınırda, ya gerçek süre dört ile altı saniye arasında ya da araç yolumuzun hemen yanında. Derinlik ağı da denendi: Depth Anything, öndeki yola göre ölçeklenince aynı araçlarda %7,9 yanılıyor. İkinci bir ağın yükünü getiriyor ve süreye yardımı yok, o yüzden kapalı duruyor.</span>
+</p>
+</section>
+
+<!-- ============================ HOW ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">How it measures</span><span data-lang="tr">Nasıl ölçüyor</span>
+</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<div class="p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-xs reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-widest"><span data-lang="en">Distance</span><span data-lang="tr">Mesafe</span></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface"><span data-lang="en">Every car is its own ruler</span><span data-lang="tr">Her araç kendi cetveli</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">How tall a car is in metres is unknown, but it does not change while the car is followed. The pipeline learns it from the row where the wheels meet the road, mostly when the car is close. After that the height of the box is enough. Version one read the road row in every frame, and each time our own car dipped its nose the distance jumped.</span>
+<span data-lang="tr">Aracın kaç metre boyunda olduğu bilinmiyor ama takip boyunca değişmiyor. Sistem bu boyu tekerin yere değdiği satırdan öğreniyor, en çok da araç yakınken. Sonrasında kutunun yüksekliği yetiyor. İlk sürüm yer satırını her karede yeniden okuyordu ve kendi aracımız burnunu her eğdiğinde mesafe sıçrıyordu.</span>
+</p>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-xs reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-error uppercase tracking-widest"><span data-lang="en">Time</span><span data-lang="tr">Süre</span></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface"><span data-lang="en">Seconds come from growth</span><span data-lang="tr">Saniyeler büyümeden çıkıyor</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">When a car closes in at a steady speed, one over its box height falls along a straight line and reaches zero at the moment of contact. A line through the last 1.2 seconds gives the time. Neither the car's size nor the lens matters. If the line fits badly, no time is shown.</span>
+<span data-lang="tr">Araç sabit hızla yaklaşırken kutu yüksekliğinin tersi düz bir doğru boyunca iniyor ve temas anında sıfıra varıyor. Son 1,2 saniyeden geçen doğru süreyi veriyor. Aracın boyu da mercek de hesaba girmiyor. Doğru iyi oturmuyorsa süre yazılmıyor.</span>
+</p>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-xs reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim uppercase tracking-widest"><span data-lang="en">Camera</span><span data-lang="tr">Kamera</span></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface"><span data-lang="en">Measured from its own footage</span><span data-lang="tr">Kendi görüntüsünden ölçülüyor</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Version one picked four points on the road by hand and assumed that the patch between them was 12 metres long. It was 17.3 metres on one camera and 3.7 on the other. Now the horizon and the mounting height come from hundreds of car boxes, and the focal length from the lean of walls and poles.</span>
+<span data-lang="tr">İlk sürüm yolda elle dört nokta seçiyor, aralarındaki parçayı 12 metre sayıyordu. Gerçekte bir kamerada 17,3, ötekinde 3,7 metreydi. Şimdi ufuk çizgisi ve kamera yüksekliği yüzlerce araç kutusundan, odak uzaklığı duvar ve direklerin yatıklığından hesaplanıyor.</span>
+</p>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.08);">
 <div class="w-full overflow-x-auto bg-[#0b0b0f] p-space-lg">
-<svg class="w-full min-w-[720px] h-auto" role="img" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
-<title>The otonomarac layer flow: one video frame fans out to detection, depth and segmentation, merges at a fusion layer, and splits again into bird's-eye projection and risk before being rendered</title>
+<svg class="w-full min-w-[720px] h-auto" role="img" viewBox="0 18 900 268" xmlns="http://www.w3.org/2000/svg">
+<title>One video frame goes to detection and segmentation. Detections are tracked, and each track gives a distance and a time to collision. Those feed the bird's-eye map and the warnings, and all of it is drawn on the output video.</title>
 <defs>
-<marker id="arrow" markerHeight="6" markerWidth="7" orient="auto" refX="6" refY="3">
-<path d="M0,0 L7,3 L0,6 z" fill="#849495"/>
-</marker>
+<marker id="arrow" markerHeight="6" markerWidth="7" orient="auto" refX="6" refY="3"><path d="M0,0 L7,3 L0,6 z" fill="#849495"/></marker>
 </defs>
-<g fill="none" marker-end="url(#arrow)" stroke="#3a494a" stroke-width="1.5">
-<path d="M450,52 L450,74"/>
-<path d="M145,80 L145,93" stroke="#3a494a"/>
-<path d="M450,80 L450,93"/>
-<path d="M760,80 L760,93"/>
-<path d="M145,141 L145,167"/>
-<path d="M145,213 L145,231 L450,231 L450,247"/>
-<path d="M450,141 L450,247"/>
-<path d="M760,141 L760,231 L450,231 L450,247" marker-end="none"/>
-<path d="M450,295 L450,311"/>
-<path d="M300,318 L300,331" marker-end="url(#arrow)"/>
-<path d="M600,318 L600,331" marker-end="url(#arrow)"/>
-<path d="M300,379 L300,397 L450,397 L450,413"/>
-<path d="M600,379 L600,397 L450,397" marker-end="none"/>
+<g fill="none" marker-end="url(#arrow)" stroke="#4a5a5b" stroke-width="1.5">
+<path d="M170,104 L198,104"/><path d="M85,128 L85,250 L198,250"/>
+<path d="M360,104 L388,104"/>
+<path d="M550,104 L566,104 L566,54 L588,54"/><path d="M550,104 L566,104 L566,154 L588,154"/>
+<path d="M360,250 L588,250"/><path d="M670,178 L670,224"/>
+<path d="M750,54 L826,54 L826,136"/><path d="M750,250 L826,250 L826,186"/>
 </g>
-<!-- horizontal fan-out bus under the frame -->
-<path d="M145,74 L760,74" fill="none" stroke="#3a494a" stroke-width="1.5"/>
-<path d="M145,74 L145,80 M450,74 L450,80 M760,74 L760,80" fill="none" stroke="#3a494a" stroke-width="1.5"/>
-<!-- horizontal fan-out bus under fusion -->
-<path d="M300,311 L600,311" fill="none" stroke="#3a494a" stroke-width="1.5"/>
-<path d="M300,311 L300,318 M600,311 L600,318" fill="none" stroke="#3a494a" stroke-width="1.5"/>
-
 <g font-family="Geist, sans-serif">
-<!-- frame -->
-<rect fill="#1b1b1f" height="42" rx="6" stroke="#849495" width="180" x="360" y="10"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="450" y="36">Video frame</text>
-
-<!-- detection -->
-<rect fill="#12121a" height="48" rx="6" stroke="#00f5ff" stroke-opacity="0.45" width="170" x="60" y="93"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="145" y="114">Detection</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="145" y="131">YOLO • COCO classes</text>
-
-<!-- depth -->
-<rect fill="#12121a" height="48" rx="6" stroke="#d0bcff" stroke-opacity="0.45" width="170" x="365" y="93"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="450" y="114">Depth</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="450" y="131">Depth Anything V2</text>
-
-<!-- segmentation -->
-<rect fill="#12121a" height="48" rx="6" stroke="#69f6b9" stroke-opacity="0.45" width="180" x="670" y="93"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="760" y="114">Segmentation</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="760" y="131">drivable area • lanes</text>
-
-<!-- tracking -->
-<rect fill="#12121a" height="48" rx="6" stroke="#00f5ff" stroke-opacity="0.45" width="170" x="60" y="167"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="145" y="188">Tracking</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="145" y="205">ByteTrack • stable IDs</text>
-
-<!-- fusion -->
-<rect fill="#1b1b1f" height="48" rx="6" stroke="#e5e1e7" stroke-opacity="0.6" width="220" x="340" y="247"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="450" y="268">Fusion layer</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="450" y="285">(id, class, position, depth)</text>
-
-<!-- bev -->
-<rect fill="#12121a" height="48" rx="6" stroke="#69f6b9" stroke-opacity="0.45" width="180" x="210" y="331"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="300" y="352">BEV projection</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="300" y="369">homography • ground plane</text>
-
-<!-- risk -->
-<rect fill="#12121a" height="48" rx="6" stroke="#ffb4ab" stroke-opacity="0.45" width="180" x="510" y="331"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="600" y="352">Risk</text>
-<text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="600" y="369">closing speed • TTC</text>
-
-<!-- output -->
-<rect fill="#1b1b1f" height="42" rx="6" stroke="#849495" width="220" x="340" y="413"/>
-<text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="450" y="439">Rendered output video</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#849495" stroke-opacity="0.5" width="170" x="0" y="80"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="85" y="101">Video frame</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="85" y="118">one forward camera</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#00f5ff" stroke-opacity="0.5" width="160" x="200" y="80"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="280" y="101">Detection</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="280" y="118">YOLOv8</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#00f5ff" stroke-opacity="0.5" width="160" x="390" y="80"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="470" y="101">Tracking</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="470" y="118">ByteTrack</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#ffb4ab" stroke-opacity="0.5" width="160" x="590" y="30"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="670" y="51">Time</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="670" y="68">growth of the box</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#d0bcff" stroke-opacity="0.5" width="160" x="590" y="130"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="670" y="151">Distance</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="670" y="168">height as a ruler</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#69f6b9" stroke-opacity="0.5" width="160" x="200" y="226"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="280" y="247">Segmentation</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="280" y="264">drivable area, lanes</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#69f6b9" stroke-opacity="0.5" width="160" x="590" y="226"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="670" y="247">Bird's-eye map</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="670" y="264">metres on the road</text>
+<rect fill="#12121a" height="48" rx="6" stroke="#849495" stroke-opacity="0.5" width="112" x="770" y="138"/><text fill="#e5e1e7" font-size="14" font-weight="500" text-anchor="middle" x="826" y="159">Output</text><text fill="#849495" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="826" y="176">boxes + map</text>
 </g>
 </svg>
 </div>
-
-<div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] bg-surface-container-low/40">
-<div class="p-space-md flex flex-col gap-space-3xs">
-<span class="font-label-code-sm text-label-code-sm text-primary uppercase tracking-widest">Why three branches</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">Detection, depth and segmentation do not depend on each other, so they read the same frame independently and only meet at fusion.</span>
-<span data-lang="tr">Tespit, derinlik ve segmentasyon birbirine bağlı değil; aynı kareyi bağımsız okuyup yalnızca füzyonda buluşuyorlar.</span>
-</span>
-</div>
-<div class="p-space-md flex flex-col gap-space-3xs">
-<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-widest">The critical link</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">Speed and time-to-collision are both derived from track history, so tracker ID stability is the single point everything downstream depends on.</span>
-<span data-lang="tr">Hız da çarpışmaya kalan süre de takip geçmişinden çıkıyor; bu yüzden takip ID kararlılığı, aşağı akıştaki her şeyin bağlı olduğu tek nokta.</span>
-</span>
-</div>
-<div class="p-space-md flex flex-col gap-space-3xs">
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim uppercase tracking-widest">No custom training</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">Pre-trained weights throughout. The work is in the geometry, the fusion and the measurement, not in a new model.</span>
-<span data-lang="tr">Baştan sona önceden eğitilmiş ağırlıklar. İş yeni bir modelde değil; geometride, füzyonda ve ölçümde.</span>
-</span>
-</div>
 </div>
 </section>
 
-<!-- ============================ STAGE BREAKDOWN ============================ -->
-<section class="flex flex-col gap-space-2xl">
-<div class="flex flex-col gap-space-xs reveal">
-<div class="flex flex-wrap items-baseline gap-space-sm">
-<span class="font-label-code-md text-[19px] leading-tight text-primary-container tracking-[0.08em] font-semibold">otonomarac</span>
-<span class="h-px w-10 bg-outline-variant self-center"></span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">THE THREE DECISIONS THAT MATTERED</span>
-</div>
-<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Three points where the obvious choice was the wrong one</span>
-<span data-lang="tr">Bariz tercihin yanlış olduğu üç nokta</span>
-</h2>
-</div>
-
-<div class="flex flex-col gap-space-xl">
-
-<!-- Stage 01 -->
-<div class="flex flex-col lg:flex-row items-start gap-space-xl p-space-xl rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="w-full lg:w-2/5 flex flex-col gap-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-label-code-sm text-label-code-sm text-primary-container">STAGE 01</span>
-<span class="text-outline">/</span>
-<span class="font-label-code-sm text-label-code-sm text-outline">src/perception/depth.py</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">Median, not mean</span>
-<span data-lang="tr">Ortalama değil, medyan</span>
-</h3>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Depth Anything gives a value per pixel, but an object needs one number. A bounding box always contains some background pixels — sky through a windscreen, road under a bumper — and averaging lets a handful of them drag the estimate. The median does not move. The sample is taken from the lower-centre of the box, which is the part most likely to be the object itself.</span>
-<span data-lang="tr">Depth Anything piksel başına bir değer veriyor ama bir nesne için tek sayı gerekiyor. Sınırlayıcı kutunun içinde her zaman arka plan pikselleri bulunur — camdan görünen gökyüzü, tamponun altındaki yol — ve ortalama alınca birkaç tanesi tahmini sürükler. Medyan kıpırdamaz. Örnek, kutunun alt-orta bölgesinden alınıyor; orası nesnenin kendisi olma ihtimali en yüksek kısım.</span>
-</p>
-<div class="flex flex-wrap gap-space-xs pt-space-xs">
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-primary-fixed-dim">RELATIVE DEPTH</span>
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-outline">NUMPY MEDIAN</span>
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-outline">LOWER-CENTRE PATCH</span>
-</div>
-</div>
-<div class="w-full lg:w-3/5 bg-surface-container-lowest p-space-md rounded-lg overflow-x-auto" style="border: 1px solid rgba(255,255,255,0.06);">
-<pre class="font-label-code-md text-label-code-md leading-relaxed"><code><span class="text-primary">def</span> <span class="text-primary-container">fuse</span>(detections, disparity_map, config, camera=<span class="text-secondary">None</span>):
-    <span class="text-tertiary-fixed-dim">"""Her tespite derinlik degeri yazar (yerinde degistirir).</span>
-
-<span class="text-tertiary-fixed-dim">    Ornek bolgesindeki degerlerin **medyani** alinir, ortalamasi degil:</span>
-<span class="text-tertiary-fixed-dim">    kutu icinde arka plana ait birkac piksel her zaman bulunur ve ortalama</span>
-<span class="text-tertiary-fixed-dim">    bunlardan etkilenir, medyan etkilenmez.</span>
-<span class="text-tertiary-fixed-dim">    """</span>
-    shape = disparity_map.shape[:<span class="text-secondary">2</span>]
-
-    <span class="text-primary">for</span> det <span class="text-primary">in</span> detections:
-        region = <span class="text-primary-container">sample_region</span>(det, shape, config, camera)
-        <span class="text-primary">if</span> region <span class="text-primary">is</span> <span class="text-secondary">None</span>:
-            det.depth = <span class="text-secondary">None</span>
-            <span class="text-primary">continue</span>
-
-        x1, y1, x2, y2 = region
-        patch = disparity_map[y1:y2, x1:x2]
-        <span class="text-primary">if</span> patch.size == <span class="text-secondary">0</span>:
-            det.depth = <span class="text-secondary">None</span>
-            <span class="text-primary">continue</span>
-
-        det.depth = <span class="text-primary-container">relative_distance</span>(<span class="text-primary-fixed-dim">float</span>(np.<span class="text-primary-container">median</span>(patch)))
-
-    <span class="text-primary">return</span> detections</code></pre>
-</div>
-</div>
-
-<!-- Stage 02 -->
-<div class="flex flex-col lg:flex-row items-start gap-space-xl p-space-xl rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="w-full lg:w-2/5 flex flex-col gap-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim">STAGE 02</span>
-<span class="text-outline">/</span>
-<span class="font-label-code-sm text-label-code-sm text-outline">src/perception/bev.py</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">The car's own bonnet is not road</span>
-<span data-lang="tr">Aracın kendi kaputu yol değildir</span>
-</h3>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The projection takes the bottom edge of a box as the point where the object touches the ground, then maps it through a homography. But the bonnet fills the lower band of every dashcam frame, so a contact point that lands there is describing bodywork, not road — and the homography would happily turn it into a confident position on the map. Those points are dropped instead.</span>
-<span data-lang="tr">İzdüşüm, kutunun alt kenarını nesnenin zemine değdiği nokta sayıp homografiyle haritaya taşıyor. Ama kaput her dashcam karesinin alt bandını dolduruyor; oraya düşen bir temas noktası yolu değil kaportayı tarif ediyor — ve homografi bunu memnuniyetle haritada kendinden emin bir konuma çevirirdi. Bu noktalar onun yerine düşürülüyor.</span>
-</p>
-<div class="flex flex-wrap gap-space-xs pt-space-xs">
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-tertiary-fixed-dim">cv2.perspectiveTransform</span>
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-outline">HOOD GUARD</span>
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-outline">GROUND CONTACT POINT</span>
-</div>
-</div>
-<div class="w-full lg:w-3/5 bg-surface-container-lowest p-space-md rounded-lg overflow-x-auto" style="border: 1px solid rgba(255,255,255,0.06);">
-<pre class="font-label-code-md text-label-code-md leading-relaxed"><code><span class="text-primary">def</span> <span class="text-primary-container">project</span>(<span class="text-secondary">self</span>, detections, shape):
-    <span class="text-tertiary-fixed-dim">"""Her tespitin zemine degme noktasini haritaya tasir.</span>
-
-<span class="text-tertiary-fixed-dim">    Kaputun altina dusen temas noktalari gecersiz sayilir: o piksel yolu</span>
-<span class="text-tertiary-fixed-dim">    degil aracin kendi kaputunu gosterir, dolayisiyla homografi oradan</span>
-<span class="text-tertiary-fixed-dim">    anlamli bir zemin konumu uretemez.</span>
-<span class="text-tertiary-fixed-dim">    """</span>
-    height = shape[<span class="text-secondary">0</span>]
-    hood_row = height * <span class="text-secondary">self</span>.camera.hood_top \
-        <span class="text-primary">if</span> <span class="text-secondary">self</span>.camera.hood_top <span class="text-primary">is not</span> <span class="text-secondary">None</span> <span class="text-primary">else</span> height
-
-    usable, contacts = [], []
-    <span class="text-primary">for</span> det <span class="text-primary">in</span> detections:
-        cx, cy = det.bottom_center
-        <span class="text-primary">if</span> cy &gt; hood_row:
-            det.bev_xy = <span class="text-secondary">None</span>
-            <span class="text-primary">continue</span>
-        usable.<span class="text-primary-container">append</span>(det)
-        contacts.<span class="text-primary-container">append</span>((cx, cy))
-
-    ground = <span class="text-secondary">self</span>.<span class="text-primary-container">to_ground</span>(np.<span class="text-primary-container">array</span>(contacts), shape)</code></pre>
-</div>
-</div>
-
-<!-- Stage 03 -->
-<div class="flex flex-col lg:flex-row items-start gap-space-xl p-space-xl rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="w-full lg:w-2/5 flex flex-col gap-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-label-code-sm text-label-code-sm text-error">STAGE 03</span>
-<span class="text-outline">/</span>
-<span class="font-label-code-sm text-label-code-sm text-outline">src/perception/risk.py</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">A slope is not a speed until the fit is good</span>
-<span data-lang="tr">Uyum iyi olmadan eğim bir hız değildir</span>
-</h3>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Closing speed comes from fitting a line to the distance history, and time-to-collision follows from distance over that speed. The trap is that a line can be fitted to anything. If the residual is large the distance is not changing smoothly, which means the slope is measuring tracker jitter rather than motion — so the estimate is refused rather than reported. Objects moving away or standing still get no TTC at all, because there is none.</span>
-<span data-lang="tr">Yaklaşma hızı, mesafe geçmişine bir doğru uydurmaktan geliyor; çarpışmaya kalan süre de mesafenin bu hıza bölümü. Tuzak şu: her şeye bir doğru uydurulabilir. Artık büyükse mesafe düzgün değişmiyordur, yani eğim hareketi değil takip titremesini ölçüyordur — bu yüzden tahmin raporlanmak yerine reddediliyor. Uzaklaşan ya da duran nesnelere hiç TTC verilmiyor, çünkü yok.</span>
-</p>
-<div class="flex flex-wrap gap-space-xs pt-space-xs">
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-error">FIT-QUALITY GATE</span>
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-outline">np.polyfit</span>
-<span class="px-space-xs py-space-3xs rounded bg-surface-container font-label-code-sm text-label-code-sm text-outline">SLIDING WINDOW</span>
-</div>
-</div>
-<div class="w-full lg:w-3/5 bg-surface-container-lowest p-space-md rounded-lg overflow-x-auto" style="border: 1px solid rgba(255,255,255,0.06);">
-<pre class="font-label-code-md text-label-code-md leading-relaxed"><code><span class="text-tertiary-fixed-dim"># Yalnizca son `history_seconds` icindeki gozlemler. Daha eskisi,</span>
-<span class="text-tertiary-fixed-dim"># nesnenin o zamandan beri hizlanmis olabilecegi icin yaniltir.</span>
-window = [(t, d) <span class="text-primary">for</span> t, d <span class="text-primary">in</span> history <span class="text-primary">if</span> now - t &lt;= <span class="text-secondary">self</span>.config.history_seconds]
-
-<span class="text-tertiary-fixed-dim"># Mesafenin zamana gore egimi. Negatif egim = mesafe azaliyor = yaklasiyor.</span>
-coeffs = np.<span class="text-primary-container">polyfit</span>(times, dists, <span class="text-secondary">1</span>)
-slope = <span class="text-primary-fixed-dim">float</span>(coeffs[<span class="text-secondary">0</span>])
-closing = -slope
-
-<span class="text-tertiary-fixed-dim"># Fit kalitesi kapisi: artik buyukse mesafe duzgun degismiyor demektir</span>
-<span class="text-tertiary-fixed-dim"># ve egimden cikarilan "hiz" gercek hareket degil gurultudur.</span>
-residual = <span class="text-primary-fixed-dim">float</span>(np.<span class="text-primary-container">sqrt</span>(np.<span class="text-primary-container">mean</span>((dists - np.<span class="text-primary-container">polyval</span>(coeffs, times)) ** <span class="text-secondary">2</span>)))
-<span class="text-primary">if</span> residual &gt; <span class="text-secondary">self</span>.config.max_fit_residual_ratio * <span class="text-primary-fixed-dim">max</span>(distance, <span class="text-secondary">1.0</span>):
-    <span class="text-primary">return</span> <span class="text-primary-container">Motion</span>(track_id, distance, <span class="text-secondary">None</span>, <span class="text-secondary">None</span>, RiskLevel.NONE, <span class="text-primary-fixed-dim">len</span>(window))
-
-<span class="text-primary">if</span> closing &lt; <span class="text-secondary">self</span>.config.min_closing_speed:
-    <span class="text-tertiary-fixed-dim"># Uzaklasiyor ya da duragan: TTC tanimsiz, risk yok.</span>
-    <span class="text-primary">return</span> <span class="text-primary-container">Motion</span>(track_id, distance, closing, <span class="text-secondary">None</span>, RiskLevel.NONE, <span class="text-primary-fixed-dim">len</span>(window))
-
-ttc = distance / closing</code></pre>
-</div>
-</div>
-
-</div>
-</section>
-<div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-on-surface-variant">
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(0,245,255,0.2);">YOLO</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">ByteTrack</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Depth Anything V2</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Homography</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">OpenCV</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Gradio</span>
-</div>
-
-<!-- ============================ FIGURES ============================ -->
+<!-- ============================ WEATHER ============================ -->
 <section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">What it outputs</span><span data-lang="tr">Ne üretiyor</span>
+<span data-lang="en">Rain, mist and night</span><span data-lang="tr">Yağmur, sis ve gece</span>
 </h2>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">REAL RUNS • PLATES PIXELATED</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">KITTI is dry daylight, and the dashcam clips have no laser. The times can still be checked afterwards, because the recording also holds the next second. On KITTI this check says 64% where the laser says 66%, so it judges fairly.</span>
+<span data-lang="tr">KITTI kuru ve gündüz, dashcam kliplerinde ise lazer yok. Süreler yine de sonradan kontrol edilebiliyor, çünkü bir sonraki saniye de kayıtta duruyor. Aynı kontrol KITTI'de %64 diyor, lazer %66. Yani hakem güvenilir.</span>
+</p>
+<figure class="sc-figure p-space-lg rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Rain costs little, the dark city is still unsolved</span>
+<span data-lang="tr">Yağmurda kayıp az, karanlık şehir hâlâ çözülmedi</span>
+</h3>
+<table class="sc-closure ot-weather">
+<thead><tr>
+<th><span data-lang="en">clip</span><span data-lang="tr">klip</span></th>
+<th aria-hidden="true"><div class="sc-axis"><span style="left:0%"><span data-lang="en">0%</span><span data-lang="tr">%0</span></span><span style="left:25%"><span data-lang="en">25%</span><span data-lang="tr">%25</span></span><span style="left:50%"><span data-lang="en">50%</span><span data-lang="tr">%50</span></span><span style="left:75%"><span data-lang="en">75%</span><span data-lang="tr">%75</span></span><span style="left:100%"><span data-lang="en">100%</span><span data-lang="tr">%100</span></span></div></th>
+<th><span data-lang="en">version two</span><span data-lang="tr">ikinci sürüm</span></th>
+<th><span data-lang="en">version one</span><span data-lang="tr">ilk sürüm</span></th>
+</tr></thead>
+<tbody>
+<tr class="sc-over"><td><span data-lang="en">Dry, city</span><span data-lang="tr">Kuru, şehir</span></td><td aria-hidden="true"><div class="sc-track"><i class="sc-link" style="left:17.4%;width:32.8%"></i><i class="sc-ring" style="left:17.4%"></i><i class="sc-dot" style="left:50.2%"></i></div></td><td><span data-lang="en">50%</span><span data-lang="tr">%50</span></td><td><span data-lang="en">17%</span><span data-lang="tr">%17</span></td></tr>
+<tr class="sc-over"><td><span data-lang="en">Dry, rural</span><span data-lang="tr">Kuru, kırsal</span></td><td aria-hidden="true"><div class="sc-track"><i class="sc-dot" style="left:70.8%"></i></div></td><td><span data-lang="en">71%</span><span data-lang="tr">%71</span></td><td><span data-lang="en">no time given</span><span data-lang="tr">süre vermedi</span></td></tr>
+<tr class="sc-over"><td><span data-lang="en">Rain, open road</span><span data-lang="tr">Yağmur, açık yol</span></td><td aria-hidden="true"><div class="sc-track"><i class="sc-link" style="left:0.0%;width:44.9%"></i><i class="sc-ring" style="left:0.0%"></i><i class="sc-dot" style="left:44.9%"></i></div></td><td><span data-lang="en">45%</span><span data-lang="tr">%45</span></td><td><span data-lang="en">0%</span><span data-lang="tr">%0</span></td></tr>
+<tr class="sc-over"><td><span data-lang="en">Rain, mist</span><span data-lang="tr">Yağmur, sis</span></td><td aria-hidden="true"><div class="sc-track"><i class="sc-dot" style="left:48.0%"></i></div></td><td><span data-lang="en">48%</span><span data-lang="tr">%48</span></td><td><span data-lang="en">too few</span><span data-lang="tr">çok az</span></td></tr>
+<tr class="sc-over"><td><span data-lang="en">Night, motorway</span><span data-lang="tr">Gece, otoyol</span></td><td aria-hidden="true"><div class="sc-track"><i class="sc-dot" style="left:32.2%"></i></div></td><td><span data-lang="en">32%</span><span data-lang="tr">%32</span></td><td><span data-lang="en">no time given</span><span data-lang="tr">süre vermedi</span></td></tr>
+<tr class="sc-over"><td><span data-lang="en">Night, city</span><span data-lang="tr">Gece, şehir</span></td><td aria-hidden="true"><div class="sc-track"><i class="sc-link" style="left:6.5%;width:13.9%"></i><i class="sc-ring" style="left:6.5%"></i><i class="sc-dot" style="left:20.4%"></i></div></td><td><span data-lang="en">20%</span><span data-lang="tr">%20</span></td><td><span data-lang="en">7%</span><span data-lang="tr">%7</span></td></tr>
+</tbody>
+</table>
+<figcaption class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+<span data-lang="en">Share of the times that were within a fifth of what then happened. The hollow marks are version one, which gave too few times to count in half of the clips. In the dark city four of every five times are still wrong.</span>
+<span data-lang="tr">Sonradan gerçekleşenin beşte biri içinde kalan sürelerin oranı. İçi boş işaretler ilk sürüm, altı klibin yarısında sayılacak kadar bile süre vermemişti. Karanlık şehirde beş sürenin dördü hâlâ yanlış.</span>
+</figcaption>
+</figure>
+</section>
+
+<!-- ============================ V1 ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The first version was wrong</span><span data-lang="tr">İlk sürüm yanılıyordu</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">Version one gave metres and seconds with nothing to compare them to, and this page repeated its reasoning. These are the claims that did not survive the laser.</span>
+<span data-lang="tr">İlk sürüm metreleri ve saniyeleri hiçbir şeyle karşılaştırmadan veriyordu, bu sayfa da onun gerekçelerini tekrarlıyordu. Lazerin karşısında ayakta kalmayan iddialar bunlar.</span>
+</p>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="sc-v1 w-full font-body-md text-body-md">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">version one said</span><span data-lang="tr">ilk sürüm ne diyordu</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">measured</span><span data-lang="tr">ölçünce</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">why</span><span data-lang="tr">neden</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant align-top">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">The time to collision is right even if the metres are not</span><span data-lang="tr">Metreler yanlış olsa da süre doğru çıkar</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">Its median time was 28% too short</span><span data-lang="tr">Verdiği sürelerin medyanı %28 kısaydı</span></td>
+<td class="p-space-md"><span data-lang="en">Distance over speed cancels the scale only if both start at the camera. It measured from a line on the road, about six metres ahead.</span><span data-lang="tr">Mesafe bölü hız, ölçeği ancak ikisi de kameradan başlarsa götürür. O ise altı metre kadar ilerideki bir çizgiden ölçüyordu.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">Distances on the map are off by one constant factor</span><span data-lang="tr">Haritadaki mesafeler tek bir katsayı kadar şaşar</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">1.4 times too short on one camera, 3.2 times too long on the other</span><span data-lang="tr">Bir kamerada 1,4 kat kısa, ötekinde 3,2 kat uzun</span></td>
+<td class="p-space-md"><span data-lang="en">The length of the calibration patch was assumed.</span><span data-lang="tr">Kalibrasyonda kullanılan yol parçasının boyu varsayılmıştı.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">No times in rain, that is outside the scope</span><span data-lang="tr">Yağmurda süre yok, kapsam dışı</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">45% to 48% of the times are within a fifth</span><span data-lang="tr">Sürelerin %45 ila %48'i beşte bir içinde</span></td>
+<td class="p-space-md"><span data-lang="en">The weather was not the cause. The row where the wheels meet the road jittered.</span><span data-lang="tr">Sebep hava değildi. Tekerin yere değdiği satır titriyordu.</span></td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">The live demo shows the map for the example clip</span><span data-lang="tr">Canlı demo örnek klipte haritayı gösteriyor</span></td>
+<td class="p-space-md text-on-surface"><span data-lang="en">It never did</span><span data-lang="tr">Hiç göstermedi</span></td>
+<td class="p-space-md"><span data-lang="en">The web app copies the example to a new path, and the code compared paths. It compares the content now.</span><span data-lang="tr">Web uygulaması örneği yeni bir yola kopyalıyor, kod ise yolları karşılaştırıyordu. Artık içeriği karşılaştırıyor.</span></td>
+</tr>
+</tbody>
+</table>
 </div>
-
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
-<figure class="group rounded-xl overflow-hidden bg-surface-container-low/50 flex flex-col reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<a class="block bg-black" href="/assets/img/otonomarac-segmentation.jpg" rel="noreferrer" target="_blank">
-<img alt="Drivable area and lane paint drawn back onto a Maltepe street scene" class="w-full h-auto group-hover:opacity-90 transition-opacity" loading="lazy" src="/assets/img/otonomarac-segmentation.jpg"/>
-</a>
-<figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.06);">
-<span class="font-label-code-sm text-label-code-sm text-primary uppercase tracking-widest block mb-space-2xs">Drivable area + lane paint</span>
-<span data-lang="en">The segmentation layer drawn back onto the camera frame. Green is drivable surface, blue is the region the network rejects, and the magenta line is the bonnet edge the projection has to stay above.</span>
-<span data-lang="tr">Segmentasyon katmanı kamera karesine geri çizilmiş hâlde. Yeşil sürülebilir yüzey, mavi ağın reddettiği bölge, macenta çizgi de izdüşümün üstünde kalması gereken kaput kenarı.</span>
-</figcaption>
-</figure>
-
-<figure class="group rounded-xl overflow-hidden bg-surface-container-low/50 flex flex-col reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<a class="block bg-black" href="/assets/img/otonomarac-bev-calibration.jpg" rel="noreferrer" target="_blank">
-<img alt="Homography calibration quadrilateral on the road, with the warped bird's-eye result beside it" class="w-full h-auto group-hover:opacity-90 transition-opacity" loading="lazy" src="/assets/img/otonomarac-bev-calibration.jpg"/>
-</a>
-<figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.06);">
-<span class="font-label-code-sm text-label-code-sm text-primary uppercase tracking-widest block mb-space-2xs">Bird's-eye calibration</span>
-<span data-lang="en">The yellow quadrilateral marks four ground-plane points; the panel on the right is what the homography turns them into. Map distances are measured from the calibration reference row, not from the car's nose.</span>
-<span data-lang="tr">Sarı dörtgen zemin düzleminde dört noktayı işaretliyor; sağdaki panel homografinin bunları neye çevirdiği. Harita mesafeleri aracın burnundan değil, kalibrasyon referans satırından ölçülüyor.</span>
-</figcaption>
-</figure>
-
-<figure class="group rounded-xl overflow-hidden bg-surface-container-low/50 flex flex-col reveal lg:col-span-2" style="border: 1px solid rgba(255,255,255,0.08);">
-<a class="block bg-black" href="/assets/img/otonomarac-bonnet.jpg" rel="noreferrer" target="_blank">
-<img alt="A sweep of candidate calibration reference rows drawn across the bottom of the frame" class="w-full h-auto group-hover:opacity-90 transition-opacity" loading="lazy" src="/assets/img/otonomarac-bonnet.jpg"/>
-</a>
-<figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.06);">
-<span class="font-label-code-sm text-label-code-sm text-primary uppercase tracking-widest block mb-space-2xs">The bonnet artefact</span>
-<span data-lang="en">Candidate reference rows swept across the bottom of the frame. The car's own bonnet fills the lower band of every frame, so a row chosen too low projects the bodywork into the map as if it were road.</span>
-<span data-lang="tr">Karenin altında taranan aday referans satırları. Aracın kendi kaputu her karenin alt bandını dolduruyor; fazla aşağıdan seçilen bir satır, kaportayı yolmuş gibi haritaya yansıtıyor.</span>
-</figcaption>
-</figure>
-
-<figure class="group rounded-xl overflow-hidden bg-surface-container-low/50 flex flex-col reveal lg:col-span-2" style="border: 1px solid rgba(255,255,255,0.08);">
-<a class="block bg-black" href="/assets/img/otonomarac-night.jpg" rel="noreferrer" target="_blank">
-<img alt="Four night-time dashcam frames at 200, 600, 1000 and 1400 seconds" class="w-full h-auto group-hover:opacity-90 transition-opacity" loading="lazy" src="/assets/img/otonomarac-night.jpg"/>
-</a>
-<figcaption class="p-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed" style="border-top: 1px solid rgba(255,255,255,0.06);">
-<span class="font-label-code-sm text-label-code-sm text-primary uppercase tracking-widest block mb-space-2xs">Where it degrades</span>
-<span data-lang="en">Night footage sampled at four timestamps. Rain on the glass, headlight bloom and low contrast are where the pipeline loses objects — the failure analysis reports by how much rather than leaving these frames out.</span>
-<span data-lang="tr">Dört zaman damgasından örneklenmiş gece kaydı. Camdaki yağmur, far parlaması ve düşük kontrast pipeline'ın nesne kaybettiği yerler — hata analizi bu kareleri dışarıda bırakmak yerine ne kadar kaybettiğini raporluyor.</span>
-</figcaption>
-</figure>
 </div>
+</section>
+
+<!-- ============================ LIMITS ============================ -->
+<section class="flex flex-col gap-space-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What this does not do</span><span data-lang="tr">Yapamadıkları</span>
+</h2>
+<ul class="flex flex-col gap-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed list-disc pl-5 max-w-3xl">
+<li><span data-lang="en">Stay quiet in dense traffic. In one minute of city driving 26 cars dropped below four seconds, most of them queues we were rolling up to.</span><span data-lang="tr">Yoğun trafikte susmak. Bir dakikalık şehir sürüşünde 26 araç dört saniyenin altına indi, çoğu yanaştığımız kuyruktu.</span></li>
+<li><span data-lang="en">Judge pedestrians and cyclists. They go through the same code, and nobody has measured how well that works.</span><span data-lang="tr">Yaya ve bisikletliyi tartmak. Aynı koddan geçiyorlar ama ne kadar tuttuğu ölçülmedi.</span></li>
+<li><span data-lang="en">Keep up with the video on every profile. A laptop CPU needs about 0.2 seconds per frame with the full profile and 0.07 with the light one.</span><span data-lang="tr">Her ayarda videoya yetişmek. Dizüstü işlemcisinde bir kare tam ayarla yaklaşık 0,2, hafif ayarla 0,07 saniye sürüyor.</span></li>
+<li><span data-lang="en">Work on steep roads. The road ahead is taken to be flat.</span><span data-lang="tr">Dik yokuşta çalışmak. Öndeki yol düz kabul ediliyor.</span></li>
+</ul>
 </section>
 
 <!-- ============================ DOCS ============================ -->
@@ -507,6 +436,18 @@ ttc = distance / closing</code></pre>
 <span data-lang="en">Read further</span><span data-lang="tr">Devamını oku</span>
 </h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/otonomarac#readme" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+<span data-lang="en">README</span><span data-lang="tr">README</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">
+<span data-lang="en">Every number with its uncertainty, the calibration and how to run it.</span>
+<span data-lang="tr">Bütün sayılar belirsizlikleriyle, kalibrasyon ve kurulum.</span>
+</span>
+</a>
 <a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/otonomarac/blob/main/docs/hata-analizi.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <div class="flex items-center justify-between gap-space-sm">
 <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
@@ -515,8 +456,8 @@ ttc = distance / closing</code></pre>
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">Where the pipeline breaks and by how much, measured on rain, fog and night footage.</span>
-<span data-lang="tr">Pipeline'ın nerede ve ne kadar kırıldığı; yağmur, sis ve gece kaydında ölçülmüş.</span>
+<span data-lang="en">Where the pipeline breaks and by how much, clip by clip.</span>
+<span data-lang="tr">Sistem nerede, ne kadar kırılıyor, klip klip.</span>
 </span>
 </a>
 <a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/otonomarac/blob/main/docs/proje-gunlugu.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
@@ -527,18 +468,8 @@ ttc = distance / closing</code></pre>
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">Week by week: what was planned, what the measurements said, and what changed because of them.</span>
-<span data-lang="tr">Hafta hafta: ne planlandı, ölçüm ne dedi ve bu yüzden ne değişti.</span>
-</span>
-</a>
-<a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/otonomarac#readme" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
-<div class="flex items-center justify-between gap-space-sm">
-<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">README</span>
-<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">Architecture, install steps and the calibration procedure. Also available in Turkish.</span>
-<span data-lang="tr">Mimari, kurulum adımları ve kalibrasyon yordamı. Türkçesi de var.</span>
+<span data-lang="en">What was planned, what the measurements said and what changed because of them.</span>
+<span data-lang="tr">Ne planlandı, ölçüm ne dedi, bu yüzden ne değişti.</span>
 </span>
 </a>
 </div>

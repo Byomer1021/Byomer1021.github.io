@@ -238,8 +238,8 @@
 <a class="font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors shrink-0" href="https://github.com/Byomer1021/otonomarac" rel="noreferrer" target="_blank">REPO ↗</a>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Monocular driving perception and bird's-eye-view mapping. Detection, tracking, monocular depth, drivable-area segmentation, ground-plane projection and time-to-collision, built over eight weeks and deployed as a public Gradio demo.</span>
-<span data-lang="tr">Tek kameradan sürüş algısı ve kuşbakışı haritalama. Tespit, takip, mono derinlik, sürülebilir alan segmentasyonu, zemin düzlemi izdüşümü ve çarpışmaya kalan süre; sekiz haftada geliştirildi ve herkese açık Gradio demosu olarak yayına alındı.</span>
+<span data-lang="en">Driving perception from one dashcam: detection, tracking, the distance to each vehicle, the seconds left before a collision and a bird's-eye map of the road. Checked against KITTI's laser scanner on ten unseen drives with 348 cars. The median distance error is 6.8%, and 69% of the collision times are within a fifth of the truth. Public Gradio demo, CPU only.</span>
+<span data-lang="tr">Tek bir dashcam'den sürüş algısı: tespit, takip, her aracın mesafesi, çarpışmaya kalan süre ve yolun kuşbakışı haritası. Görülmemiş on sürüşteki 348 araçta KITTI'nin lazeriyle karşılaştırıldı. Mesafede medyan hata %6,8, sürelerin %69'u gerçeğin beşte biri içinde. CPU'da çalışan herkese açık Gradio demosu var.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-outline mt-auto pt-space-2xs">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Python</span>
@@ -255,8 +255,8 @@
 <a class="font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors shrink-0" href="https://github.com/Byomer1021/trafikisaret" rel="noreferrer" target="_blank">REPO ↗</a>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A Turkish traffic-sign dataset labelled from scratch on my own dashcam footage — 717 boxes over 787 frames from day, rain and night recordings — and a two-stage detector plus classifier trained on it.</span>
-<span data-lang="tr">Kendi dashcam kayıtlarımdan sıfırdan etiketlenmiş bir Türk trafik işareti veri seti — gündüz, yağmur ve gece kayıtlarından 787 karede 717 kutu — ve üzerinde eğitilmiş iki aşamalı dedektör ve sınıflandırıcı.</span>
+<span data-lang="en">1018 Turkish traffic signs in dashcam frames by day, in rain and at night, and a detector plus classifier trained on them. On signs it has not seen it finds them with an AP50 of 0.916 and names 91% right.</span>
+<span data-lang="tr">Araç kamerası karelerinde gündüz, yağmur ve gecede 1018 Türk trafik levhası ve onlarla eğitilmiş bir dedektör ile sınıflandırıcı. Görmediği levhaları 0,916 AP50 ile buluyor, %91 kadarının adını doğru koyuyor.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-outline mt-auto pt-space-2xs">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Python</span>
@@ -287,8 +287,8 @@
 <a class="font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors shrink-0" href="https://github.com/Byomer1021/plakatanima" rel="noreferrer" target="_blank">REPO ↗</a>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Turkish licence plate recognition, measured end to end: 18 of 34 plates read fully automatically on a held-out test set, a generator calibrated against 272 hand-labelled plates, a constrained decoder in C++, and TensorRT FP16 at 24.7× on a T4.</span>
-<span data-lang="tr">Uçtan uca ölçülmüş Türk plakası tanıma: ayrılmış test kümesinde 34 plakanın 18'i tam otomatik okunuyor; 272 etiketli plakaya göre kalibre edilmiş üreteç, C++'ta kısıtlı çözümleyici ve T4'te 24,7× TensorRT FP16.</span>
+<span data-lang="en">Turkish licence plate recognition, measured end to end. 155 of 272 plates are read with no help, each by models that had not seen it. Synthetic training plates, a decoder in C++ that knows the plate format, and TensorRT FP16 at 24.7× on a T4.</span>
+<span data-lang="tr">Uçtan uca ölçülmüş Türk plakası tanıma. 272 plakanın 155 tanesi yardımsız okunuyor, her biri onu görmemiş modellerle. Sentetik eğitim plakaları, plaka biçimini bilen bir C++ çözümleyicisi ve T4'te 24,7× TensorRT FP16.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-outline mt-auto pt-space-2xs">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Python</span>
@@ -305,8 +305,8 @@
 <a class="font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors shrink-0" href="https://github.com/Byomer1021/payflow" rel="noreferrer" target="_blank">REPO ↗</a>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A domain-specific programming language for subscription billing: hand-written lexer, recursive-descent parser, type checker and interpreter in pure Python, 50 tests and no dependencies. Money carries its currency in the type, and the language runs live in the browser via Pyodide.</span>
-<span data-lang="tr">Abonelik faturalandırması için alana özgü bir programlama dili: elle yazılmış lexer, özyinelemeli inişli ayrıştırıcı, tip denetleyicisi ve yorumlayıcı; saf Python, 50 test, sıfır bağımlılık. Para birimi tipin içinde taşınıyor ve dil Pyodide ile tarayıcıda canlı çalışıyor.</span>
+<span data-lang="en">A domain-specific programming language for subscription billing: hand-written lexer, recursive-descent parser, type checker and interpreter in pure Python, 106 tests and no dependencies. The checker works out the currency of every amount by unification. On 20,000 random programs, none that it accepted went wrong while running. Runs live in the browser via Pyodide.</span>
+<span data-lang="tr">Abonelik faturalandırması için alana özgü bir programlama dili: elle yazılmış lexer, özyinelemeli inişli ayrıştırıcı, tip denetleyicisi ve yorumlayıcı. Saf Python, 106 test, sıfır bağımlılık. Denetleyici her tutarın para birimini birleştirme (unification) ile çıkarıyor. 20.000 rastgele programda, kabul ettiklerinin hiçbiri çalışırken yanlış gitmedi. Pyodide ile tarayıcıda canlı çalışıyor.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-outline mt-auto pt-space-2xs">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Python</span>
@@ -356,8 +356,8 @@
 <a class="font-label-code-sm text-label-code-sm text-primary hover:text-white transition-colors shrink-0" href="https://github.com/Byomer1021/ada-llm-gnn" rel="noreferrer" target="_blank">REPO ↗</a>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Wheelchair accessibility of IFC buildings under the 2010 ADA Standards. A large LLM generates labelled buildings that code writes to IFC and a rule engine verifies; a LoRA-tuned Qwen2.5-7B takes over the generation (81% valid against 4% untuned, 2,013 buildings). Three GNN agents, one on a transit graph, check doors, rooms and the route; on 336 unseen buildings the verdict reaches macro F1 0.938.</span>
-<span data-lang="tr">2010 ADA Standartları'na göre IFC binalarda tekerlekli sandalye erişilebilirliği. Büyük bir LLM etiketli binalar üretiyor; bunları kod IFC'ye yazıyor, bir kural motoru doğruluyor. Üretimi LoRA ile eğitilmiş Qwen2.5-7B devralıyor (eğitilmemişte %4'e karşı %81 geçerli, 2.013 bina). Biri transit graph üzerinde olan üç GNN ajanı kapıları, odaları ve rotayı denetliyor; görülmemiş 336 binada karar macro F1 0.938.</span>
+<span data-lang="en">Wheelchair accessibility of IFC buildings under the 2010 ADA Standards. A large LLM generates labelled buildings that code writes to IFC and a rule engine verifies. A LoRA-tuned Qwen2.5-7B takes over the generation (81% valid against 4% untuned, 2,013 buildings). Three GNN agents check doors, rooms and the route. Trained on at most 8 rooms, version two is right on 398 of 400 unseen buildings with 20.</span>
+<span data-lang="tr">2010 ADA Standartları'na göre IFC binalarda tekerlekli sandalye erişilebilirliği. Büyük bir LLM etiketli binalar üretiyor, bunları kod IFC'ye yazıyor, bir kural motoru doğruluyor. Üretimi LoRA ile eğitilmiş Qwen2.5-7B devralıyor (eğitilmemişte %4'e karşı %81 geçerli, 2.013 bina). Üç GNN ajanı kapıları, odaları ve rotayı denetliyor. En çok 8 odayla eğitilen ikinci sürüm, 20 odalı 400 yeni binanın 398'inde doğru karar veriyor.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-outline mt-auto pt-space-2xs">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Python</span>

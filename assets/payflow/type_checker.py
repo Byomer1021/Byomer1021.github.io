@@ -1,49 +1,54 @@
 """
-PayFlow type checker (D2 Part 2).
+PayFlow type checker.
 
-Enforces the rules declared in D1 §4.5 / §4.7:
+What it promises
+----------------
+A program it accepts either finishes or stops with one of the faults listed in
+`interpreter.FAULTS`.  It never stops because two values do not fit together.
+tests/test_soundness.py holds the checker to that with random programs, and
+tests/test_operators.py with every operator on every pair of types.
 
-  - Strong typing: every type error is caught before execution.
-  - The only implicit coercion is widening of `int` to `float` in mixed
-    arithmetic.  No coercion for `money`, `percent`, `duration`, `string`.
-  - Currency tags are part of `money`'s type identity: `USD` ≠ `EUR`.
-  - Records use name equivalence: two record types are equivalent iff
-    they share the declared name, regardless of structural similarity.
+Currencies
+----------
+In the source, `money` in a signature does not say which currency it is.  The
+version of this file handed in for the course read it as "any currency", so
+`a + b` on two parameters was accepted and adding dollars to euros stopped the
+program while it ran.
 
-The checker is a hand-written tree walker (the textbook "visitor"
-pattern dispatched on AST node class).  Type errors raise PayflowTypeError
-— named with the `Payflow` prefix to avoid shadowing Python's built-in
-TypeError — and every error carries a source line number.
+Here every `money` in a signature stands for a currency that is not known yet
+(`Cur`).  Checking the body of the function finds out which of them have to be
+the same and which have to be a certain currency:
 
-The module is self-contained; it consumes the AST defined in
-`ast_nodes.py` and produces no output on success.
+    fn add(a: money, b: money) -> money { return a + b; }
+        a, b and the result are in one currency, whichever that is
+    fn fee(p: money) -> money { return p + 1.00 USD; }
+        p and the result are in dollars
 
-Public entry points:
-  - check(program)           run the type checker on a Program node;
-                             raises PayflowTypeError on the first error.
-  - PayflowTypeError         the exception type, with `.line` attribute.
+Every call is then held to that.  A function may call functions declared later
+or itself, so the bodies are checked in rounds until no signature changes.
+Each round can only tie more currencies together and there are finitely many,
+so this ends.
 
-Internal type language (see "Types" section below):
-  - IntT, FloatT, BoolT, StringT      primitive scalar types
-  - MoneyT(currency)                  currency-tagged money type
-  - PercentT                          percent
-  - DurationT                         duration (unit not in the type)
-  - RecordT(name)                     named record type
-  - VoidT                             internal sentinel for statements
-  - ErrorT                            sentinel used after error recovery
+Entry points
+------------
+  check(program)        raises PayflowTypeError if anything is wrong.  The
+                        exception is the first error, `.errors` holds them all.
+  signatures(program)   the function headers with the currencies filled in.
 """
 
 from dataclasses import dataclass
+from decimal import Decimal
+from difflib import get_close_matches
 from typing import Dict, List, Optional, Tuple
 
 from ast_nodes import (
-    Program, RecordDecl, Field, PlanDecl, PlanField,
-    PaywallDecl, WhenClause, FnDecl, Param, Block, TypeRef,
+    Node, Program, RecordDecl, PlanDecl, PaywallDecl, FnDecl, Block, TypeRef,
     ReturnStmt, IfStmt, ShowStmt, ExprStmt,
     BinOp, SplitExpr, UnaryOp,
     IntLit, DecLit, MoneyLit, PercentLit, DurationLit,
-    StringLit, BoolLit, Ident, Call, FieldAccess,
+    StringLit, BoolLit, Ident, Call, FieldAccess, RecordExpr,
 )
+from money import LIMIT, MINOR_UNITS, round_money
 
 
 # ===========================================================================
@@ -51,631 +56,710 @@ from ast_nodes import (
 # ===========================================================================
 
 class PayflowTypeError(Exception):
-    """Raised on the first type error.  Always carries a line number.
-
-    Named with the `Payflow` prefix to avoid shadowing Python's builtin.
-    The message format mirrors the parser's:
-
-        Type error at line N: <reason>
-    """
+    """A type error with its line.  The exception that `check` raises is the
+    first one in the file and carries all of them in `.errors`."""
     def __init__(self, line: int, reason: str):
         super().__init__(f"Type error at line {line}: {reason}")
         self.line = line
         self.reason = reason
+        self.errors: List["PayflowTypeError"] = [self]
 
 
 # ===========================================================================
-# Types (the internal type language)
+# Currencies: known, or still to be found out
 # ===========================================================================
-#
-# A *type* in PayFlow's checker is one of the classes below.  Equality is
-# defined by `__eq__` on each class:
-#
-#   - Primitive scalar types compare equal to instances of the same class.
-#   - MoneyT(c1) == MoneyT(c2)  iff  c1 == c2 (currency tag part of identity).
-#   - RecordT(n1) == RecordT(n2)  iff  n1 == n2 (name equivalence).
-#
-# `__repr__` produces the user-facing spelling used in error messages.
+
+class Cur:
+    """One currency.  `code` is None while it is unknown.  When two of them
+    turn out to be the same, one points to the other (`up`), so `find` always
+    leads to a single representative.  `line` remembers where that happened."""
+    __slots__ = ("code", "up", "line")
+
+    def __init__(self, code: Optional[str] = None):
+        self.code = code
+        self.up: Optional["Cur"] = None
+        self.line: Optional[int] = None
+
+
+def find(c: Cur) -> Cur:
+    while c.up is not None:
+        c = c.up
+    return c
+
+
+def tie(a: Cur, b: Cur, line: int) -> bool:
+    """Make `a` and `b` the same currency.  False if they already are two
+    different ones."""
+    a, b = find(a), find(b)
+    if a is b:
+        return True
+    if a.code and b.code:
+        return a.code == b.code
+    if a.code:
+        a, b = b, a
+    a.up = b
+    if b.line is None:
+        b.line = line
+    return True
+
+
+# ===========================================================================
+# Types
+# ===========================================================================
 
 class Type:
-    """Base class for PayFlow internal types."""
-    def __repr__(self) -> str:    # pragma: no cover - subclasses override
-        return type(self).__name__
+    name = "?"
 
-    def __eq__(self, other) -> bool:
-        return type(self) is type(other)
-
-    def __hash__(self) -> int:
-        return hash(type(self))
+    def __repr__(self) -> str:
+        return self.name
 
 
-class IntT(Type):
-    def __repr__(self) -> str: return "int"
-
-
-class FloatT(Type):
-    def __repr__(self) -> str: return "float"
-
-
-class BoolT(Type):
-    def __repr__(self) -> str: return "bool"
-
-
-class StringT(Type):
-    def __repr__(self) -> str: return "string"
-
-
-@dataclass(eq=True, frozen=True)
-class MoneyT(Type):
-    """money carrying a currency tag.  Two MoneyT are equivalent iff their
-    currency tags are equal — `USD` ≠ `EUR` even though both are money."""
-    currency: str
-    def __repr__(self) -> str: return f"money({self.currency})"
-
-
-class PercentT(Type):
-    def __repr__(self) -> str: return "percent"
-
-
-class DurationT(Type):
-    # Note: the unit (day/week/month/year) is a value-level property, not a
-    # type-level one — `7 days + 1 month` is well-typed by §4.5.  Each
-    # DurationT is interchangeable with every other DurationT.
-    def __repr__(self) -> str: return "duration"
-
-
-@dataclass(eq=True, frozen=True)
-class RecordT(Type):
-    """Named record type.  Name equivalence: two RecordT are equal iff
-    their `name` fields are equal — see D1 §4.5 rationale."""
-    name: str
-    def __repr__(self) -> str: return self.name
-
-
-class VoidT(Type):
-    """Internal: type of a statement or a `show` clause.  Not user-visible."""
-    def __repr__(self) -> str: return "<void>"
+class IntT(Type):      name = "int"
+class FloatT(Type):    name = "float"
+class BoolT(Type):     name = "bool"
+class StringT(Type):   name = "string"
+class PercentT(Type):  name = "percent"
+class DurationT(Type): name = "duration"
 
 
 class ErrorT(Type):
-    """Internal sentinel used in places where an error has already been
-    raised and we want to keep walking the tree.  Currently unused — the
-    checker stops on the first error — but reserved for future use."""
-    def __repr__(self) -> str: return "<error>"
+    """The type of something that has already been reported.  It fits
+    everywhere, so one mistake does not cause a second message."""
+    name = "<error>"
 
 
-# ---------------------------------------------------------------------------
-# Helpers over the type language
-# ---------------------------------------------------------------------------
+@dataclass(eq=False, repr=False)
+class MoneyT(Type):
+    cur: Cur
 
-NUMERIC_PRIMITIVES = (IntT, FloatT)
-
-
-def is_numeric(t: Type) -> bool:
-    """True for int and float only.  money, percent, and duration are NOT
-    numeric for the purposes of mixed-mode arithmetic — D1 §4.5."""
-    return isinstance(t, NUMERIC_PRIMITIVES)
+    def __repr__(self) -> str:
+        code = find(self.cur).code
+        return f"money({code})" if code else "money"
 
 
-def numeric_result(a: Type, b: Type) -> Optional[Type]:
-    """Result type of an int/float arithmetic op under our coercion rule:
-    int + int → int; otherwise float (mixed mode widens int → float).
-    Returns None if either operand is not numeric."""
-    if not (is_numeric(a) and is_numeric(b)):
-        return None
-    if isinstance(a, FloatT) or isinstance(b, FloatT):
-        return FloatT()
-    return IntT()
+@dataclass(eq=False, repr=False)
+class RecordT(Type):
+    """Records are told apart by name, never by their fields.  `curs` holds one
+    currency for every amount inside the record, in the order of the fields."""
+    record: str
+    curs: Tuple[Cur, ...] = ()
+
+    def __repr__(self) -> str:
+        return self.record
+
+
+PRIMITIVES = {t.name: t() for t in
+              (IntT, FloatT, BoolT, StringT, PercentT, DurationT)}
+
+# What a plan may say about itself.  Anything else is a typing mistake, since
+# nothing in the language could ever read it.
+PLAN_FIELDS = ("price", "period", "trial", "tier")
+
+
+def currencies(t: Type) -> Tuple[Cur, ...]:
+    if isinstance(t, MoneyT):
+        return (t.cur,)
+    if isinstance(t, RecordT):
+        return t.curs
+    return ()
+
+
+def renamed(t: Type, names: Dict[Cur, Cur]) -> Type:
+    """The same type with its own set of unknown currencies.  Used at every
+    call, so that `half(2.00 USD)` and `half(2.00 EUR)` do not meet.  `names`
+    maps old to new and is shared by all types of one signature."""
+    def new(c: Cur) -> Cur:
+        c = find(c)
+        if c.code:
+            return Cur(c.code)
+        return names.setdefault(c, Cur())
+    if isinstance(t, MoneyT):
+        return MoneyT(new(t.cur))
+    if isinstance(t, RecordT):
+        return RecordT(t.record, tuple(new(c) for c in t.curs))
+    return t
+
+
+def is_number(t: Type) -> bool:
+    return isinstance(t, (IntT, FloatT))
 
 
 # ===========================================================================
-# Type checker
+# What is known about the declarations
 # ===========================================================================
-
-# Map from PayFlow source-level primitive type names to internal Type
-# instances.  Used when resolving TypeRef nodes from the parser.
-_PRIMITIVE_BY_NAME = {
-    "int":      IntT(),
-    "float":    FloatT(),
-    "bool":     BoolT(),
-    "string":   StringT(),
-    "percent":  PercentT(),
-    "duration": DurationT(),
-}
-
 
 @dataclass
 class FnSig:
-    """Resolved signature of a user function."""
     params: List[Tuple[str, Type]]
-    ret:    Type
-    line:   int
+    ret: Type
+    decl: FnDecl
+
+
+@dataclass
+class RecordInfo:
+    fields: Dict[str, Type]
+    curs: Tuple[Cur, ...]
 
 
 class Scope:
-    """Lexical scope: name → resolved type.  Chains via `parent`."""
-    def __init__(self, parent: Optional["Scope"] = None):
+    """Names to types, looked up from the inside out."""
+    def __init__(self, parent: Optional["Scope"] = None, **names: Type):
         self.parent = parent
-        self.bindings: Dict[str, Type] = {}
-
-    def define(self, name: str, t: Type) -> None:
-        # Shadowing within a single scope is forbidden; shadowing across
-        # nested scopes is allowed and follows the usual lexical rules.
-        if name in self.bindings:
-            raise PayflowTypeError(
-                0, f"`{name}` declared twice in the same scope"
-            )
-        self.bindings[name] = t
+        self.names: Dict[str, Type] = dict(names)
 
     def lookup(self, name: str) -> Optional[Type]:
-        if name in self.bindings:
-            return self.bindings[name]
-        if self.parent is not None:
-            return self.parent.lookup(name)
-        return None
+        if name in self.names:
+            return self.names[name]
+        return self.parent.lookup(name) if self.parent else None
 
+
+# ===========================================================================
+# The checker
+# ===========================================================================
 
 class TypeChecker:
-    """Walks the AST and enforces D1 §4.5 / §4.7."""
-
-    # -- entry point ---------------------------------------------------------
 
     def check(self, program: Program) -> None:
-        # Two passes over the top level:
-        #   1) collect record / plan / function declarations into tables
-        #      so forward references work (D1 §4.6 commits to this).
-        #   2) walk function bodies and paywall bodies with full info.
+        self.errors: List[PayflowTypeError] = []
+        self.decls: Dict[str, Node] = {}
+        self.records: Dict[str, RecordInfo] = {}
+        self.plans: Dict[str, Dict[str, Type]] = {}
+        self.fns: Dict[str, FnSig] = {}
+        # id of an expression -> its type, for the soundness test
+        self.types: Dict[int, Type] = {}
 
-        self.records:  Dict[str, Dict[str, Type]] = {}  # name -> field types
-        self.plans:    Dict[str, str] = {}              # name -> source line
-        self.fns:      Dict[str, FnSig] = {}
-
-        # Pass 1a: record declarations resolve types eagerly so later
-        # record-typed fields work in pass 1b.  Records cannot reference
-        # records that haven't been seen yet — we keep things linear here
-        # for simplicity; if you want full forward reference among records,
-        # split this further into "register names" then "resolve fields".
-        for decl in program.decls:
+        # Names first, then headers, then bodies.  This is what lets a
+        # declaration use another one that comes later in the file.
+        paywalls = self._collect(program)
+        for name, decl in self.decls.items():
             if isinstance(decl, RecordDecl):
-                self._register_record(decl)
-
-        # Pass 1b: plan and function signatures.
-        for decl in program.decls:
+                self._record(name)
+        for name, decl in self.decls.items():
             if isinstance(decl, PlanDecl):
-                self._register_plan(decl)
+                self._plan_header(decl)
             elif isinstance(decl, FnDecl):
-                self._register_fn(decl)
+                self._fn_header(decl)
+        self._refuse_circular_plans()
 
-        # Pass 2: function and paywall bodies.
+        reported = len(self.errors)
+        while True:
+            before = self._shape()
+            del self.errors[reported:]      # the last round reports
+            for name in self.plans:
+                self._check_plan(self.decls[name])
+            for sig in self.fns.values():
+                self._check_fn(sig)
+            if self._shape() == before:
+                break
+        for decl in paywalls:
+            self._check_paywall(decl)
+
+        if self.errors:
+            self.errors.sort(key=lambda e: e.line)
+            first = self.errors[0]
+            first.errors = self.errors
+            raise first
+
+    def _error(self, line: int, reason: str) -> Type:
+        self.errors.append(PayflowTypeError(line, reason))
+        return ErrorT()
+
+    def _shape(self) -> List[object]:
+        """Which currencies are known and which are tied together, over all
+        signatures.  Two equal shapes mean that a round changed nothing."""
+        number: Dict[Cur, int] = {}
+        shape: List[object] = []
+        for sig in self.fns.values():
+            for t in [t for _, t in sig.params] + [sig.ret]:
+                for c in map(find, currencies(t)):
+                    shape.append(c.code or number.setdefault(c, len(number)))
+        for fields in self.plans.values():
+            for t in fields.values():
+                for c in map(find, currencies(t)):
+                    shape.append(c.code or number.setdefault(c, len(number)))
+        return shape
+
+    # -- declarations --------------------------------------------------------
+
+    def _collect(self, program: Program) -> List[PaywallDecl]:
+        """Records, plans, functions and paywalls share one set of names
+        (specification, section 6.1)."""
+        paywalls = []
         for decl in program.decls:
-            if isinstance(decl, FnDecl):
-                self._check_fn_body(decl)
-            elif isinstance(decl, PaywallDecl):
-                self._check_paywall(decl)
-            # RecordDecl and PlanDecl have no executable body to check.
+            first = self.decls.get(decl.name)
+            if first is not None:
+                self._error(decl.line,
+                            f"`{decl.name}` is already declared at line {first.line}")
+                continue
+            self.decls[decl.name] = decl
+            if isinstance(decl, PaywallDecl):
+                paywalls.append(decl)
+        return paywalls
 
-    # -- top-level registration ----------------------------------------------
+    def _type(self, ref: TypeRef) -> Type:
+        if ref.name == "money":
+            return MoneyT(Cur(ref.currency))
+        if ref.name in PRIMITIVES:
+            return PRIMITIVES[ref.name]
+        if isinstance(self.decls.get(ref.name), RecordDecl):
+            info = self._record(ref.name)
+            if info is None:
+                return self._error(
+                    ref.line, f"record `{ref.name}` contains itself, "
+                              f"so no value of it could ever be written")
+            return RecordT(ref.name, tuple(Cur(find(c).code) for c in info.curs))
+        return self._error(ref.line, f"unknown type `{ref.name}`")
 
-    def _register_record(self, decl: RecordDecl) -> None:
-        if decl.name in self.records:
-            raise PayflowTypeError(
-                decl.line, f"duplicate record declaration `{decl.name}`"
-            )
+    def _record(self, name: str) -> Optional[RecordInfo]:
+        """The fields of a record, worked out when first needed.  None while
+        that is still going on, which means the record contains itself."""
+        if name in self.records:
+            return self.records[name]
+        self.records[name] = None
+        fields: Dict[str, Type] = {}
+        for f in self.decls[name].fields:
+            if f.name in fields:
+                self._error(f.line, f"duplicate field `{f.name}` in record `{name}`")
+                continue
+            fields[f.name] = self._type(f.type_)
+        info = RecordInfo(fields, tuple(c for t in fields.values() for c in currencies(t)))
+        self.records[name] = info
+        return info
+
+    def _plan_header(self, decl: PlanDecl) -> None:
+        kinds = {"price": MoneyT(Cur()), "period": DurationT(),
+                 "trial": DurationT(), "tier": IntT()}
         fields: Dict[str, Type] = {}
         for f in decl.fields:
             if f.name in fields:
-                raise PayflowTypeError(
-                    f.line,
-                    f"duplicate field `{f.name}` in record `{decl.name}`",
-                )
-            fields[f.name] = self._resolve_type_ref(f.type_)
-        self.records[decl.name] = fields
+                self._error(f.line, f"plan `{decl.name}` sets `{f.name}` twice")
+            elif f.name not in kinds:
+                near = get_close_matches(f.name, PLAN_FIELDS, n=1)
+                self._error(f.line, f"a plan has no field `{f.name}`" +
+                            (f", did you mean `{near[0]}`?" if near else
+                             ", only " + ", ".join(PLAN_FIELDS)))
+            else:
+                fields[f.name] = kinds[f.name]
+        if "price" not in fields:
+            self._error(decl.line, f"plan `{decl.name}` has no `price`")
+        self.plans[decl.name] = fields
 
-    def _register_plan(self, decl: PlanDecl) -> None:
-        if decl.name in self.plans:
-            raise PayflowTypeError(
-                decl.line, f"duplicate plan declaration `{decl.name}`"
-            )
-        # Plans are values, not types.  We type-check each field-value
-        # expression here in an empty scope (plans live at the program
-        # level and may not reference function-local names).
-        scope = Scope()
-        for f in decl.fields:
-            # Field-value expressions must type-check; we do not yet
-            # constrain *which* type the field holds (no record-typed
-            # plan declaration in the current language).
-            self._check_expr(f.value, scope)
-        self.plans[decl.name] = decl.line
-
-    def _register_fn(self, decl: FnDecl) -> None:
-        if decl.name in self.fns:
-            raise PayflowTypeError(
-                decl.line, f"duplicate function declaration `{decl.name}`"
-            )
-        seen = set()
+    def _fn_header(self, decl: FnDecl) -> None:
         params: List[Tuple[str, Type]] = []
         for p in decl.params:
-            if p.name in seen:
-                raise PayflowTypeError(
-                    p.line,
-                    f"duplicate parameter `{p.name}` in function `{decl.name}`",
-                )
-            seen.add(p.name)
-            params.append((p.name, self._resolve_type_ref(p.type_)))
-        ret = self._resolve_type_ref(decl.return_type)
-        self.fns[decl.name] = FnSig(params=params, ret=ret, line=decl.line)
+            if p.name in (name for name, _ in params):
+                self._error(p.line, f"duplicate parameter `{p.name}` in "
+                                    f"function `{decl.name}`")
+            params.append((p.name, self._type(p.type_)))
+        self.fns[decl.name] = FnSig(params, self._type(decl.return_type), decl)
 
-    # -- type-reference resolution ------------------------------------------
+    def _refuse_circular_plans(self) -> None:
+        """A function may call itself, a plan may not need its own fields."""
+        uses = {}
+        for name, decl in self.decls.items():
+            if name in self.plans or name in self.fns:
+                hidden = {p.name for p in getattr(decl, "params", ())}
+                uses[name] = {n for n in _names_used(decl)
+                              if (n in self.plans or n in self.fns) and n not in hidden}
+        for name in self.plans:
+            seen, todo = set(), list(uses[name])
+            while todo:
+                n = todo.pop()
+                if n not in seen:
+                    seen.add(n)
+                    todo.extend(uses[n])
+            if name in seen:
+                self._error(self.decls[name].line,
+                            f"plan `{name}` is defined in terms of itself")
 
-    def _resolve_type_ref(self, ref: TypeRef) -> Type:
-        """Resolve a source-level type reference to an internal Type.
+    # -- bodies --------------------------------------------------------------
 
-        Tricky case: `money` as a type *annotation* has no currency tag at
-        the source level.  We treat such annotations as MoneyT with a
-        sentinel `"*"` meaning "any currency", and enforce currency
-        equivalence at call sites and assignment sites by comparing the
-        sentinel against concrete tags lazily.  See _types_compatible.
-        """
-        if ref.name == "money":
-            return MoneyT(currency="*")
-        if ref.name in _PRIMITIVE_BY_NAME:
-            return _PRIMITIVE_BY_NAME[ref.name]
-        if ref.name in self.records:
-            return RecordT(name=ref.name)
-        raise PayflowTypeError(
-            ref.line, f"unknown type `{ref.name}`"
-        )
+    def _check_plan(self, decl: PlanDecl) -> None:
+        fields = self.plans[decl.name]
+        done = set()
+        for f in decl.fields:
+            got = self._expr(f.value, Scope())
+            if f.name not in fields or f.name in done:
+                continue                    # already reported
+            done.add(f.name)
+            if self._fits(fields[f.name], got, f.line) is not True:
+                self._error(f.line, f"`{f.name}` of a plan is {fields[f.name].name}"
+                            if not isinstance(fields[f.name], MoneyT)
+                            else f"`{f.name}` of a plan is money, got {got}")
 
-    # -- type-compatibility helpers -----------------------------------------
-
-    def _types_compatible(self, expected: Type, actual: Type) -> bool:
-        """True if `actual` may be supplied where `expected` is required.
-
-        Rules:
-          - Identical types: compatible.
-          - int → float widening: an actual `int` matches an expected `float`.
-          - money currency wildcard: an expected `MoneyT("*")` (an unbound
-            `money` annotation) matches any concrete `MoneyT(c)`.
-
-        Anything else is incompatible.
-        """
-        if expected == actual:
-            return True
-        if isinstance(expected, FloatT) and isinstance(actual, IntT):
-            return True
-        if isinstance(expected, MoneyT) and isinstance(actual, MoneyT):
-            return expected.currency == "*" or expected.currency == actual.currency
-        return False
-
-    # -- function-body and paywall-body checking -----------------------------
-
-    def _check_fn_body(self, decl: FnDecl) -> None:
-        sig = self.fns[decl.name]
-        scope = Scope()
-        for name, t in sig.params:
-            scope.define(name, t)
-        self._check_block(decl.body, scope, return_type=sig.ret)
+    def _check_fn(self, sig: FnSig) -> None:
+        scope = Scope(**dict(sig.params))
+        if not self._block(sig.decl.body, scope, sig):
+            self._error(sig.decl.line, f"function `{sig.decl.name}` can reach "
+                                       f"its end without a `return`")
 
     def _check_paywall(self, decl: PaywallDecl) -> None:
-        # Implicit binding: every paywall body has `region: string` in scope.
-        # See note at top of file — flagged as a design wrinkle in §4.6.
-        scope = Scope()
-        scope.define("region", StringT())
+        # The host supplies `region`, and only a paywall can see it.
+        scope = Scope(region=StringT())
         for clause in decl.when_clauses:
-            cond_t = self._check_expr(clause.condition, scope)
-            if not isinstance(cond_t, BoolT):
-                raise PayflowTypeError(
-                    clause.line,
-                    f"`when` condition must be bool, got {cond_t}",
-                )
-            # Each clause body is checked in a fresh inner scope chained
-            # off the paywall scope, so `region` is visible inside it.
-            self._check_block(clause.body, Scope(parent=scope),
-                              return_type=None)
-        self._check_block(decl.default_block, Scope(parent=scope),
-                          return_type=None)
+            t = self._expr(clause.condition, scope)
+            if not isinstance(t, (BoolT, ErrorT)):
+                self._error(clause.line, f"`when` condition must be bool, got {t}")
+            self._block(clause.body, Scope(scope), None)
+        self._block(decl.default_block, Scope(scope), None)
 
-    # -- statement checking --------------------------------------------------
+    # -- statements ----------------------------------------------------------
 
-    def _check_block(self, block: Block, scope: Scope,
-                     return_type: Optional[Type]) -> None:
+    def _block(self, block: Block, scope: Scope, fn: Optional[FnSig]) -> bool:
+        """Check the statements.  True if every way through them ends in a
+        `return`."""
+        returns = False
         for stmt in block.stmts:
-            self._check_stmt(stmt, scope, return_type)
+            returns = self._stmt(stmt, scope, fn) or returns
+        return returns
 
-    def _check_stmt(self, stmt, scope: Scope,
-                    return_type: Optional[Type]) -> None:
+    def _stmt(self, stmt, scope: Scope, fn: Optional[FnSig]) -> bool:
         if isinstance(stmt, ReturnStmt):
-            if return_type is None:
-                raise PayflowTypeError(
-                    stmt.line,
-                    "`return` is not allowed outside a function body",
-                )
-            actual = self._check_expr(stmt.value, scope)
-            if not self._types_compatible(return_type, actual):
-                raise PayflowTypeError(
-                    stmt.line,
-                    f"function declares return type {return_type}, "
-                    f"but `return` produces {actual}",
-                )
-            return
+            got = self._expr(stmt.value, scope)
+            if fn is None:
+                self._error(stmt.line, "`return` is not allowed outside a function body")
+            else:
+                self._check_return(stmt, fn, got)
+            return True
 
         if isinstance(stmt, IfStmt):
-            cond_t = self._check_expr(stmt.condition, scope)
-            if not isinstance(cond_t, BoolT):
-                raise PayflowTypeError(
-                    stmt.line,
-                    f"`if` condition must be bool, got {cond_t}",
-                )
-            self._check_block(stmt.then_block, Scope(parent=scope), return_type)
-            if stmt.else_block is not None:
-                self._check_block(stmt.else_block, Scope(parent=scope),
-                                  return_type)
-            return
+            t = self._expr(stmt.condition, scope)
+            if not isinstance(t, (BoolT, ErrorT)):
+                self._error(stmt.line, f"`if` condition must be bool, got {t}")
+            then = self._block(stmt.then_block, Scope(scope), fn)
+            if stmt.else_block is None:
+                return False
+            return self._block(stmt.else_block, Scope(scope), fn) and then
 
         if isinstance(stmt, ShowStmt):
+            if fn is not None:
+                self._error(stmt.line, "`show` belongs in a paywall, functions are pure")
             if stmt.plan_name not in self.plans:
-                raise PayflowTypeError(
-                    stmt.line,
-                    f"unknown plan `{stmt.plan_name}` in `show` statement",
-                )
-            if stmt.at_price is not None:
-                t = self._check_expr(stmt.at_price, scope)
-                if not isinstance(t, MoneyT):
-                    raise PayflowTypeError(
-                        stmt.line,
-                        f"`show … at <expr>` requires money, got {t}",
-                    )
-            if stmt.with_trial is not None:
-                t = self._check_expr(stmt.with_trial, scope)
-                if not isinstance(t, DurationT):
-                    raise PayflowTypeError(
-                        stmt.line,
-                        f"`show … with trial <expr>` requires duration, got {t}",
-                    )
-            return
+                self._error(stmt.line, f"unknown plan `{stmt.plan_name}` in `show` statement")
+            for what, value, want in (("at <expr>", stmt.at_price, MoneyT),
+                                      ("with trial <expr>", stmt.with_trial, DurationT)):
+                if value is not None:
+                    t = self._expr(value, scope)
+                    if not isinstance(t, (want, ErrorT)):
+                        kind = "money" if want is MoneyT else "duration"
+                        self._error(stmt.line, f"`show … {what}` requires {kind}, got {t}")
+            return False
 
         if isinstance(stmt, ExprStmt):
-            self._check_expr(stmt.expr, scope)
+            self._expr(stmt.expr, scope)
+            return False
+
+        raise AssertionError(f"unknown statement {type(stmt).__name__}")
+
+    def _check_return(self, stmt: ReturnStmt, fn: FnSig, got: Type) -> None:
+        fits = self._fits(fn.ret, got, stmt.line)
+        if fits is True:
             return
+        declared = fn.decl.return_type.currency
+        if fits is False or declared:
+            want = f"money({declared})" if declared else fn.ret
+            self._error(stmt.line, f"function declares return type {want}, "
+                                   f"but `return` produces {got}")
+        else:
+            self._error(stmt.line, f"function `{fn.decl.name}` returns {fits[0]} in one "
+                                   f"place and {fits[1]} here, a result has one currency")
 
-        raise PayflowTypeError(
-            getattr(stmt, "line", 0),
-            f"internal: unknown statement node {type(stmt).__name__}",
-        )
+    # -- do these two types go together? --------------------------------------
 
-    # -- expression checking -------------------------------------------------
+    def _fits(self, want: Type, got: Type, line: int):
+        """May a `got` stand where a `want` is needed?
 
-    def _check_expr(self, expr, scope: Scope) -> Type:
-        """Return the inferred type of `expr`.  Raises on any error."""
-        # Literals
-        if isinstance(expr, IntLit):       return IntT()
-        if isinstance(expr, DecLit):       return FloatT()
-        if isinstance(expr, BoolLit):      return BoolT()
-        if isinstance(expr, StringLit):    return StringT()
-        if isinstance(expr, PercentLit):   return PercentT()
-        if isinstance(expr, MoneyLit):     return MoneyT(currency=expr.currency)
-        if isinstance(expr, DurationLit):  return DurationT()
+        True if so, and their currencies are tied together on the way.  False
+        if they are different kinds of thing.  A pair of codes if only the
+        currencies clash.  An `int` may stand for a `float`, nothing else is
+        converted."""
+        if isinstance(want, ErrorT) or isinstance(got, ErrorT):
+            return True
+        if isinstance(want, FloatT) and isinstance(got, IntT):
+            return True
+        if type(want) is not type(got):
+            return False
+        if isinstance(want, RecordT) and want.record != got.record:
+            return False
+        for a, b in zip(currencies(want), currencies(got)):
+            if not tie(a, b, line):
+                return find(a).code, find(b).code
+        return True
 
-        if isinstance(expr, Ident):
-            t = scope.lookup(expr.name)
-            if t is None:
-                raise PayflowTypeError(
-                    expr.line, f"undefined name `{expr.name}`"
-                )
+    # -- expressions ---------------------------------------------------------
+
+    def _expr(self, expr, scope: Scope) -> Type:
+        t = self._EXPR[type(expr)](self, expr, scope)
+        self.types[id(expr)] = t
+        return t
+
+    def _int(self, expr: IntLit, scope: Scope) -> Type:
+        if expr.value >= LIMIT:
+            return self._error(expr.line, "number too large, the limit is 15 digits")
+        return IntT()
+
+    def _dec(self, expr: DecLit, scope: Scope) -> Type:
+        if Decimal(expr.value) >= LIMIT:
+            return self._error(expr.line, "number too large, the limit is 15 digits")
+        return FloatT()
+
+    def _money(self, expr: MoneyLit, scope: Scope) -> Type:
+        amount = Decimal(expr.amount)
+        if amount >= LIMIT:
+            return self._error(expr.line, "number too large, the limit is 15 digits")
+        if round_money(amount, expr.currency) != amount:
+            digits = MINOR_UNITS[expr.currency]
+            return self._error(expr.line, f"{expr.amount} {expr.currency} cannot be paid, "
+                               f"{expr.currency} has {digits or 'no'} decimals")
+        return MoneyT(Cur(expr.currency))
+
+    def _percent(self, expr: PercentLit, scope: Scope) -> Type:
+        # Nothing calculates with percents, so a program can only hold the
+        # ones that are written in it.  Checking those is checking all.
+        if Decimal(expr.value) > 100:
+            return self._error(expr.line, f"{expr.value}% is outside the legal "
+                                          f"range [0%, 100%]")
+        return PercentT()
+
+    def _duration(self, expr: DurationLit, scope: Scope) -> Type:
+        if expr.amount >= LIMIT:
+            return self._error(expr.line, "number too large, the limit is 15 digits")
+        return DurationT()
+
+    def _ident(self, expr: Ident, scope: Scope) -> Type:
+        t = scope.lookup(expr.name)
+        if t is not None:
             return t
+        if expr.name in self.plans:
+            return self._error(expr.line, f"`{expr.name}` is a plan, read one of its "
+                                          f"fields as in `{expr.name}.price`")
+        return self._error(expr.line, f"undefined name `{expr.name}`")
 
-        if isinstance(expr, Call):
-            return self._check_call(expr, scope)
+    def _field(self, expr: FieldAccess, scope: Scope) -> Type:
+        target = expr.target
+        if isinstance(target, Ident) and scope.lookup(target.name) is None \
+                and target.name in self.plans:
+            fields = self.plans[target.name]
+            if expr.field_name not in fields:
+                return self._error(expr.line, f"plan `{target.name}` has no "
+                                              f"`{expr.field_name}`")
+            return fields[expr.field_name]
 
-        if isinstance(expr, UnaryOp):
-            return self._check_unary(expr, scope)
+        t = self._expr(target, scope)
+        if isinstance(t, ErrorT):
+            return t
+        if not isinstance(t, RecordT):
+            return self._error(expr.line, f"field access requires a record value, got {t}")
+        info = self.records[t.record]
+        if expr.field_name not in info.fields:
+            return self._error(expr.line, f"record `{t.record}` has no field "
+                                          f"`{expr.field_name}`")
+        return renamed(info.fields[expr.field_name], dict(zip(info.curs, t.curs)))
 
-        if isinstance(expr, BinOp):
-            return self._check_binop(expr, scope)
+    def _record_expr(self, expr: RecordExpr, scope: Scope) -> Type:
+        given = [(name, value, self._expr(value, scope)) for name, value in expr.fields]
+        if not isinstance(self.decls.get(expr.name), RecordDecl):
+            return self._error(expr.line, f"`{expr.name}` is not a record")
+        info = self.records[expr.name]
+        made = RecordT(expr.name, tuple(Cur(find(c).code) for c in info.curs))
+        own = dict(zip(info.curs, made.curs))
+        seen = set()
+        for name, value, got in given:
+            if name in seen:
+                self._error(value.line, f"field `{name}` is given twice")
+            elif name not in info.fields:
+                self._error(value.line, f"record `{expr.name}` has no field `{name}`")
+            else:
+                want = renamed(info.fields[name], own)
+                if self._fits(want, got, value.line) is not True:
+                    self._error(value.line, f"field `{name}` of record `{expr.name}` "
+                                            f"is {want}, got {got}")
+            seen.add(name)
+        missing = [f"`{n}`" for n in info.fields if n not in seen]
+        if missing:
+            self._error(expr.line, f"record `{expr.name}` needs {', '.join(missing)} too")
+        return made
 
-        if isinstance(expr, SplitExpr):
-            return self._check_split(expr, scope)
-
-        if isinstance(expr, FieldAccess):
-            return self._check_field_access(expr, scope)
-
-        raise PayflowTypeError(
-            getattr(expr, "line", 0),
-            f"internal: unknown expression node {type(expr).__name__}",
-        )
-
-    def _check_field_access(self, expr: FieldAccess, scope: Scope) -> Type:
-        target_t = self._check_expr(expr.target, scope)
-        if not isinstance(target_t, RecordT):
-            raise PayflowTypeError(
-                expr.line,
-                f"field access requires a record value, got {target_t}",
-            )
-        fields = self.records.get(target_t.name)
-        if fields is None:
-            # Defensive: a RecordT got constructed with a name not in
-            # the table.  Shouldn't happen in well-formed pipelines.
-            raise PayflowTypeError(
-                expr.line,
-                f"internal: record `{target_t.name}` has no field table",
-            )
-        if expr.field_name not in fields:
-            raise PayflowTypeError(
-                expr.line,
-                f"record `{target_t.name}` has no field `{expr.field_name}`",
-            )
-        return fields[expr.field_name]
-
-    def _check_call(self, expr: Call, scope: Scope) -> Type:
-        sig = self.fns.get(expr.callee)
+    def _call(self, expr: Call, scope: Scope) -> Type:
+        args = [self._expr(a, scope) for a in expr.args]
+        name = expr.callee
+        sig = self.fns.get(name)
         if sig is None:
-            raise PayflowTypeError(
-                expr.line, f"call to undefined function `{expr.callee}`"
-            )
-        if len(expr.args) != len(sig.params):
-            raise PayflowTypeError(
-                expr.line,
-                f"function `{expr.callee}` expects {len(sig.params)} "
-                f"argument(s), got {len(expr.args)}",
-            )
-        for i, (arg_expr, (pname, ptype)) in enumerate(
-                zip(expr.args, sig.params), start=1):
-            arg_type = self._check_expr(arg_expr, scope)
-            if not self._types_compatible(ptype, arg_type):
-                # This is where name equivalence does its job:
-                # passing a RecordT("RefundRule") where the parameter
-                # type is RecordT("Plan") fails here even though the
-                # records may be structurally identical.
-                raise PayflowTypeError(
-                    arg_expr.line if hasattr(arg_expr, "line") else expr.line,
-                    f"function `{expr.callee}` expects argument {i} "
-                    f"({pname}) of type {ptype}, got {arg_type}",
-                )
-        return sig.ret
+            if isinstance(self.decls.get(name), RecordDecl):
+                fields = ", ".join(f"{f}: …" for f in self.records[name].fields)
+                return self._error(expr.line, f"`{name}` is a record, name its fields "
+                                              f"as in `{name}({fields})`")
+            return self._error(expr.line, f"call to undefined function `{name}`")
+        if len(args) != len(sig.params):
+            self._error(expr.line, f"function `{name}` expects {len(sig.params)} "
+                                   f"argument(s), got {len(args)}")
+            return renamed(sig.ret, {})
 
-    def _check_unary(self, expr: UnaryOp, scope: Scope) -> Type:
-        t = self._check_expr(expr.operand, scope)
-        if expr.op == "-":
-            if not is_numeric(t):
-                raise PayflowTypeError(
-                    expr.line,
-                    f"unary `-` requires int or float, got {t}",
-                )
+        names: Dict[Cur, Cur] = {}
+        wanted = [renamed(t, names) for _, t in sig.params]
+        result = renamed(sig.ret, names)
+        for i, (arg, got, want) in enumerate(zip(expr.args, args, wanted)):
+            pname, declared = sig.params[i]
+            fits = self._fits(want, got, arg.line)
+            if fits is True:
+                continue
+            if fits is not False:
+                together = self._share_a_currency(sig, i, want, got)
+                if len(together) > 1:
+                    self._error(arg.line, f"function `{name}` needs "
+                                f"{' and '.join(together)} in one currency, "
+                                f"got {fits[0]} and {fits[1]}")
+                    continue
+            self._error(arg.line, f"function `{name}` expects argument {i + 1} "
+                                  f"({pname}) of type {declared}, got {got}")
+        return result
+
+    def _share_a_currency(self, sig: FnSig, i: int, want: Type, got: Type) -> List[str]:
+        """The parameters that have to be in the same currency as parameter i,
+        for a message that names them.  Empty if the function itself asks for
+        one certain currency."""
+        for own, a, b in zip(currencies(sig.params[i][1]), currencies(want), currencies(got)):
+            own, a, b = find(own), find(a), find(b)
+            if a.code and b.code and a.code != b.code:
+                if own.code:
+                    return []
+                return [f"`{n}`" for n, t in sig.params
+                        if any(find(c) is own for c in currencies(t))]
+        return []
+
+    def _unary(self, expr: UnaryOp, scope: Scope) -> Type:
+        t = self._expr(expr.operand, scope)
+        if isinstance(t, ErrorT):
             return t
-        if expr.op == "!":
-            if not isinstance(t, BoolT):
-                raise PayflowTypeError(
-                    expr.line,
-                    f"unary `!` requires bool, got {t}",
-                )
-            return BoolT()
-        raise PayflowTypeError(
-            expr.line, f"internal: unknown unary operator `{expr.op}`",
-        )
+        if expr.op == "-":
+            if not is_number(t):
+                return self._error(expr.line, f"unary `-` requires int or float, got {t}")
+            return t
+        if not isinstance(t, BoolT):
+            return self._error(expr.line, f"unary `!` requires bool, got {t}")
+        return t
 
-    def _check_binop(self, expr: BinOp, scope: Scope) -> Type:
-        op = expr.op
-        lt = self._check_expr(expr.left, scope)
-        rt = self._check_expr(expr.right, scope)
+    def _split(self, expr: SplitExpr, scope: Scope) -> Type:
+        left = self._expr(expr.left, scope)
+        right = self._expr(expr.right, scope)
+        if not isinstance(right, (PercentT, ErrorT)):
+            self._error(expr.line, f"right operand of `split` must be percent, got {right}")
+        if isinstance(left, (MoneyT, ErrorT)):
+            return left
+        return self._error(expr.line, f"left operand of `split` must be money, got {left}")
 
-        # Logical ----------------------------------------------------------
+    def _binop(self, expr: BinOp, scope: Scope) -> Type:
+        op, line = expr.op, expr.line
+        lt = self._expr(expr.left, scope)
+        rt = self._expr(expr.right, scope)
+        gives_bool = op not in ("+", "-", "*", "/")
+        if isinstance(lt, ErrorT) or isinstance(rt, ErrorT):
+            return BoolT() if gives_bool else ErrorT()
+
         if op in ("&&", "||"):
             if not (isinstance(lt, BoolT) and isinstance(rt, BoolT)):
-                raise PayflowTypeError(
-                    expr.line,
-                    f"`{op}` requires bool operands, got {lt} and {rt}",
-                )
+                self._error(line, f"`{op}` requires bool operands, got {lt} and {rt}")
             return BoolT()
 
-        # Comparison -------------------------------------------------------
-        if op in ("==", "!="):
-            # Equality across any pair of equal types.  No cross-type
-            # equality (e.g., comparing money to float is a type error).
-            if not self._types_compatible(lt, rt) \
-                    and not self._types_compatible(rt, lt):
-                raise PayflowTypeError(
-                    expr.line,
-                    f"cannot compare {lt} and {rt} for equality",
-                )
+        if gives_bool:
+            ordered = op not in ("==", "!=")
+            if ordered and not (is_number(lt) and is_number(rt)) and \
+                    not (type(lt) is type(rt) and isinstance(lt, (MoneyT, DurationT))):
+                self._error(line, f"`{op}` requires numeric, money, or duration operands, "
+                                  f"got {lt} and {rt}")
+                return BoolT()
+            fits = True if is_number(lt) and is_number(rt) else self._fits(lt, rt, line)
+            if fits is False:
+                self._error(line, f"cannot compare {lt} and {rt} for equality")
+            elif fits is not True:
+                self._error(line, f"cannot {'order' if ordered else 'compare'} money in "
+                                  f"different currencies ({fits[0]} vs {fits[1]})")
             return BoolT()
 
-        if op in ("<", "<=", ">", ">="):
-            # Ordered comparison: numeric, money (same currency), or duration.
-            if is_numeric(lt) and is_numeric(rt):
-                return BoolT()
-            if isinstance(lt, MoneyT) and isinstance(rt, MoneyT):
-                if lt.currency != rt.currency:
-                    raise PayflowTypeError(
-                        expr.line,
-                        f"cannot order money in different currencies "
-                        f"({lt.currency} vs {rt.currency})",
-                    )
-                return BoolT()
-            if isinstance(lt, DurationT) and isinstance(rt, DurationT):
-                return BoolT()
-            raise PayflowTypeError(
-                expr.line,
-                f"`{op}` requires numeric, money, or duration operands; "
-                f"got {lt} and {rt}",
-            )
+        # int and int stays int, except for `/`: 7 / 2 is 3.5 and not an int.
+        if is_number(lt) and is_number(rt):
+            both_int = isinstance(lt, IntT) and isinstance(rt, IntT)
+            return IntT() if both_int and op != "/" else FloatT()
 
-        # Arithmetic -------------------------------------------------------
-        if op in ("+", "-", "*", "/"):
-            # int/float case (the one place coercion happens)
-            num = numeric_result(lt, rt)
-            if num is not None:
-                return num
+        if isinstance(lt, MoneyT) and isinstance(rt, MoneyT) and op in ("+", "-"):
+            fits = self._fits(lt, rt, line)
+            if fits is not True:
+                return self._error(line, f"cannot {op} money in different currencies "
+                                         f"({fits[0]} vs {fits[1]})")
+            return lt
+        if isinstance(lt, MoneyT) and is_number(rt) and op in ("*", "/"):
+            return lt
+        if is_number(lt) and isinstance(rt, MoneyT) and op == "*":
+            return rt
+        if isinstance(lt, DurationT) and isinstance(rt, DurationT) and op in ("+", "-"):
+            return lt
 
-            # money ± money (additive only)
-            if op in ("+", "-") and isinstance(lt, MoneyT) and isinstance(rt, MoneyT):
-                if lt.currency != rt.currency:
-                    raise PayflowTypeError(
-                        expr.line,
-                        f"cannot {op} money in different currencies "
-                        f"({lt.currency} vs {rt.currency})",
-                    )
-                return MoneyT(currency=lt.currency)
+        if isinstance(lt, MoneyT) and is_number(rt) or is_number(lt) and isinstance(rt, MoneyT):
+            return self._error(line, f"cannot {op} {lt} and {rt}, PayFlow does not turn "
+                                     f"numbers into money")
+        if isinstance(lt, PercentT) or isinstance(rt, PercentT):
+            return self._error(line, f"`percent` does not take part in arithmetic, use "
+                                     f"`split` instead (got {lt} {op} {rt})")
+        return self._error(line, f"`{op}` is not defined on {lt} and {rt}")
 
-            # money * int|float  and  int|float * money
-            if op == "*":
-                if isinstance(lt, MoneyT) and is_numeric(rt):
-                    return MoneyT(currency=lt.currency)
-                if is_numeric(lt) and isinstance(rt, MoneyT):
-                    return MoneyT(currency=rt.currency)
+    _EXPR = {
+        IntLit: _int, DecLit: _dec, MoneyLit: _money, PercentLit: _percent,
+        DurationLit: _duration, StringLit: lambda self, e, s: StringT(),
+        BoolLit: lambda self, e, s: BoolT(), Ident: _ident, FieldAccess: _field,
+        RecordExpr: _record_expr, Call: _call, UnaryOp: _unary,
+        SplitExpr: _split, BinOp: _binop,
+    }
 
-            # money / int|float  →  money (scaling down)
-            if op == "/" and isinstance(lt, MoneyT) and is_numeric(rt):
-                return MoneyT(currency=lt.currency)
+    # -- what was found out ---------------------------------------------------
 
-            # duration + duration  →  duration (units handled at runtime)
-            if op in ("+", "-") and isinstance(lt, DurationT) and isinstance(rt, DurationT):
-                return DurationT()
+    def signature(self, name: str) -> str:
+        """The header of a function with its currencies.  The ones that are
+        still open get a letter, and the same letter means the same currency."""
+        sig = self.fns[name]
+        letters: Dict[Cur, str] = {}
 
-            # Explicitly refused, to make the message specific:
-            if isinstance(lt, MoneyT) and is_numeric(rt) and op in ("+", "-"):
-                raise PayflowTypeError(
-                    expr.line,
-                    f"cannot {op} {rt} to/from money; PayFlow does not "
-                    f"coerce numeric types to money (D1 §4.5)",
-                )
-            if isinstance(lt, PercentT) or isinstance(rt, PercentT):
-                raise PayflowTypeError(
-                    expr.line,
-                    f"`percent` does not participate in arithmetic; use "
-                    f"`split` instead (got {lt} {op} {rt})",
-                )
+        def show(t: Type) -> str:
+            own = [find(c) for c in currencies(t)]
+            text = [c.code or letters.setdefault(c, "abcdefghijklmnopqrstuvwxyz"[len(letters) % 26])
+                    for c in own]
+            if isinstance(t, RecordT):
+                return t.record + (f"({', '.join(text)})" if text else "")
+            return f"money({text[0]})" if text else repr(t)
 
-            raise PayflowTypeError(
-                expr.line,
-                f"`{op}` is not defined on {lt} and {rt}",
-            )
+        params = ", ".join(f"{n}: {show(t)}" for n, t in sig.params)
+        return f"fn {name}({params}) -> {show(sig.ret)}"
 
-        raise PayflowTypeError(
-            expr.line, f"internal: unknown binary operator `{op}`",
-        )
 
-    def _check_split(self, expr: SplitExpr, scope: Scope) -> Type:
-        lt = self._check_expr(expr.left, scope)
-        rt = self._check_expr(expr.right, scope)
-        if not isinstance(lt, MoneyT):
-            raise PayflowTypeError(
-                expr.line,
-                f"left operand of `split` must be money, got {lt}",
-            )
-        if not isinstance(rt, PercentT):
-            raise PayflowTypeError(
-                expr.line,
-                f"right operand of `split` must be percent, got {rt}",
-            )
-        # Result currency is the *left* operand's currency (D1 §4.4.2 [SPLIT]).
-        return MoneyT(currency=lt.currency)
+def _names_used(node) -> List[str]:
+    """Every name a declaration calls or reads a field of."""
+    found: List[str] = []
+    todo = [node]
+    while todo:
+        n = todo.pop()
+        if isinstance(n, Call):
+            found.append(n.callee)
+        elif isinstance(n, FieldAccess) and isinstance(n.target, Ident):
+            found.append(n.target.name)
+        for value in vars(n).values():
+            for item in value if isinstance(value, list) else (value,):
+                if isinstance(item, tuple):         # a field of a RecordExpr
+                    item = item[1]
+                if isinstance(item, Node):
+                    todo.append(item)
+    return found
 
 
 # ===========================================================================
-# Public entry point
+# Entry points
 # ===========================================================================
 
 def check(program: Program) -> None:
-    """Run the type checker on a parsed Program.  Raises PayflowTypeError
-    on the first error; returns None on success."""
+    """Raise PayflowTypeError if the program is not well typed."""
     TypeChecker().check(program)
+
+
+def signatures(program: Program) -> List[str]:
+    """The headers of all functions, with the currencies found out."""
+    checker = TypeChecker()
+    checker.check(program)
+    return [checker.signature(name) for name in checker.fns]

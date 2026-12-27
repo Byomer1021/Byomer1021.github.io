@@ -1,0 +1,38 @@
+<style>
+/* A table whose second column is a bar. The thin line over it is the 95% interval. */
+.pl-stages { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.pl-stages th { padding: 0 0 10px 14px; font-weight: 400; font-size: 12px; line-height: 16px; color: #93a3a4; text-align: right; vertical-align: bottom; }
+.pl-stages td { padding: 0 0 0 14px; height: 40px; text-align: right; white-space: nowrap; }
+.pl-stages th:first-child, .pl-stages td:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.pl-stages th:nth-child(2), .pl-stages td:nth-child(2) { width: 42%; }
+.pl-stages td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+.pl-stages td:nth-child(4) { color: #93a3a4; }
+.pl-track { position: relative; height: 14px; border-radius: 0 4px 4px 0; background: #24262d; }
+.pl-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #7b8691; }
+.pl-track b { position: absolute; top: 6px; height: 2px; background: #e5e1e7; }
+.pl-track b::before, .pl-track b::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: #e5e1e7; }
+.pl-track b::before { left: 0; }
+.pl-track b::after { right: 0; }
+.pl-final td { color: #e5e1e7; }
+.pl-final .pl-track i, .pl-corners .pl-track i { background: #338ced; }
+
+/* One cell per plate. */
+.pl-plates { font-size: 13px; line-height: 18px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.pl-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 18px; padding: 0; list-style: none; }
+.pl-legend li { display: flex; align-items: center; gap: 8px; }
+.pl-plates i { display: block; width: 14px; height: 14px; border-radius: 3px; }
+.pl-legend i { flex: none; }
+.pl-read { background: #338ced; }
+.pl-hand { background: #9fc6f3; }
+.pl-none { background: #363943; }
+.pl-recording + .pl-recording { margin-top: 16px; }
+.pl-recording p { margin: 0 0 8px; }
+.pl-recording b { margin-right: 6px; font-weight: 500; color: #e5e1e7; }
+.pl-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+
+@media (max-width: 640px) {
+  .pl-stages { font-size: 13px; }
+  .pl-stages th:nth-child(2), .pl-stages td:nth-child(2) { width: 24%; }
+  .pl-stages th, .pl-stages td { padding-left: 10px; }
+}
+</style>

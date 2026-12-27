@@ -83,12 +83,12 @@
 <span class="h-px w-16 bg-outline-variant"></span>
 </div>
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-on-surface tracking-tight max-w-3xl">
-<span data-lang="en">Twelve things I built</span>
-<span data-lang="tr">Yaptığım on iki şey</span>
+<span data-lang="en">What I built</span>
+<span data-lang="tr">Yaptıklarım</span>
 </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
-<span data-lang="en">Nine open-source projects with their code and measurements public, and three products with real users. Open any card for the full story.</span>
-<span data-lang="tr">Kodu ve ölçümleri açık dokuz proje, gerçek kullanıcısı olan üç ürün. Tam hikâye için karta gir.</span>
+<span data-lang="en">Nine open-source projects with their code and measurements public, three products with real users, and further down the ones in progress and the ones built for fun. Open any card for the full story.</span>
+<span data-lang="tr">Kodu ve ölçümleri açık dokuz proje, gerçek kullanıcısı olan üç ürün, aşağıda da geliştirdiklerim ve hobi olanlar. Tam hikâye için karta gir.</span>
 </p>
 </header>
 
@@ -111,13 +111,13 @@
 <div class="p-space-lg flex flex-col gap-space-sm flex-1">
 <h3 class="font-headline-md text-headline-md text-primary-container">otonomarac</h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">One forward-facing camera in, a live bird's-eye map of the road out. Detection, tracking, depth and collision timing, built over eight weeks.</span>
-<span data-lang="tr">Tek ileri bakan kamera girer, yolun canlı kuşbakışı haritası çıkar. Tespit, takip, derinlik ve çarpışma zamanlaması; sekiz haftada.</span>
+<span data-lang="en">One dashcam goes in. Out come the distance to each vehicle, the seconds left before a collision and a bird's-eye map. Checked against a laser on ten unseen drives, where the median distance error is 6.8%.</span>
+<span data-lang="tr">Tek bir ön kamera giriyor. Her aracın mesafesi, çarpışmaya kalan süre ve yolun kuşbakışı haritası çıkıyor. Görülmemiş on sürüşte lazerle karşılaştırıldı, mesafede medyan hata %6,8.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs mt-auto pt-space-2xs font-label-code-sm text-label-code-sm text-outline">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">YOLO</span>
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">ByteTrack</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Depth Anything V2</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">KITTI</span>
 </div>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase pt-space-2xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">İNCELE</span>
@@ -134,13 +134,13 @@
 <div class="p-space-lg flex flex-col gap-space-sm flex-1">
 <h3 class="font-headline-md text-headline-md text-secondary">trafikisaret</h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A Turkish traffic-sign dataset I labelled by hand — 717 boxes over 787 frames of day, rain and night — and the two-stage model trained on it.</span>
-<span data-lang="tr">Elle etiketlediğim bir Türk trafik işareti veri seti — gündüz, yağmur ve gecede 787 karede 717 kutu — ve üzerinde eğitilmiş iki aşamalı model.</span>
+<span data-lang="en">1018 Turkish traffic signs by day, in rain and at night, and a two-stage model trained on them. Every frame is measured by a model that has not seen its signs.</span>
+<span data-lang="tr">Gündüz, yağmur ve gecede 1018 Türk trafik levhası ve onlarla eğitilmiş iki aşamalı bir model. Her kareyi, levhalarını görmemiş bir model ölçüyor.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs mt-auto pt-space-2xs font-label-code-sm text-label-code-sm text-outline">
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">717 boxes</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">1018 signs</span>
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Two-stage</span>
-<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">14 classes</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">28 classes</span>
 </div>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase pt-space-2xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">İNCELE</span>
@@ -174,14 +174,14 @@
 
 <a class="group flex flex-col rounded-xl overflow-hidden bg-surface-container-low/50 hover:bg-surface-container-low transition-colors reveal" href="/projects/plakatanima/" style="border: 1px solid rgba(255,255,255,0.08);">
 <div class="relative aspect-[16/9] bg-[#0b0b0f] overflow-hidden">
-<img alt="Synthetic plates as the plan assumed them against what the measurements say" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" src="/assets/img/card-plakatanima.jpg"/>
-<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase" style="border: 1px solid rgba(105,246,185,0.35);">18/34 FULLY AUTOMATIC</span>
+<img alt="Plates drawn by the generator, next to one square for each of the 272 real plates, coloured if it was read" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" src="/assets/img/card-plakatanima.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase" style="border: 1px solid rgba(105,246,185,0.35);">155/272 FULLY AUTOMATIC</span>
 </div>
 <div class="p-space-lg flex flex-col gap-space-sm flex-1">
 <h3 class="font-headline-md text-headline-md text-primary-container">plakatanima</h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Turkish plate recognition, measured end to end: a generator calibrated against 272 labelled plates, a CTC recogniser, a constrained decoder in C++, and TensorRT FP16 on a rented T4.</span>
-<span data-lang="tr">Uçtan uca ölçülmüş Türk plakası tanıma: 272 etiketli plakaya göre kalibre edilmiş üreteç, CTC tanıyıcı, C++'ta kısıtlı çözümleyici ve kiralık T4'te TensorRT FP16.</span>
+<span data-lang="en">Reads Turkish plates in dashcam footage, 155 of 272 with no help and each one with models that had not seen it. It learned from synthetic plates first, and its C++ decoder knows the plate format.</span>
+<span data-lang="tr">Araç kamerası görüntüsünden Türk plakası okuyor: 272 plakanın 155 tanesini yardımsız, her birini onu görmemiş modellerle. Önce sentetik plakalardan öğrendi, C++ çözümleyicisi plaka biçimini biliyor.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs mt-auto pt-space-2xs font-label-code-sm text-label-code-sm text-outline">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">PyTorch</span>
@@ -203,8 +203,8 @@
 <div class="p-space-lg flex flex-col gap-space-sm flex-1">
 <h3 class="font-headline-md text-headline-md text-secondary">payflow</h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A programming language for subscription billing, where money carries its currency in the type — so adding dollars to euros never compiles. Lexer, parser, type checker and interpreter, all by hand.</span>
-<span data-lang="tr">Paranın birimini tipinde taşıdığı bir abonelik faturalandırma dili — dolara euro eklemek asla derlenmiyor. Lexer, ayrıştırıcı, tip denetleyicisi ve yorumlayıcı, hepsi elle yazıldı.</span>
+<span data-lang="en">A programming language for subscription billing that will not add dollars to euros, not even through a function that never names a currency. Of 8,454 accepted random programs, none went wrong while running.</span>
+<span data-lang="tr">Abonelik faturalandırması için bir programlama dili. Dolarla euroyu toplamıyor, hiç birim adı geçmeyen bir fonksiyonun içinde bile. Rastgele üretilmiş programlardan 8.454 program kabul etti, hiçbiri çalışırken yanlış gitmedi.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs mt-auto pt-space-2xs font-label-code-sm text-label-code-sm text-outline">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Recursive descent</span>
@@ -266,14 +266,14 @@
 
 <a class="group flex flex-col rounded-xl overflow-hidden bg-surface-container-low/50 hover:bg-surface-container-low transition-colors reveal" href="/projects/ada/" style="border: 1px solid rgba(255,255,255,0.08);">
 <div class="relative aspect-[16/9] bg-[#0b0b0f] overflow-hidden">
-<img alt="Two 3D building views with the doors that fail the wheelchair rules in red" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-alt-en="Two 3D building views with the doors that fail the wheelchair rules in red" data-alt-tr="Tekerlekli sandalye kurallarını bozan kapıları kırmızı olan iki 3B bina görünümü" loading="lazy" src="/assets/img/ada-card.png"/>
+<img alt="3D view of a storey with 20 rooms, the one door that fails the wheelchair rules in red" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-alt-en="3D view of a storey with 20 rooms, the one door that fails the wheelchair rules in red" data-alt-tr="20 odalı bir katın 3B görünümü, tekerlekli sandalye kurallarını bozan tek kapı kırmızı" loading="lazy" src="/assets/img/ada-card.png"/>
 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase" style="border: 1px solid rgba(0,245,255,0.35);">LLM DATA · GNN AGENTS</span>
 </div>
 <div class="p-space-lg flex flex-col gap-space-sm flex-1">
 <h3 class="font-headline-md text-headline-md text-primary">ada-llm-gnn</h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Wheelchair accessibility of IFC buildings: an LLM generates the labelled buildings, a fine-tuned 7B model takes over, and three GNN agents check them. Building verdict on unseen buildings: macro F1 0.938.</span>
-<span data-lang="tr">IFC binalarda tekerlekli sandalye erişilebilirliği: etiketli binaları bir LLM üretiyor, ince ayarlı 7B bir model devralıyor, üç GNN ajanı denetliyor. Görülmemiş binalarda bina kararı: macro F1 0.938.</span>
+<span data-lang="en">Can a wheelchair user reach every room? An LLM writes labelled IFC buildings, a fine-tuned 7B model takes over, and three GNN agents check them. Trained on at most 8 rooms, they are right on 398 of 400 unseen buildings with 20.</span>
+<span data-lang="tr">Tekerlekli sandalye kullanan biri her odaya ulaşabiliyor mu? Etiketli IFC binaları bir LLM yazıyor, ince ayarlı 7B bir model devralıyor, üç GNN ajanı denetliyor. En çok 8 odayla eğitildiler, 20 odalı 400 yeni binanın 398'inde doğru karar veriyorlar.</span>
 </p>
 <div class="flex flex-wrap gap-space-2xs mt-auto pt-space-2xs font-label-code-sm text-label-code-sm text-outline">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">PyTorch Geometric</span>

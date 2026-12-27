@@ -1,0 +1,71 @@
+<style>
+.sc-figure h4 { margin: 0; font-size: 14px; line-height: 22px; font-weight: 500; color: #e5e1e7; }
+
+/* Two histograms on one axis, the true time in the middle of the band. */
+.ot-ttc { --side: 8px; font-size: 12px; line-height: 18px; color: #93a3a4; font-variant-numeric: tabular-nums; }
+.ot-ttc > div + div { margin-top: 20px; }
+.ot-head p { margin: 0; font-size: 13px; }
+.ot-plot { height: 120px; margin: 8px var(--side) 0; border-bottom: 1px solid #3a3d47; }
+.ot-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ot-plot line { stroke: #849495; stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.ot-band { fill: #ffffff; fill-opacity: 0.05; }
+.ot-ttc > .ot-x { position: relative; height: 18px; margin: 6px var(--side) 0; }
+.ot-x > span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ot-x > span:first-child { transform: none; }
+.ot-x > span:last-child { transform: translateX(-100%); }
+.ot-label { margin: 2px var(--side) 0; text-align: center; }
+
+.ot-scores { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.ot-scores th { padding: 14px 16px; font-weight: 400; font-size: 12px; line-height: 16px; color: #93a3a4; text-align: right; vertical-align: bottom; }
+.ot-scores td { padding: 12px 16px; text-align: right; border-top: 1px solid rgba(255,255,255,0.06); }
+.ot-scores th:first-child, .ot-scores td:first-child { text-align: left; }
+.ot-scores td:nth-child(2) { color: #93a3a4; }
+.ot-scores td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+.ot-scores .ot-worse td:nth-child(3) { color: #ffb4ab; }
+
+/* Share of right times per clip: a table whose second column is the plot. */
+.sc-closure { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.sc-closure th { font-weight: 400; font-size: 12px; color: #93a3a4; vertical-align: bottom; text-align: right; padding: 0 0 6px 12px; }
+.sc-closure td { text-align: right; padding: 0 0 0 12px; height: 34px; }
+.sc-closure th:first-child, .sc-closure td:first-child { text-align: left; padding-left: 0; }
+.sc-closure th:nth-child(2), .sc-closure td:nth-child(2) { width: 58%; }
+.sc-closure td:nth-child(4) { color: #93a3a4; }
+.sc-closure td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+.sc-axis, .sc-track { position: relative; margin: 0 8px; }
+.sc-axis { height: 18px; }
+.sc-axis span { position: absolute; }
+.sc-axis > span { transform: translateX(-50%); }
+.sc-axis > span > span { position: static; }
+.sc-track { height: 34px; background: linear-gradient(#2c2e36, #2c2e36) center / 100% 1px no-repeat; }
+.sc-track i { position: absolute; top: 50%; }
+.sc-link { height: 2px; margin-top: -1px; background: #4a4e5a; }
+.sc-ring, .sc-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
+.sc-ring { background: #17171c; border: 2px solid #93a3a4; }
+.sc-dot { background: #338ced; box-shadow: 0 0 0 2px #17171c; }
+
+@media (max-width: 640px) {
+  .ot-x > span:nth-child(6) { display: none; }
+  .ot-scores { font-size: 14px; line-height: 20px; }
+  .ot-scores th, .ot-scores td { padding: 10px 8px; }
+  .ot-scores th:first-child, .ot-scores td:first-child { padding-left: 14px; }
+  .ot-scores th:last-child, .ot-scores td:last-child { padding-right: 14px; }
+  /* The plot moves under the name, over the whole width. */
+  .sc-closure, .sc-closure thead, .sc-closure tbody { display: block; }
+  .sc-closure tr { display: grid; grid-template-columns: 1fr 56px 72px; align-items: end; padding-top: 8px; }
+  .sc-closure th { font-size: 11px; line-height: 14px; }
+  .sc-closure td { height: auto; }
+  .sc-closure th:nth-child(2), .sc-closure td:nth-child(2) { grid-area: 2 / 1 / 3 / -1; width: auto; padding: 0; }
+  .sc-track { height: 22px; }
+  /* Three columns do not fit, so each row becomes a short block and says which column it is. */
+  .sc-v1, .sc-v1 tbody { display: block; }
+  .sc-v1 thead { display: none; }
+  .sc-v1 tr { display: grid; gap: 6px; padding: 16px; }
+  .sc-v1 td { padding: 0; }
+  .sc-v1 td::before { color: #93a3a4; content: "Version one: "; }
+  .sc-v1 td:nth-child(2)::before { content: "Measured: "; }
+  .sc-v1 td:nth-child(3)::before { content: "Why: "; }
+  html[lang=tr] .sc-v1 td::before { content: "İlk sürüm: "; }
+  html[lang=tr] .sc-v1 td:nth-child(2)::before { content: "Ölçünce: "; }
+  html[lang=tr] .sc-v1 td:nth-child(3)::before { content: "Neden: "; }
+}
+</style>

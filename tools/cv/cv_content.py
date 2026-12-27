@@ -176,35 +176,37 @@ OPEN_SOURCE = [
     {
         "name": "otonomarac",
         "url": "https://github.com/Byomer1021/otonomarac",
-        "tagline": "Monocular driving perception and bird's-eye-view mapping",
+        "tagline": "Distance and time to collision from one dashcam",
         "bullets": [
-            "Detection (YOLO), multi-object tracking (ByteTrack), monocular depth "
-            "(Depth Anything V2), drivable-area segmentation, ground-plane homography and "
-            "time-to-collision, built end to end over eight weeks.",
-            "Deployed as a public Gradio demo on Hugging Face Spaces, running CPU-only on "
-            "the free tier.",
+            "Detection (YOLO), tracking (ByteTrack), drivable-area segmentation and a "
+            "bird's-eye map from a calibrated camera. A car's distance comes from its box "
+            "height, the seconds to collision from how fast the box grows.",
+            "Checked against KITTI's laser on ten drives kept aside for the end (348 cars): "
+            "6.8% median distance error, and 69% of the collision times within a fifth of "
+            "the truth, up from 24% in the first version.",
         ],
         "stack": "Python · PyTorch · OpenCV · Gradio",
         "demo": "https://huggingface.co/spaces/byomer1021/otonomarac",
-        "short": "Single-camera driving perception: detection, tracking, monocular depth, "
-                 "segmentation, ground-plane projection and time-to-collision over eight "
-                 "weeks. Live public demo on Hugging Face Spaces.",
+        "short": "Distance and time to collision from one dashcam. Checked against KITTI's "
+                 "laser on ten unseen drives: 6.8% median distance error, 69% of the times "
+                 "within a fifth of the truth. Live demo on Hugging Face Spaces.",
     },
     {
         "name": "trafikisaret",
         "url": "https://github.com/Byomer1021/trafikisaret",
         "tagline": "Turkish traffic-sign dataset and two-stage recogniser",
         "bullets": [
-            "717 bounding boxes labelled by hand over 787 frames of own dashcam footage in "
-            "daylight, rain and night.",
-            "Class-agnostic detector plus a 14-class crop classifier: 0.953 recall on a "
-            "held-out test set; detector mAP50 0.515 overall — 0.608 in daylight, 0.361 in "
-            "rain and at night.",
+            "1018 signs in 788 dashcam frames by day, in rain and at night. Checking the first "
+            "version with a model's help showed that a third of them had no label and that its "
+            "boxes were loose.",
+            "A detector that reads the full-size frame, and a second model that names 28 classes "
+            "and throws out what is not a sign. On signs they have not seen: AP50 0.916, and "
+            "91% of the names right.",
         ],
         "stack": "Python · YOLO · Dataset construction",
-        "short": "Turkish traffic-sign dataset labelled from scratch — 717 boxes over 787 "
-                 "frames of day, rain and night — with a two-stage detector and classifier: "
-                 "0.953 test recall, mAP50 0.515.",
+        "short": "1018 Turkish traffic signs by day, in rain and at night, and a detector plus "
+                 "classifier trained on them. On signs it has not seen: AP50 0.916, 91% of the "
+                 "names right.",
     },
     {
         "name": "smart-city-traffic-analysis",
@@ -227,10 +229,9 @@ OPEN_SOURCE = [
         "url": "https://github.com/Byomer1021/plakatanima",
         "tagline": "Turkish licence plate recognition, measured end to end",
         "bullets": [
-            "Reads 18 of 34 plates correctly on a held-out test set fully automatically, "
-            "and 22 with the corners marked by hand — the page leads with both, because "
-            "only the first is what a camera would deliver. The four-plate gap is not "
-            "resolved by this sample (McNemar p ~ 0.34).",
+            "Reads 155 of 272 plates with no help. Every plate was read by models that had "
+            "not seen it, over eight rounds of training. With the corners marked by hand it "
+            "is 184, so the corner model costs 29.",
             "Synthetic generator calibrated against 272 hand-labelled real plates, a CTC "
             "recogniser fine-tuned on them, and a constrained beam search over the Turkish "
             "plate grammar written in C++.",
@@ -238,9 +239,9 @@ OPEN_SOURCE = [
             "the recogniser, with all 157 crops decoding to identical plates.",
         ],
         "stack": "Python · PyTorch · CTC · ONNX · TensorRT · C++",
-        "short": "Turkish plate recognition measured end to end: 18 of 34 plates read fully "
-                 "automatically, a generator calibrated against 272 labelled plates, a "
-                 "constrained decoder in C++, and TensorRT FP16 at 24.7x on a T4.",
+        "short": "Turkish plate recognition, measured end to end: 155 of 272 plates read with no "
+                 "help, each by models that had not seen it. Decoder in C++, TensorRT FP16 at "
+                 "24.7x on a T4.",
     },
     {
         "name": "payflow",
@@ -248,13 +249,12 @@ OPEN_SOURCE = [
         "tagline": "A domain-specific programming language for subscription billing",
         "bullets": [
             "Hand-written lexer, recursive-descent parser, type checker and tree-walking "
-            "interpreter in pure Python — no parser generator, no third-party dependencies, "
-            "50 unit tests.",
-            "Money carries its currency in the type, a domain-specific split operator rounds "
-            "per step with banker's rounding, and paywall exhaustiveness is enforced by the "
-            "grammar rather than checked afterwards.",
-            "Runs live in the browser: the same five modules loaded into Pyodide, so a "
-            "visitor sees the errors the real type checker raises rather than an imitation.",
+            "interpreter in pure Python, without a parser generator or any dependency. 106 tests.",
+            "The type checker works out the currency of every amount by unification, also "
+            "through functions that never name one. Of 20,000 random programs, none that it "
+            "accepted went wrong while running. The first version let 2,185 through.",
+            "Runs live in the browser: the same modules loaded into Pyodide, so a visitor "
+            "sees the errors of the real type checker.",
         ],
         "stack": "Python · Recursive descent · Type systems · Pyodide",
         "demo": "https://omercanatli.com/projects/payflow/",
@@ -307,17 +307,17 @@ OPEN_SOURCE = [
         "tagline": "Wheelchair accessibility of IFC buildings: LLM-generated data, GNN agents",
         "bullets": [
             "A large LLM generates labelled single-storey buildings that code writes to IFC "
-            "and a rule engine verifies; a LoRA-tuned Qwen2.5-7B takes over the generation "
+            "and a rule engine verifies. A LoRA-tuned Qwen2.5-7B takes over the generation "
             "(81% valid against 4% untuned, 2,013 buildings).",
-            "Three GNN agents, the route agent on a transit graph, check doors, rooms and "
-            "reachability; on 336 unseen buildings the verdict reaches macro F1 0.938, and "
-            "with 30% of the values deleted 3 of 225 inaccessible buildings are missed.",
+            "Three GNN agents check doors, rooms and reachability. Trained on at most 8 rooms, "
+            "the second version is right on 398 of 400 unseen buildings with 20 rooms, where "
+            "the first one was hardly better than a constant answer (macro F1 0.390).",
         ],
         "stack": "Python · PyTorch Geometric · LoRA · vLLM · IfcOpenShell",
         # In both PDFs since 2026-10-22, in place of cse331 (full) and floorplan-parser
         # (one page).
-        "short": "Wheelchair accessibility of IFC buildings with LLM-generated data and GNN "
-                 "agents; verdict macro F1 0.938 on unseen buildings.",
+        "short": "Wheelchair accessibility of IFC buildings with GNN agents. Right on 398 of "
+                 "400 unseen 20-room buildings.",
     },
     {
         "name": "mevzuat-rag",

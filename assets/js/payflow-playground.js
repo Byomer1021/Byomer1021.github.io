@@ -15,7 +15,7 @@
   'use strict';
 
   var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/';
-  var MODULES = ['lexer', 'parser', 'ast_nodes', 'type_checker', 'interpreter', '_runner'];
+  var MODULES = ['money', 'lexer', 'parser', 'ast_nodes', 'type_checker', 'interpreter', '_runner'];
 
   var PRESETS = {
     basic: [
@@ -36,7 +36,7 @@
     ].join('\n'),
 
     regional: [
-      '// Change the region above and run again — the routing follows it.',
+      '// Change the region above and run again. The routing follows it.',
       '',
       'plan Pro {',
       '  price:  9.99 USD;',
@@ -101,8 +101,42 @@
       '  return p.price split rate;',
       '}',
       '',
-      'fn caller(r: RefundRule, rate: percent) -> money {',
-      '  return applyTaxes(r, rate);',
+      'fn refund() -> money {',
+      '  return applyTaxes(RefundRule(name: "Pro", price: 9.99 USD), 18%);',
+      '}'
+    ].join('\n'),
+
+    records: [
+      '// A record keeps together what belongs to one country.',
+      '// Try region TR, and then the SIGNATURES tab.',
+      '',
+      'record Region {',
+      '  code:  string;',
+      '  vat:   percent;',
+      '  trial: duration;',
+      '}',
+      '',
+      'plan Pro {',
+      '  price: 199.00 TRY;',
+      '  trial: 7 days;',
+      '}',
+      '',
+      'fn turkey() -> Region {',
+      '  return Region(code: "TR", vat: 20%, trial: 1 month);',
+      '}',
+      '',
+      'fn net(price: money, store: percent, r: Region) -> money {',
+      '  return price split store split r.vat;',
+      '}',
+      '',
+      'paywall Settlement {',
+      '  when region == turkey().code {',
+      '    show Pro at net(Pro.price, 15%, turkey())',
+      '         with trial turkey().trial;',
+      '  }',
+      '  default {',
+      '    show Pro;',
+      '  }',
       '}'
     ].join('\n'),
 
@@ -129,12 +163,12 @@
     leak: [
       '// The same mistake, hidden behind a parameter.',
       '//',
-      '// `money` is one type: the annotation carries no currency, so the',
-      '// checker cannot see that these two arguments disagree. The error',
-      '// arrives at run time instead, and says "internal:" because the',
-      '// interpreter expects the checker to have caught it.',
+      '// Nothing here says which currency a and b are in. The checker',
+      '// sees that they are added, so they have to share one, and holds',
+      '// every call to that. Version 1 let this through, and the program',
+      '// stopped in the middle.',
       '//',
-      '// Currency-parameterised types would close this gap.',
+      '// Make both amounts dollars and look at the SIGNATURES tab.',
       '',
       'plan Pro {',
       '  price: 9.99 USD;',
@@ -201,8 +235,8 @@
     if (pyodide) return Promise.resolve(pyodide);
     if (loading) return loading;
 
-    status(bi('LOADING PYTHON RUNTIME — ABOUT 10 MB, ONCE',
-              "PYTHON ÇALIŞMA ZAMANI YÜKLENİYOR — YAKLAŞIK 10 MB, BİR KEZ"));
+    status(bi('LOADING PYTHON, ABOUT 10 MB, ONCE',
+              "PYTHON YÜKLENİYOR, YAKLAŞIK 10 MB, BİR KEZ"));
 
     loading = loadScript(PYODIDE + 'pyodide.js')
       .then(function () {
@@ -253,13 +287,13 @@
         '<span class="text-outline">$ python payflow.py program.pf --region ' + esc(region) + '</span>\n' +
         '<span class="text-error">' + esc(res.error) + '</span>\n' +
         '<span class="text-outline">[exit 1]</span>';
-      var label = res.phase === 'type' ? bi('TYPE ERROR — CAUGHT BEFORE EXECUTION', "TİP HATASI — ÇALIŞMADAN ÖNCE YAKALANDI")
+      var label = res.phase === 'type' ? bi('TYPE ERROR, CAUGHT BEFORE RUNNING', "TİP HATASI, ÇALIŞMADAN ÖNCE YAKALANDI")
         : res.phase === 'runtime' ? bi('RUNTIME ERROR', "ÇALIŞMA ZAMANI HATASI")
         : bi('REJECTED BY THE FRONT END', "ÖN UÇ TARAFINDAN REDDEDİLDİ");
       status(label, 'error');
     } else {
       var body = res.output ? esc(res.output.replace(/\n+$/, ''))
-        : '(no output — the program declares things but shows nothing)';
+        : '(no output: the program declares things but shows nothing)';
       out.innerHTML =
         '<span class="text-outline">$ python payflow.py program.pf --region ' + esc(region) + '</span>\n' +
         '<span class="text-tertiary-fixed-dim">' + body + '</span>\n' +
@@ -267,6 +301,8 @@
       status(bi('ACCEPTED', "KABUL EDİLDİ"), 'ok');
     }
 
+    els.signatures.textContent = res.signatures ||
+      (res.phase === 'type' || res.phase === 'parse' ? '(not accepted)' : '(no functions)');
     els.tokens.textContent = res.tokens || '';
     els.ast.textContent = res.ast || '(not parsed)';
   }
@@ -285,8 +321,8 @@
       show('output');
       setBusy(false);
     }).catch(function (err) {
-      status(bi('COULD NOT START THE RUNTIME — ' + esc(err.message),
-                "ÇALIŞMA ZAMANI BAŞLATILAMADI — " + esc(err.message)), 'error');
+      status(bi('COULD NOT START PYTHON: ' + esc(err.message),
+                "PYTHON BAŞLATILAMADI: " + esc(err.message)), 'error');
       setBusy(false);
     });
   }
@@ -301,6 +337,7 @@
     els.preset = $('pf-preset');
     els.status = $('pf-status');
     els.output = $('pf-output');
+    els.signatures = $('pf-signatures');
     els.tokens = $('pf-tokens');
     els.ast = $('pf-ast');
 
@@ -329,7 +366,7 @@
     });
 
     show('output');
-    status(bi('PRESS RUN — THE RUNTIME LOADS ON FIRST USE',
-              "ÇALIŞTIR'A BAS — ÇALIŞMA ZAMANI İLK KULLANIMDA YÜKLENİR"));
+    status(bi('PRESS RUN. PYTHON LOADS ON FIRST USE',
+              "ÇALIŞTIR'A BAS. PYTHON İLK KULLANIMDA YÜKLENİR"));
   });
 })();

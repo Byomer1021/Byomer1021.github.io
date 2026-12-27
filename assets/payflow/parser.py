@@ -28,8 +28,9 @@ from ast_nodes import (
     ReturnStmt, IfStmt, ShowStmt, ExprStmt,
     BinOp, SplitExpr, UnaryOp,
     IntLit, DecLit, MoneyLit, PercentLit, DurationLit,
-    StringLit, BoolLit, Ident, Call, FieldAccess,
+    StringLit, BoolLit, Ident, Call, RecordExpr, FieldAccess,
 )
+from money import MINOR_UNITS
 from lexer import (
     Token, tokenize,
     TK_IDENT, TK_INT, TK_DEC, TK_PCT, TK_STR, TK_KW, TK_OP, TK_SEP, TK_EOF,
@@ -64,12 +65,19 @@ class ParseError(Exception):
 PRIMITIVE_TYPE_KEYWORDS = {
     "int", "float", "bool", "money", "percent", "duration", "string",
 }
-CURRENCY_KEYWORDS = {"USD", "EUR", "TRY", "GBP", "JPY"}
+CURRENCY_KEYWORDS = set(MINOR_UNITS)
 DURATION_UNIT_KEYWORDS = {
     "day", "days", "week", "weeks",
     "month", "months", "year", "years",
 }
 COMPARISON_OPS = {"==", "!=", "<", "<=", ">", ">="}
+
+# How far a program may be nested: blocks and brackets inside each other, and
+# operators in one expression.  Fixed numbers, so that every implementation
+# accepts the same programs.  Without them the limit was whatever stack Python
+# had left, and a program over it ended in a Python traceback.
+MAX_NESTING = 50
+MAX_OPERATORS = 150
 
 
 def _canonical_unit(unit: str) -> str:
@@ -87,6 +95,7 @@ class Parser:
     def __init__(self, tokens: List[Token]):
         self.tokens = tokens
         self.i = 0
+        self.nesting = 0
 
     # -- low-level helpers -------------------------------------------------------
 
@@ -119,6 +128,21 @@ class Parser:
             return t
         raise ParseError(t.line, f"expected {description}", got=t)
 
+    def _enter(self) -> None:
+        """One bracket or block deeper."""
+        self.nesting += 1
+        if self.nesting > MAX_NESTING:
+            raise ParseError(self._peek().line,
+                             f"nested more than {MAX_NESTING} levels deep")
+
+    def _joined(self, node, *children):
+        """The node with its height filled in."""
+        node.height = 1 + max(c.height for c in children)
+        if node.height > MAX_OPERATORS:
+            raise ParseError(node.line, f"an expression more than {MAX_OPERATORS} "
+                                        f"operators deep")
+        return node
+
     # -- entry point -------------------------------------------------------------
 
     def parse_program(self) -> Program:
@@ -148,13 +172,11 @@ class Parser:
         kw = self._expect(TK_KW, "record", "`record` keyword")
         name_tok = self._expect(TK_IDENT, None, "record name (identifier)")
         self._expect(TK_SEP, "{", "`{` to open record body")
-        fields: List[Field] = []
-        if not self._check(TK_SEP, "}"):
+        fields: List[Field] = [self._parse_field()]
+        while self._accept(TK_SEP, ";"):
+            if self._check(TK_SEP, "}"):
+                break  # trailing semicolon is allowed
             fields.append(self._parse_field())
-            while self._accept(TK_SEP, ";"):
-                if self._check(TK_SEP, "}"):
-                    break  # trailing semicolon is allowed
-                fields.append(self._parse_field())
         self._expect(TK_SEP, "}", "`}` to close record body")
         return RecordDecl(name=name_tok.value, fields=fields, line=kw.line)
 
@@ -168,13 +190,11 @@ class Parser:
         kw = self._expect(TK_KW, "plan", "`plan` keyword")
         name_tok = self._expect(TK_IDENT, None, "plan name (identifier)")
         self._expect(TK_SEP, "{", "`{` to open plan body")
-        fields: List[PlanField] = []
-        if not self._check(TK_SEP, "}"):
+        fields: List[PlanField] = [self._parse_plan_field()]
+        while self._accept(TK_SEP, ";"):
+            if self._check(TK_SEP, "}"):
+                break
             fields.append(self._parse_plan_field())
-            while self._accept(TK_SEP, ";"):
-                if self._check(TK_SEP, "}"):
-                    break
-                fields.append(self._parse_plan_field())
         self._expect(TK_SEP, "}", "`}` to close plan body")
         return PlanDecl(name=name_tok.value, fields=fields, line=kw.line)
 
@@ -248,7 +268,16 @@ class Parser:
         t = self._peek()
         if t.kind == TK_KW and t.value in PRIMITIVE_TYPE_KEYWORDS:
             self.i += 1
-            return TypeRef(name=t.value, line=t.line)
+            currency = None
+            if t.value == "money" and self._accept(TK_SEP, "("):
+                code = self._peek()
+                if code.kind != TK_KW or code.value not in CURRENCY_KEYWORDS:
+                    raise ParseError(code.line, "expected a currency, as in "
+                                                "`money(USD)`", got=code)
+                self.i += 1
+                self._expect(TK_SEP, ")", "`)` after the currency")
+                currency = code.value
+            return TypeRef(name=t.value, line=t.line, currency=currency)
         if t.kind == TK_IDENT:
             self.i += 1
             return TypeRef(name=t.value, line=t.line)
@@ -263,6 +292,7 @@ class Parser:
 
     def _parse_block(self) -> Block:
         open_tok = self._expect(TK_SEP, "{", "`{` to open block")
+        self._enter()
         stmts = []
         while not self._check(TK_SEP, "}"):
             if self._at_end():
@@ -272,6 +302,7 @@ class Parser:
                 )
             stmts.append(self._parse_stmt())
         self._expect(TK_SEP, "}", "`}` to close block")
+        self.nesting -= 1
         return Block(stmts=stmts, line=open_tok.line)
 
     def _parse_stmt(self):
@@ -377,14 +408,18 @@ class Parser:
     # in a loop, NOT by recursing on the same level.
 
     def _parse_expr(self):
-        return self._parse_or_expr()
+        self._enter()
+        expr = self._parse_or_expr()
+        self.nesting -= 1
+        return expr
 
     def _parse_or_expr(self):
         left = self._parse_and_expr()
         while self._check(TK_OP, "||"):
             op_tok = self.tokens[self.i]; self.i += 1
             right = self._parse_and_expr()
-            left = BinOp(op="||", left=left, right=right, line=op_tok.line)
+            left = self._joined(BinOp(op="||", left=left, right=right,
+                                      line=op_tok.line), left, right)
         return left
 
     def _parse_and_expr(self):
@@ -392,7 +427,8 @@ class Parser:
         while self._check(TK_OP, "&&"):
             op_tok = self.tokens[self.i]; self.i += 1
             right = self._parse_cmp_expr()
-            left = BinOp(op="&&", left=left, right=right, line=op_tok.line)
+            left = self._joined(BinOp(op="&&", left=left, right=right,
+                                      line=op_tok.line), left, right)
         return left
 
     def _parse_cmp_expr(self):
@@ -409,7 +445,8 @@ class Parser:
                     "(write `a < b && b < c` instead of `a < b < c`)",
                     got=bad,
                 )
-            left = BinOp(op=op_tok.value, left=left, right=right, line=op_tok.line)
+            left = self._joined(BinOp(op=op_tok.value, left=left, right=right,
+                                      line=op_tok.line), left, right)
         return left
 
     def _parse_split_expr(self):
@@ -419,7 +456,8 @@ class Parser:
         while self._check(TK_KW, "split"):
             op_tok = self.tokens[self.i]; self.i += 1
             right = self._parse_add_expr()
-            left = SplitExpr(left=left, right=right, line=op_tok.line)
+            left = self._joined(SplitExpr(left=left, right=right,
+                                          line=op_tok.line), left, right)
         return left
 
     def _parse_add_expr(self):
@@ -427,7 +465,8 @@ class Parser:
         while self._peek().kind == TK_OP and self._peek().value in ("+", "-"):
             op_tok = self.tokens[self.i]; self.i += 1
             right = self._parse_mul_expr()
-            left = BinOp(op=op_tok.value, left=left, right=right, line=op_tok.line)
+            left = self._joined(BinOp(op=op_tok.value, left=left, right=right,
+                                      line=op_tok.line), left, right)
         return left
 
     def _parse_mul_expr(self):
@@ -435,15 +474,19 @@ class Parser:
         while self._peek().kind == TK_OP and self._peek().value in ("*", "/"):
             op_tok = self.tokens[self.i]; self.i += 1
             right = self._parse_unary()
-            left = BinOp(op=op_tok.value, left=left, right=right, line=op_tok.line)
+            left = self._joined(BinOp(op=op_tok.value, left=left, right=right,
+                                      line=op_tok.line), left, right)
         return left
 
     def _parse_unary(self):
         t = self._peek()
         if t.kind == TK_OP and t.value in ("-", "!"):
             self.i += 1
+            self._enter()
             operand = self._parse_unary()
-            return UnaryOp(op=t.value, operand=operand, line=t.line)
+            self.nesting -= 1
+            return self._joined(UnaryOp(op=t.value, operand=operand, line=t.line),
+                                operand)
         return self._parse_primary()
 
     def _parse_primary(self):
@@ -458,9 +501,9 @@ class Parser:
             name_tok = self._expect(
                 TK_IDENT, None, "field name after `.`"
             )
-            node = FieldAccess(
+            node = self._joined(FieldAccess(
                 target=node, field_name=name_tok.value, line=dot.line,
-            )
+            ), node)
         return node
 
     def _parse_primary_core(self):
@@ -512,18 +555,22 @@ class Parser:
             self.i += 1
             return BoolLit(value=(t.value == "true"), line=t.line)
 
-        # Identifier, possibly a call
+        # Identifier, possibly a call or a record value
         if t.kind == TK_IDENT:
             self.i += 1
             if self._check(TK_SEP, "("):
                 self.i += 1
+                if self._check(TK_IDENT) and self._peek(1).kind == TK_SEP \
+                        and self._peek(1).value == ":":
+                    return self._parse_record_fields(t)
                 args = []
                 if not self._check(TK_SEP, ")"):
                     args.append(self._parse_expr())
                     while self._accept(TK_SEP, ","):
                         args.append(self._parse_expr())
                 self._expect(TK_SEP, ")", "`)` to close argument list")
-                return Call(callee=t.value, args=args, line=t.line)
+                call = Call(callee=t.value, args=args, line=t.line)
+                return self._joined(call, *args) if args else call
             return Ident(name=t.value, line=t.line)
 
         raise ParseError(
@@ -531,6 +578,19 @@ class Parser:
             "expected an expression (literal, identifier, or `(` ... `)`)",
             got=t,
         )
+
+    def _parse_record_fields(self, name_tok: Token) -> RecordExpr:
+        """The rest of `Region(code: "TR", vat: 20%)`, from the first field."""
+        fields = []
+        while True:
+            field_tok = self._expect(TK_IDENT, None, "field name (identifier)")
+            self._expect(TK_SEP, ":", "`:` between field name and value")
+            fields.append((field_tok.value, self._parse_expr()))
+            if not self._accept(TK_SEP, ","):
+                break
+        self._expect(TK_SEP, ")", "`)` to close the record")
+        node = RecordExpr(name=name_tok.value, fields=fields, line=name_tok.line)
+        return self._joined(node, *(value for _, value in fields))
 
 
 # ---------------------------------------------------------------------------

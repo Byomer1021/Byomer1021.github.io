@@ -4,19 +4,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>plakatanima — Ömer Can Atlı</title>
-<meta name="description" content="Turkish licence plate recognition measured end to end: 18 of 34 plates read fully automatically, a constrained decoder in C++, and TensorRT FP16 on a T4."/>
+<meta name="description" content="Reads Turkish licence plates in dashcam footage: 155 of 272 with no help, each one by models that had not seen it. Synthetic training plates, a decoder in C++, TensorRT on a T4."/>
 <link href="https://omercanatli.com/projects/plakatanima/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="https://omercanatli.com/projects/plakatanima/" property="og:url"/>
 <meta content="plakatanima — Ömer Can Atlı" property="og:title"/>
-<meta content="Turkish licence plate recognition measured end to end: 18 of 34 plates read fully automatically, a constrained decoder in C++, and TensorRT FP16 on a T4." property="og:description"/>
+<meta content="Reads Turkish licence plates in dashcam footage: 155 of 272 with no help, each one by models that had not seen it. Synthetic training plates, a decoder in C++, TensorRT on a T4." property="og:description"/>
 <meta content="https://omercanatli.com/assets/img/og-card.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Ömer Can Atlı" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="plakatanima — Ömer Can Atlı" name="twitter:title"/>
-<meta content="Turkish licence plate recognition measured end to end: 18 of 34 plates read fully automatically, a constrained decoder in C++, and TensorRT FP16 on a T4." name="twitter:description"/>
+<meta content="Reads Turkish licence plates in dashcam footage: 155 of 272 with no help, each one by models that had not seen it. Synthetic training plates, a decoder in C++, TensorRT on a T4." name="twitter:description"/>
 <meta content="https://omercanatli.com/assets/img/og-card.jpg" name="twitter:image"/>
 <meta content="#0e0e12" name="theme-color"/>
 <link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -28,6 +28,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
 <link href="/assets/css/base.css" rel="stylesheet"/>
+<style>
+/* A table whose second column is a bar. The thin line over it is the 95% interval. */
+.pl-stages { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.pl-stages th { padding: 0 0 10px 14px; font-weight: 400; font-size: 12px; line-height: 16px; color: #93a3a4; text-align: right; vertical-align: bottom; }
+.pl-stages td { padding: 0 0 0 14px; height: 40px; text-align: right; white-space: nowrap; }
+.pl-stages th:first-child, .pl-stages td:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.pl-stages th:nth-child(2), .pl-stages td:nth-child(2) { width: 42%; }
+.pl-stages td:nth-child(3) { color: #e5e1e7; font-weight: 600; }
+.pl-stages td:nth-child(4) { color: #93a3a4; }
+.pl-track { position: relative; height: 14px; border-radius: 0 4px 4px 0; background: #24262d; }
+.pl-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #7b8691; }
+.pl-track b { position: absolute; top: 6px; height: 2px; background: #e5e1e7; }
+.pl-track b::before, .pl-track b::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: #e5e1e7; }
+.pl-track b::before { left: 0; }
+.pl-track b::after { right: 0; }
+.pl-final td { color: #e5e1e7; }
+.pl-final .pl-track i, .pl-corners .pl-track i { background: #338ced; }
+
+/* One cell per plate. */
+.pl-plates { font-size: 13px; line-height: 18px; color: #b9caca; font-variant-numeric: tabular-nums; }
+.pl-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 18px; padding: 0; list-style: none; }
+.pl-legend li { display: flex; align-items: center; gap: 8px; }
+.pl-plates i { display: block; width: 14px; height: 14px; border-radius: 3px; }
+.pl-legend i { flex: none; }
+.pl-read { background: #338ced; }
+.pl-hand { background: #9fc6f3; }
+.pl-none { background: #363943; }
+.pl-recording + .pl-recording { margin-top: 16px; }
+.pl-recording p { margin: 0 0 8px; }
+.pl-recording b { margin-right: 6px; font-weight: 500; color: #e5e1e7; }
+.pl-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+
+@media (max-width: 640px) {
+  .pl-stages { font-size: 13px; }
+  .pl-stages th:nth-child(2), .pl-stages td:nth-child(2) { width: 24%; }
+  .pl-stages th, .pl-stages td { padding-left: 10px; }
+}
+</style>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="/assets/js/tw-config.js"></script>
@@ -84,178 +122,176 @@
 
 <div class="flex flex-wrap items-center gap-space-sm">
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-primary-container tracking-tight">plakatanima</h1>
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);">COMPLETE • MEASURED END TO END</span>
+<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);">
+<span data-lang="en">272 PLATES, EACH READ UNSEEN</span><span data-lang="tr">272 PLAKA, HEPSİ GÖRÜLMEDEN OKUNDU</span>
+</span>
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">Turkish licence plate recognition: a synthetic data generator calibrated against real plates, a CTC sequence recogniser fine-tuned on them, a constrained beam search over the Turkish plate grammar written in C++, temporal voting across frames, and the whole pipeline exported to TensorRT and measured on a rented GPU.</span>
-<span data-lang="tr">Türk plakası tanıma: gerçek plakalara göre kalibre edilmiş sentetik veri üreteci, onlarla ince ayar yapılmış CTC dizi tanıyıcısı, C++'ta yazılmış Türk plaka dilbilgisine kısıtlı ışın araması, kareler arası zamansal oylama, ve TensorRT'ye aktarılıp kiralık GPU'da ölçülmüş bir pipeline.</span>
+<span data-lang="en">Reads Turkish licence plates in dashcam footage. The recogniser learned from synthetic plates first and then from real ones, labelled by hand. A decoder written in C++ throws out strings that no Turkish plate can have, and the readings of several frames vote.</span>
+<span data-lang="tr">Araç kamerası görüntüsünden Türk plakası okuyor. Tanıyıcı önce sentetik plakalardan, sonra elle etiketlenmiş gerçek plakalardan öğrendi. C++ ile yazılmış bir çözümleyici Türk plakası olamayacak okumaları eliyor, birkaç karenin okuması oylanıyor.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
-<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-primary text-on-primary font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-white transition-colors" href="https://github.com/Byomer1021/plakatanima" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.2);" target="_blank">
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-primary-fixed-dim transition-colors" href="https://github.com/Byomer1021/plakatanima" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.2);" target="_blank">
 <span class="material-symbols-outlined text-[16px]">code</span>
 <span data-lang="en">SOURCE CODE</span><span data-lang="tr">KAYNAK KOD</span>
 </a>
-<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-on-surface-variant font-label-code-sm text-label-code-sm tracking-wider uppercase hover:text-on-surface hover:bg-surface-container-high transition-colors" href="https://github.com/Byomer1021/plakatanima/blob/main/docs/veri-olcumleri.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-low text-on-surface font-label-code-sm text-label-code-sm tracking-wider uppercase hover:bg-surface-variant transition-colors" href="https://github.com/Byomer1021/plakatanima/blob/main/docs/veri-olcumleri.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <span class="material-symbols-outlined text-[16px]">straighten</span>
-<span data-lang="en">MEASUREMENT LOG — 25 SECTIONS</span><span data-lang="tr">ÖLÇÜM GÜNLÜĞÜ — 25 BÖLÜM</span>
+<span data-lang="en">MEASUREMENT LOG, 26 SECTIONS</span><span data-lang="tr">ÖLÇÜM GÜNLÜĞÜ, 26 BÖLÜM</span>
 </a>
 </div>
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary">18 / 34</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">plates read, fully automatic</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">plaka okundu, tam otomatik</span>
+<span class="font-label-code-md text-label-code-md text-primary-container">155 / 272</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">plates read with no help</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">plaka yardımsız okundu</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-secondary">272</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">real plates labelled by hand</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">elle etiketlenmiş gerçek plaka</span>
+<span class="font-label-code-md text-label-code-md text-secondary">184 / 272</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">with corners marked by hand</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">köşeleri insan işaretleyince</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
 <span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">8.93 ms</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">GPU-side per frame, T4</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">GPU tarafı, kare başına, T4</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">GPU part per frame, T4</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">kare başına GPU işi, T4</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
 <span class="font-label-code-md text-label-code-md text-primary-fixed-dim">24.7×</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">YOLO, TensorRT FP16</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">YOLO, TensorRT FP16</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">detector, TensorRT FP16</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">araç bulucu, TensorRT FP16</span>
 </div>
 </div>
 </header>
 
 <!-- ============================ THE RESULT ============================ -->
 <section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Two numbers, and only one of them is the system</span>
-<span data-lang="tr">İki sayı var, sistemin sayısı bunlardan biri</span>
+<span data-lang="en">What each step is worth</span>
+<span data-lang="tr">Her adım ne kazandırıyor</span>
 </h2>
-</div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
-<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(105,246,185,0.25);">
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim uppercase tracking-widest">HELD-OUT TEST SET — 34 PLATES, 157 CROPS</span>
-<div class="font-label-code-md text-label-code-md">
-<div class="flex items-center justify-between gap-space-sm py-space-xs border-b border-white/5">
-<span class="text-outline uppercase tracking-wider">Corners marked by hand</span>
-<span class="text-on-surface-variant">22 / 34 &nbsp;<span class="text-outline">(64.7%)</span></span>
-</div>
-<div class="flex items-center justify-between gap-space-sm py-space-xs">
-<span class="text-on-surface uppercase tracking-wider font-medium">Corners found by a model</span>
-<span class="text-tertiary-fixed-dim font-semibold">18 / 34 &nbsp;<span class="text-outline">(52.9%)</span></span>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The second row is the system's real number. The first shows what the recogniser can do on its own, but it assumes four corners a human marked; in deployment a model finds those corners and its error lands on top of everything else. The page leads with both because only one of them is what a camera would deliver.</span>
-<span data-lang="tr">İkinci satır sistemin gerçek sayısı. Birincisi tanıyıcının kendi başarısını gösteriyor ama insanın işaretlediği dört köşeyi varsayıyor; dağıtımda o köşeleri bir model buluyor ve hatası her şeyin üstüne biniyor. Sayfa ikisini birden veriyor çünkü bir kameranın üreteceği olan yalnızca biri.</span>
-</p>
-</div>
-
-<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-error uppercase tracking-widest">AND THE GAP IS NOT RESOLVED</span>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Even that four-plate difference is not something this sample can settle. Of the ten discordant plates, seven are losses and three are gains — McNemar gives p ≈ 0.34. A four-plate gap on 34 plates looks decisive and is not, so the log says so rather than banking the difference as a finding.</span>
-<span data-lang="tr">O dört plakalık fark bile bu örneklemin çözebileceği bir şey değil. Ayrık on plakanın yedisi kayıp, üçü kazanç — McNemar p ≈ 0,34 veriyor. 34 plakada dört plakalık fark kesin görünüyor ama değil; günlük de farkı bulgu diye kasaya koymak yerine bunu yazıyor.</span>
-</p>
-<div class="font-label-code-md text-label-code-md mt-auto pt-space-2xs">
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Discordant plates</span><span class="text-on-surface">10</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Losses / gains</span><span class="text-on-surface">7 / 3</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs"><span class="text-outline uppercase tracking-wider">McNemar</span><span class="text-error">p ≈ 0.34</span></div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- ============================ THE JOURNEY ============================ -->
-<section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">How it got there — including the step that cost four plates</span>
-<span data-lang="tr">Oraya nasıl gelindi — dört plakaya mal olan adım dâhil</span>
-</h2>
-</div>
-
-<div class="rounded-xl overflow-hidden reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="overflow-x-auto">
-<table class="w-full min-w-[560px] text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low/60 font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">
-<th class="p-space-md font-medium">Stage</th>
-<th class="p-space-md font-medium">Plates read</th>
-<th class="p-space-md font-medium">What it added</th>
-</tr>
-</thead>
-<tbody class="font-body-md text-body-md">
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium">Synthetic data only</td>
-<td class="p-space-md font-label-code-md text-error">4 / 34</td>
-<td class="p-space-md text-on-surface-variant">A generator alone does not cross the gap to real glass, rain and motion blur.</td>
-</tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium">+ fine-tune on real plates</td>
-<td class="p-space-md font-label-code-md text-primary-fixed-dim">18 / 34</td>
-<td class="p-space-md text-on-surface-variant">The single largest jump, and the reason the labelling effort was worth it.</td>
-</tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium">+ constrained decoder in C++</td>
-<td class="p-space-md font-label-code-md text-tertiary-fixed-dim">22 / 34</td>
-<td class="p-space-md text-on-surface-variant">Beam search over the Turkish plate grammar rules out strings a plate cannot be.</td>
-</tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-on-surface font-medium">+ corners found by a model</td>
-<td class="p-space-md font-label-code-md text-error">18 / 34</td>
-<td class="p-space-md text-on-surface-variant">The honest configuration. Removing the human costs back everything the decoder won.</td>
-</tr>
+<figure class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="p-space-lg overflow-x-auto">
+<table class="pl-stages">
+<thead><tr>
+<th><span data-lang="en">step</span><span data-lang="tr">adım</span></th>
+<th aria-hidden="true"></th>
+<th><span data-lang="en">plates read</span><span data-lang="tr">okunan plaka</span></th>
+<th><span data-lang="en">95% interval</span><span data-lang="tr">%95 aralığı</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span data-lang="en">Synthetic plates only</span><span data-lang="tr">Sadece sentetik plakalar</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:9.2%"></i><b style="left:6.3%;width:6.9%"></b></div></td><td>25 / 272</td><td><span data-lang="en">6 to 13%</span><span data-lang="tr">%6 ile 13</span></td></tr>
+<tr><td><span data-lang="en">+ fine-tuned on real plates</span><span data-lang="tr">+ gerçek plakalarla ince ayar</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:55.5%"></i><b style="left:49.6%;width:11.7%"></b></div></td><td>151 / 272</td><td><span data-lang="en">50 to 61%</span><span data-lang="tr">%50 ile 61</span></td></tr>
+<tr><td><span data-lang="en">+ decoder that knows the plate format</span><span data-lang="tr">+ plaka biçimini bilen çözümleyici</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:67.6%"></i><b style="left:61.9%;width:11.1%"></b></div></td><td>184 / 272</td><td><span data-lang="en">62 to 73%</span><span data-lang="tr">%62 ile 73</span></td></tr>
+<tr class=pl-final><td><span data-lang="en">+ a model finds the corners</span><span data-lang="tr">+ köşeleri model buluyor</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:57.0%"></i><b style="left:51.0%;width:11.7%"></b></div></td><td>155 / 272</td><td><span data-lang="en">51 to 63%</span><span data-lang="tr">%51 ile 63</span></td></tr>
 </tbody>
 </table>
 </div>
-</div>
-
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">The road was not straight. The first training run scored zero, the second stalled at 0.42, the generator turned out never to produce 54% of real plates, and at one point the pipeline invented plates with full confidence on crops that had nothing readable in them. All of it measured and fixed, none of it deleted.</span>
-<span data-lang="tr">Yol düz gelmedi. İlk eğitim sıfır verdi, ikincisi 0,42'de takıldı, üretecin gerçek plakaların %54'ünü hiç üretmediği ortaya çıktı, ve boru hattı bir ara okunacak hiçbir şey olmayan kırpmalarda tam güvenle plaka uydurdu. Hepsi ölçülüp düzeltildi, hiçbiri silinmedi.</span>
+<figcaption class="p-space-md bg-surface-container-low/40" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+<span data-lang="en">Plates read out of 272. The thin line is the 95% interval.</span>
+<span data-lang="tr">272 plakadan okunanlar. İnce çizgi %95 aralığı.</span>
 </p>
+</figcaption>
+</figure>
+
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">In the first three rows a person marked the four corners of the plate. That shows what the recogniser can do, but there is no such person on the road. The last row is the system.</span>
+<span data-lang="tr">İlk üç satırda plakanın dört köşesini bir insan işaretledi. Bu, tanıyıcının ne yapabildiğini gösteriyor ama yolda o insan yok. Sistem son satır.</span>
+</p>
+</div>
 </section>
 
-<!-- ============================ SPEED ============================ -->
+<!-- ============================ 272 INSTEAD OF 34 ============================ -->
 <section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Speed, and what it is not</span><span data-lang="tr">Hız, ve ne olmadığı</span>
+<span data-lang="en">Eight rounds instead of one</span>
+<span data-lang="tr">Bir tur yerine sekiz tur</span>
 </h2>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">MEASURED ON A RENTED T4</span>
-</div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
-<div class="rounded-xl overflow-hidden reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<table class="w-full text-left border-collapse">
-<tbody class="font-body-md text-body-md">
-<tr class="bg-surface-container-low/40"><td class="p-space-md text-outline uppercase tracking-wider font-label-code-sm text-label-code-sm">Local CPU, per frame</td><td class="p-space-md font-label-code-md text-on-surface">115.4 ms · 8.7 FPS</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-outline uppercase tracking-wider font-label-code-sm text-label-code-sm">GPU-side work on a T4</td><td class="p-space-md font-label-code-md text-tertiary-fixed-dim">8.93 ms</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-outline uppercase tracking-wider font-label-code-sm text-label-code-sm">TensorRT FP16 — YOLO</td><td class="p-space-md font-label-code-md text-primary">24.7×</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-outline uppercase tracking-wider font-label-code-sm text-label-code-sm">TensorRT FP16 — recogniser</td><td class="p-space-md font-label-code-md text-primary">5.4×</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-outline uppercase tracking-wider font-label-code-sm text-label-code-sm">FP16 fidelity</td><td class="p-space-md font-label-code-md text-tertiary-fixed-dim">157 / 157 identical</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-outline uppercase tracking-wider font-label-code-sm text-label-code-sm">Box drift under FP16</td><td class="p-space-md font-label-code-md text-on-surface-variant">0.022 px mean</td></tr>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+<div class="flex flex-col gap-space-md">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The first version of this page said 18 of 34. That number was honest and nearly useless: its 95% interval ran from 37% to 69%. Finding the corners with a model seemed to cost four plates, and the same data could not tell that apart from chance.</span>
+<span data-lang="tr">Bu sayfanın ilk sürümü 34 plakadan 18 diyordu. Dürüst bir sayıydı ama pek işe yaramıyordu: %95 aralığı %37 ile %69 arasıydı. Köşeleri modele buldurmak dört plakaya mal olmuş görünüyordu ve aynı veri bunu şanstan ayıramıyordu.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Labelling more plates was one way out. The other was already on the disk, because 238 of the 272 labelled plates had never been tested. Now the recipe is trained eight times from the start, each time with a different 34 plates kept aside. No setting was changed. Every plate is read once, by models that have not seen it.</span>
+<span data-lang="tr">Çıkış yollarından biri daha çok plaka etiketlemekti. Öteki zaten diskteydi, çünkü etiketli 272 plakanın 238 tanesi hiç test edilmemişti. Şimdi aynı tarif sekiz kez baştan eğitiliyor ve her seferinde başka 34 plaka ayrılıyor. Hiçbir ayar değişmedi. Her plaka bir kez, onu görmemiş modeller tarafından okunuyor.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The share stayed about where it was, 57% instead of 53%, and now it means something. The corners do cost plates: 41 lost and 12 gained (McNemar p &lt; 0.001).</span>
+<span data-lang="tr">Oran aşağı yukarı yerinde kaldı, %53 yerine %57, ama artık bir anlamı var. Köşelerin bedeli de gerçekmiş: 41 plaka kaybediliyor, 12 plaka kazanılıyor (McNemar p &lt; 0,001).</span>
+</p>
+</div>
+<figure class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="p-space-lg overflow-x-auto">
+<div class="pl-plates">
+<ul class="pl-legend"><li><i class="pl-read"></i><span data-lang="en">read without help</span><span data-lang="tr">yardımsız okundu</span></li><li><i class="pl-hand"></i><span data-lang="en">read only when a person marks the corners</span><span data-lang="tr">sadece köşeleri insan işaretleyince okundu</span></li><li><i class="pl-none"></i><span data-lang="en">not read</span><span data-lang="tr">okunmadı</span></li></ul>
+<div class="pl-recording"><p><b><span data-lang="en">Daylight</span><span data-lang="tr">Gündüz</span></b> <span data-lang="en">103 of 189</span><span data-lang="tr">189 plakanın 103 tanesi</span></p><div class="pl-cells" aria-hidden="true"><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i></div></div>
+<div class="pl-recording"><p><b><span data-lang="en">Rain</span><span data-lang="tr">Yağmur</span></b> <span data-lang="en">33 of 49</span><span data-lang="tr">49 plakanın 33 tanesi</span></p><div class="pl-cells" aria-hidden="true"><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i></div></div>
+<div class="pl-recording"><p><b><span data-lang="en">Night</span><span data-lang="tr">Gece</span></b> <span data-lang="en">19 of 34</span><span data-lang="tr">34 plakanın 19 tanesi</span></p><div class="pl-cells" aria-hidden="true"><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-read></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-hand></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i><i class=pl-none></i></div></div>
+</div>
+</div>
+<figcaption class="p-space-md bg-surface-container-low/40" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+<span data-lang="en">One square per plate.</span>
+<span data-lang="tr">Her kare bir plaka.</span>
+</p>
+</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ============================ WHERE IT LOSES ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Where it loses</span>
+<span data-lang="tr">Nerede kaybediyor</span>
+</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+<figure class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="p-space-lg overflow-x-auto">
+<table class="pl-stages pl-corners">
+<thead><tr>
+<th><span data-lang="en">corners off by, share of the plate width</span><span data-lang="tr">köşe hatası, plaka genişliğine oranı</span></th>
+<th aria-hidden="true"></th>
+<th><span data-lang="en">read right</span><span data-lang="tr">doğru okunan</span></th>
+<th><span data-lang="en">crops</span><span data-lang="tr">kırpma</span></th>
+</tr></thead>
+<tbody>
+<tr><td><span data-lang="en">0 to 3%</span><span data-lang="tr">%0 ile 3</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:75.6%"></i></div></td><td><span data-lang="en">76%</span><span data-lang="tr">%76</span></td><td>447</td></tr>
+<tr><td><span data-lang="en">3 to 5%</span><span data-lang="tr">%3 ile 5</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:57.4%"></i></div></td><td><span data-lang="en">57%</span><span data-lang="tr">%57</span></td><td>230</td></tr>
+<tr><td><span data-lang="en">5 to 10%</span><span data-lang="tr">%5 ile 10</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:23.5%"></i></div></td><td><span data-lang="en">23%</span><span data-lang="tr">%23</span></td><td>81</td></tr>
+<tr><td><span data-lang="en">over 10%</span><span data-lang="tr">%10 üstü</span></td><td aria-hidden="true"><div class="pl-track"><i style="width:3.8%"></i></div></td><td><span data-lang="en">4%</span><span data-lang="tr">%4</span></td><td>53</td></tr>
 </tbody>
 </table>
 </div>
-
-<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">It is not real-time at 60 fps, and says so</span>
-<span data-lang="tr">60 fps'te gerçek zamanlı değil, ve bunu yazıyor</span>
-</h3>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The footage is recorded at 60 fps and the system does not keep up with that. What saves it is the shape of the problem rather than the hardware: a vehicle stays in frame for seconds, and the temporal vote only needs a handful of frames to settle on a plate. Quoting the GPU number alone would have implied a real-time claim the measurement does not support.</span>
-<span data-lang="tr">Kayıt 60 fps ve sistem bu hıza yetişmiyor. Onu kurtaran donanım değil, problemin şekli: bir araç kadrajda saniyelerce kalıyor ve zamansal oylamanın bir plakaya karar vermesi için birkaç kare yetiyor. Yalnızca GPU sayısını vermek, ölçümün desteklemediği bir gerçek zamanlılık iddiası ima ederdi.</span>
+<figcaption class="p-space-md bg-surface-container-low/40" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+<span data-lang="en">Single crops, before the frames vote. 811 in total.</span>
+<span data-lang="tr">Tek tek kırpmalar, kareler oylanmadan önce. Toplam 811.</span>
 </p>
-<p class="font-body-sm text-body-sm text-outline leading-relaxed mt-auto">
-<span data-lang="en">FP16 was checked for accuracy, not just speed: all 157 crops decode to the same plates and YOLO's boxes move 0.022 px on average. A speedup that quietly changed an answer would not be a speedup.</span>
-<span data-lang="tr">FP16 yalnızca hız için değil doğruluk için de kontrol edildi: 157 kırpmanın tamamı aynı plakalara çözülüyor ve YOLO'nun kutuları ortalama 0,022 piksel oynuyor. Bir cevabı sessizce değiştiren hızlanma, hızlanma sayılmaz.</span>
+</figcaption>
+</figure>
+<div class="flex flex-col gap-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><strong class="text-on-surface">Reading.</strong> Even with the corners marked by hand, 88 of the 272 plates are misread. That is the largest loss.</span>
+<span data-lang="tr"><strong class="text-on-surface">Okuma.</strong> Köşeler elle işaretlendiğinde bile 272 plakanın 88 tanesi yanlış okunuyor. En büyük kayıp bu.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><strong class="text-on-surface">Corners.</strong> The recogniser was trained to forgive corners that are off by up to 5% of the plate width. It does that only halfway: past 3% reading already drops, and past 5% it collapses.</span>
+<span data-lang="tr"><strong class="text-on-surface">Köşeler.</strong> Tanıyıcı, plaka genişliğinin %5'ine kadar kaymış köşeleri hoş görecek şekilde eğitildi. Bunu yarım yapıyor: okuma %3'ten sonra düşmeye başlıyor, %5'ten sonra çöküyor.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><strong class="text-on-surface">A single frame.</strong> Plates seen in five or more frames are read 90% of the time, plates seen in one frame 49%. Of the 41 plates lost to bad corners, 33 had a single frame, so there was nothing to vote on.</span>
+<span data-lang="tr"><strong class="text-on-surface">Tek kare.</strong> Beş ve daha çok karede görünen plakaların %90'ı okunuyor, tek karede görünenlerin %49'u. Kötü köşe yüzünden kaybedilen 41 plakanın 33 tanesinde tek kare vardı, oylanacak bir şey yoktu.</span>
 </p>
 </div>
 </div>
@@ -263,181 +299,179 @@
 
 <!-- ============================ THE CORRECTIONS ============================ -->
 <section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
 <span data-lang="en">Where the measurement beat the expectation</span>
 <span data-lang="tr">Ölçümün beklentiyi yendiği yerler</span>
 </h2>
-</div>
 
-<div class="flex flex-col gap-space-lg">
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg p-space-xl rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="lg:col-span-1 font-display-hero text-[40px] leading-none text-outline-variant">01</div>
-<div class="lg:col-span-5">
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">
-<span data-lang="en">The generator was calibrated, not guessed</span><span data-lang="tr">Üreteç tahmin edilmedi, kalibre edildi</span>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-primary-container tracking-widest uppercase">01 // GENERATOR</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The plan was wrong about real plates</span>
+<span data-lang="tr">Plan gerçek plakaları yanlış tahmin etmişti</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">272 real plates were labelled first, then the generator was tuned to them. The plan assumed ±35° of horizontal angle; the measurement said about 7°, because the dashcam sits behind and above the car ahead. Scale was sampled uniformly with a median of 167 px where the real median is 105, so real widths are bootstrapped now.</span>
-<span data-lang="tr">Önce 272 gerçek plaka etiketlendi, sonra üreteç onlara göre ayarlandı. Plan ±35° yatay açı varsayıyordu; ölçüm yaklaşık 7° dedi, çünkü dashcam öndeki aracın arkasında ve yukarısında duruyor. Ölçek ortancası 167 piksel olacak şekilde düzgün örnekleniyordu, gerçeğin ortancası 105; artık gerçek genişlikler bootstrap ediliyor.</span>
+<span data-lang="en">The plan asked for plates seen from up to 35° to the side. On 272 real ones it was about 7°. The generator also never drew plates with three letters and three digits, and 54% of the real ones are like that. It came out only when the decoder was taught the plate format.</span>
+<span data-lang="tr">Plan 35° yana kadar dönmüş plakalar istiyordu. 272 gerçek plakada açı yaklaşık 7° çıktı. Üreteç üç harfli ve üç rakamlı plakaları da hiç çizmiyordu, oysa gerçeklerin %54'ü öyle. Bu, çözümleyiciye plaka biçimi öğretilirken ortaya çıktı.</span>
 </p>
 </div>
-<div class="lg:col-span-6 flex items-center">
-<div class="w-full p-space-md rounded-lg bg-surface-container-lowest font-label-code-md text-label-code-md" style="border: 1px solid rgba(255,255,255,0.06);">
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Horizontal yaw</span><span class="text-right"><span class="text-error">±35° assumed</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">~7° measured</span></span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Median plate width</span><span class="text-right"><span class="text-error">167 px</span> <span class="text-outline">→</span> <span class="text-tertiary-fixed-dim">105 px</span></span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs"><span class="text-outline uppercase tracking-wider">Coverage of real plates</span><span class="text-right text-on-surface">54% never generated, then fixed</span></div>
-</div>
-</div>
-</div>
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg p-space-xl rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="lg:col-span-1 font-display-hero text-[40px] leading-none text-outline-variant">02</div>
-<div class="lg:col-span-5">
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">
-<span data-lang="en">A GPU table where all four rows were the CPU</span>
-<span data-lang="tr">Dört satırının dördü de CPU olan bir GPU tablosu</span>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-secondary tracking-widest uppercase">02 // GPU</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">A GPU table that ran on the CPU</span>
+<span data-lang="tr">İşlemcide koşan GPU tablosu</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A benchmark reported a 1.02× TensorRT speedup, which looked reasonable — the models are small, so little gain is plausible. The script's own stderr was printing "falling back to CPU" while its table said "TensorRT FP16". A wrong number that matches expectation is more dangerous than one that looks wrong, so the benchmark now proves which provider actually ran before it prints anything.</span>
-<span data-lang="tr">Bir ölçüm 1,02x TensorRT hızlanması raporladı ve makul göründü — modeller küçük, az kazanç beklenir. Betiğin kendi stderr'i "CPU'ya düşülüyor" yazarken tablosu "TensorRT FP16" diyordu. Beklentiye uyan yanlış sayı, yanlış görünen yanlış sayıdan daha tehlikeli; ölçüm artık bir şey yazdırmadan önce hangi sağlayıcının gerçekten çalıştığını kanıtlıyor.</span>
+<span data-lang="en">One benchmark reported a TensorRT speedup of 1.02 times. It looked plausible, small models gain little. All four rows had run on the CPU. A wrong number that fits the expectation is the dangerous kind, so the script now proves where it ran before it prints anything.</span>
+<span data-lang="tr">Bir ölçüm TensorRT için 1,02 kat hızlanma yazdı. Makul göründü, küçük modeller az kazanır. Dört satırın dördü de işlemcide koşmuştu. Beklentiye uyan yanlış sayı en tehlikelisi, o yüzden betik artık bir şey yazmadan önce nerede koştuğunu kanıtlıyor.</span>
 </p>
 </div>
-<div class="lg:col-span-6 flex items-center">
-<div class="w-full p-space-md rounded-lg bg-surface-container-lowest font-label-code-md text-label-code-md" style="border: 1px solid rgba(255,255,255,0.06);">
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Reported then</span><span class="text-error">1.02× "TensorRT FP16"</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Actually running</span><span class="text-error">CPU, all four rows</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs"><span class="text-outline uppercase tracking-wider">After the fix</span><span class="text-tertiary-fixed-dim">24.7× YOLO · 5.4× recogniser</span></div>
-</div>
-</div>
-</div>
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg p-space-xl rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="lg:col-span-1 font-display-hero text-[40px] leading-none text-outline-variant">03</div>
-<div class="lg:col-span-5">
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">
-<span data-lang="en">Three negative results, kept</span><span data-lang="tr">Üç olumsuz sonuç, saklandı</span>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase">03 // OWN SCRIPT</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The published script trained another model</span>
+<span data-lang="tr">Yayındaki betik başka bir modeli eğitiyordu</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Multi-task learning on a shared trunk made both tasks worse. The C++ pipeline came out slower than Python — Python was never the bottleneck. TensorRT FP32 gained nothing on models this small. Each of these would have been just as believable in reverse, which is exactly why they are in the log instead of being quietly dropped.</span>
-<span data-lang="tr">Ortak gövdeli çok görevli öğrenme iki işi birden bozdu. C++ boru hattı Python'dan yavaş çıktı — darboğaz hiçbir zaman Python değilmiş. TensorRT FP32 bu küçüklükteki modellerde hiçbir şey kazandırmadı. Üçünün de tersi aynı derecede inandırıcı görünürdü; sessizce düşürülmek yerine günlükte durmalarının sebebi tam olarak bu.</span>
-</p>
-</div>
-<div class="lg:col-span-6 flex items-center">
-<div class="w-full p-space-md rounded-lg bg-surface-container-lowest font-label-code-md text-label-code-md" style="border: 1px solid rgba(255,255,255,0.06);">
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Multi-task, shared trunk</span><span class="text-error">worse at both</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">C++ pipeline vs Python</span><span class="text-error">slower</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs"><span class="text-outline uppercase tracking-wider">TensorRT FP32</span><span class="text-error">no gain at this size</span></div>
-</div>
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- ============================ DATA ============================ -->
-<section class="flex flex-col gap-space-lg">
-<div class="flex flex-wrap items-baseline gap-space-sm pb-space-sm" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Why the data is not in the repository</span>
-<span data-lang="tr">Veri neden repoda değil</span>
-</h2>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
-<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A plate is personal data in Türkiye. A bare crop might pass as context-free, but the filename encodes the source video and the second, and the label file ties the text to it — the combination is plate plus place plus time. The trained weights are out for the same reason. What is published is the code and the synthetic pipeline, which runs on one command and needs nobody's data.</span>
-<span data-lang="tr">Plaka Türkiye'de kişisel veri. Çıplak bir kırpma bağlamsız sayılabilirdi ama dosya adı kaynak videoyu ve saniyeyi kodluyor, etiket dosyası da metni ona bağlıyor — birleşim plaka artı yer artı zaman ediyor. Eğitilmiş ağırlıklar da aynı sebeple dışarıda. Yayımlanan şey kod ve sentetik pipeline; tek komutla çalışıyor ve kimsenin verisine ihtiyaç duymuyor.</span>
-</p>
-</div>
-<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-secondary uppercase tracking-widest">WHAT LABELLING ACTUALLY YIELDED</span>
-<div class="font-label-code-md text-label-code-md">
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Vehicle crops reviewed</span><span class="text-on-surface">2,119</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">Had a readable plate</span><span class="text-tertiary-fixed-dim">38% — 811 crops / 272 plates</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs border-b border-white/5"><span class="text-outline uppercase tracking-wider">No plate visible</span><span class="text-outline">706</span></div>
-<div class="flex items-center justify-between gap-space-sm py-space-2xs"><span class="text-outline uppercase tracking-wider">Plate there but unreadable</span><span class="text-outline">602</span></div>
-</div>
-<p class="font-body-sm text-body-sm text-outline leading-relaxed">
-<span data-lang="en">That 38% is the unwritten condition under every accuracy number in the log: it sets the pipeline-level yield before any model is involved.</span>
-<span data-lang="tr">Bu %38, günlükteki her doğruluk sayısının yazılmamış koşulu: hiçbir model işin içine girmeden önce pipeline düzeyindeki verimi belirliyor.</span>
+<span data-lang="en">Preparing the eight rounds showed that the corner script in the repository built a design that had been tried and dropped. Anyone who ran it got corners more than 5% off on 63% of the crops instead of 8%. It is fixed and gives the first version's numbers again.</span>
+<span data-lang="tr">Sekiz turu hazırlarken çıktı: depodaki köşe betiği, denenip bırakılmış bir tasarımı kuruyordu. Onu çalıştıran biri kırpmaların %8'i yerine %63'ünde %5'ten fazla kaymış köşe elde ediyordu. Düzeltildi, ilk sürümün sayılarını yeniden veriyor.</span>
 </p>
 </div>
 </div>
 </section>
 
-<!-- ============================ PHASES ============================ -->
+<!-- ============================ SPEED ============================ -->
 <section class="flex flex-col gap-space-lg">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Where it stands</span><span data-lang="tr">Şu anki durum</span>
+<span data-lang="en">Speed</span>
+<span data-lang="tr">Hız</span>
 </h2>
-<div class="rounded-xl overflow-hidden reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<div class="overflow-x-auto">
-<table class="w-full min-w-[560px] text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low/60 font-label-code-sm text-label-code-sm text-outline uppercase tracking-widest">
-<th class="p-space-md font-medium">Phase</th>
-<th class="p-space-md font-medium">Scope</th>
-<th class="p-space-md font-medium">Status</th>
-</tr>
-</thead>
-<tbody class="font-body-md text-body-md">
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">0</td><td class="p-space-md text-on-surface-variant">Synthetic generator + real data collection</td><td class="p-space-md text-tertiary-fixed-dim font-medium">DONE</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">1</td><td class="p-space-md text-on-surface-variant">Corner regression + an acceptance gate</td><td class="p-space-md text-tertiary-fixed-dim font-medium">DONE</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">2</td><td class="p-space-md text-on-surface-variant">CTC recogniser + fine-tuning on real plates</td><td class="p-space-md text-tertiary-fixed-dim font-medium">DONE</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">3</td><td class="p-space-md text-on-surface-variant">Constrained decoding in C++ + confidence calibration</td><td class="p-space-md text-tertiary-fixed-dim font-medium">DONE</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">4</td><td class="p-space-md text-on-surface-variant">ONNX + TensorRT FP16, measured on a T4</td><td class="p-space-md text-tertiary-fixed-dim font-medium">DONE</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">5</td><td class="p-space-md text-on-surface-variant">Temporal voting, ByteTrack, C++ pipeline</td><td class="p-space-md text-tertiary-fixed-dim font-medium">DONE</td></tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);"><td class="p-space-md text-on-surface font-medium">6</td><td class="p-space-md text-on-surface-variant">Edge-device latency measurements</td><td class="p-space-md text-error font-medium">OUT OF SCOPE — NO HARDWARE</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">The plan wanted a Jetson Orin Nano, a global-shutter camera and IR lighting. None of it exists here, so the edge phase is written down as out of scope instead of estimated, and the thesis sentence changed from "30 FPS on device" to "measured on cloud GPU; no device measurement was taken".</span>
-<span data-lang="tr">Plan Jetson Orin Nano, global shutter kamera ve IR aydınlatma istiyordu. Hiçbiri yok; bu yüzden uç cihaz fazı tahmin edilmek yerine kapsam dışı yazıldı ve tez cümlesi "uç cihazda 30 FPS"ten "bulut GPU'da ölçüldü, uç cihaz ölçümü yapılmadı"ya döndü.</span>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+<div class="flex flex-col gap-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">A frame takes 115.4 ms on the laptop's processor, which is 8.7 frames per second. On a rented T4 the two parts that run on the GPU come to 8.93 ms per frame.</span>
+<span data-lang="tr">Bir kare dizüstünün işlemcisinde 115,4 ms sürüyor, saniyede 8,7 kare ediyor. Kiralık bir T4'te GPU'da koşan iki parça kare başına 8,93 ms.</span>
 </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The footage has 60 frames per second and the pipeline does not keep up with that. It does not have to: a car stays in view for seconds and the vote needs a few frames.</span>
+<span data-lang="tr">Kayıt saniyede 60 kare ve hat buna yetişmiyor. Yetişmesi de gerekmiyor: bir araç saniyelerce görünüyor, oylama birkaç kare istiyor.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">TensorRT in half precision makes the detector 24.7 times and the recogniser 5.4 times faster than the CPU of the same machine. The answers were compared as well. All 157 crops decode to the same plates, and the boxes move by 0.022 pixels on average.</span>
+<span data-lang="tr">TensorRT yarım duyarlıkta araç bulucuyu aynı makinenin işlemcisine göre 24,7 kat, tanıyıcıyı 5,4 kat hızlandırıyor. Cevaplar da karşılaştırıldı. 157 kırpmanın hepsi aynı plakaya çözülüyor, kutular ortalama 0,022 piksel oynuyor.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The plan wanted a Jetson, a global shutter camera and infrared light. None of them was there, so nothing was measured on such a device and no number for it is given.</span>
+<span data-lang="tr">Plan bir Jetson, global shutter kamera ve kızılötesi ışık istiyordu. Hiçbiri yoktu. O yüzden öyle bir cihazda ölçüm yapılmadı ve onun için sayı verilmiyor.</span>
+</p>
+</div>
+</div>
+</section>
+
+<!-- ============================ LIMITS ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What the number leaves out</span>
+<span data-lang="tr">Bu sayının dışında kalanlar</span>
+</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">SETTINGS</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Chosen on some of the same plates</span>
+<span data-lang="tr">Ayarlar bu plakaların bir kısmıyla seçildi</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Epochs, learning rate and the voting rule date from the first version. They were picked with 34 plates that are now test plates in one of the eight rounds.</span>
+<span data-lang="tr">Epoch sayısı, öğrenme hızı ve oylama kuralı ilk sürümden kalma. Şimdi sekiz turun birinde teste giren 34 plakaya bakılarak seçilmişlerdi.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">TRACKING</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Which crops belong together is given</span>
+<span data-lang="tr">Hangi kırpmaların aynı plaka olduğu biliniyor</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The vote knows which crops show the same plate, because a person labelled them. On the road a tracker has to work that out, and its mistakes are not in this number.</span>
+<span data-lang="tr">Oylama hangi kırpmaların aynı plakayı gösterdiğini biliyor, çünkü bir insan etiketledi. Yolda bunu takip algoritması bulacak ve onun hataları bu sayıda yok.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">READABLE</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Only plates a person could read</span>
+<span data-lang="tr">Sadece insanın okuyabildiği plakalar</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Of 2,119 vehicle crops 38% had a readable plate. In 706 no plate was visible, in 602 it could not be read. A gate that says there is nothing to read here was measured on its own, in the log.</span>
+<span data-lang="tr">2.119 araç kırpmasının %38'inde okunabilir plaka vardı. 706 tanesinde plaka görünmüyordu, 602 tanesinde okunmuyordu. Burada okunacak bir şey yok diyen kapı ayrıca ölçüldü, günlükte duruyor.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">PRIVACY</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">The images are not in the repository</span>
+<span data-lang="tr">Görüntüler depoda değil</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">A plate is personal data in Türkiye, and the file names hold the video and the second. The repository has the code, the generator and tables that only say right or wrong. The plates drawn on this project's card belong to provinces that do not exist.</span>
+<span data-lang="tr">Plaka Türkiye'de kişisel veri, dosya adları da videoyu ve saniyeyi tutuyor. Depoda kod, üreteç ve yalnızca doğru ya da yanlış diyen tablolar var. Projenin kartında çizili plakaların illeri yok.</span>
+</p>
+</div>
+</div>
 </section>
 
 <!-- ============================ DOCS ============================ -->
 <section class="flex flex-col gap-space-md">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Read further</span><span data-lang="tr">Devamını oku</span>
+<span data-lang="en">Read further</span>
+<span data-lang="tr">Devamını oku</span>
 </h2>
+
 <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
 <a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/plakatanima/blob/main/docs/veri-olcumleri.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <div class="flex items-center justify-between gap-space-sm">
 <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-<span data-lang="en">Measurement log</span><span data-lang="tr">Ölçüm günlüğü</span>
+<span data-lang="en">Measurement log</span>
+<span data-lang="tr">Ölçüm günlüğü</span>
 </span>
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">25 sections: every number, how it was measured, and the ones that turned out wrong.</span>
-<span data-lang="tr">25 bölüm: her sayı, nasıl ölçüldüğü, ve yanlış çıkanlar.</span>
+<span data-lang="en">26 sections, with the numbers that turned out wrong and their corrections. In Turkish.</span>
+<span data-lang="tr">26 bölüm, yanlış çıkan sayılar ve düzeltmeleriyle.</span>
 </span>
 </a>
 <a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/plakatanima/blob/main/docs/on-rapor.md" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <div class="flex items-center justify-between gap-space-sm">
 <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-<span data-lang="en">Preliminary report</span><span data-lang="tr">Ön rapor</span>
+<span data-lang="en">Preliminary report</span>
+<span data-lang="tr">Ön rapor</span>
 </span>
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">The plan set against the hardware that actually exists, and what got dropped because of it.</span>
-<span data-lang="tr">Planın gerçekte var olan donanımla yüzleşmesi ve bu yüzden neyin düştüğü.</span>
+<span data-lang="en">The plan against the hardware that was there, and what was dropped because of it. In Turkish.</span>
+<span data-lang="tr">Planın eldeki donanımla karşılaşması ve bu yüzden neyin düştüğü.</span>
 </span>
 </a>
-<a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/plakatanima#readme" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<a class="group p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex flex-col gap-space-2xs reveal" href="https://github.com/Byomer1021/plakatanima/tree/main/results" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
 <div class="flex items-center justify-between gap-space-sm">
-<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">README</span>
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+<span data-lang="en">Result tables</span>
+<span data-lang="tr">Sonuç tabloları</span>
+</span>
 <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
 </div>
 <span class="font-body-md text-body-md text-on-surface-variant">
-<span data-lang="en">Results, the full command flow from labelling to TensorRT, and an English summary.</span>
-<span data-lang="tr">Sonuçlar, etiketlemeden TensorRT'ye tüm komut akışı, ve İngilizce özet.</span>
+<span data-lang="en">Right or wrong for each plate and each crop. The numbers on this page can be recomputed from them.</span>
+<span data-lang="tr">Her plaka ve her kırpma için doğru ya da yanlış. Bu sayfadaki sayılar onlardan yeniden hesaplanabiliyor.</span>
 </span>
 </a>
 </div>
