@@ -138,6 +138,7 @@
 <div class="flex items-center gap-space-xs"><span class="text-primary-container">routes</span><span class="text-outline">→</span><span class="text-on-surface-variant">HTTP surface, validation, auth guard, tenant check</span></div>
 <div class="flex items-center gap-space-xs"><span class="text-secondary">services</span><span class="text-outline">→</span><span class="text-on-surface-variant">business rules</span></div>
 <div class="flex items-center gap-space-xs"><span class="text-tertiary-fixed-dim">repositories</span><span class="text-outline">→</span><span class="text-on-surface-variant">data access</span></div>
+<div class="flex items-center gap-space-xs"><span class="text-primary">postgres</span><span class="text-outline">→</span><span class="text-on-surface-variant">row level security, one restaurant at a time</span></div>
 </div>
 </div>
 </div>
@@ -154,11 +155,41 @@
 </div>
 <div class="flex flex-wrap gap-space-2xs font-label-code-sm text-label-code-sm text-on-surface-variant mt-auto pt-space-2xs">
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(0,245,255,0.2);">Node.js / Express</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">PostgreSQL</span>
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">React</span>
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Expo / React Native</span>
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">JWT auth</span>
 <span class="px-2.5 py-1 rounded bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.06);">Multi-tenancy</span>
 </div>
+</div>
+</div>
+</section>
+
+<!-- ============================ THE GUARANTEES ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Two things the database guards</span><span data-lang="tr">Veritabanının koruduğu iki şey</span>
+</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+<span data-lang="en">Restaurants stay apart</span><span data-lang="tr">Restoranlar birbirinden ayrı</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Once somebody has signed in, their queries run under a Postgres role that sees the rows of one restaurant. A query that forgets its filter still returns only that restaurant's data. The tests send unfiltered SELECT, UPDATE and DELETE statements to every table. They read the list of tables from the database, so a table added later is tested as well.</span>
+<span data-lang="tr">Giriş yapan birinin sorguları, tek bir restoranın satırlarını gören bir Postgres rolüyle çalışıyor. Filtresi unutulmuş bir sorgu bile yalnızca o restoranın verisini döndürüyor. Testler her tabloya filtresiz SELECT, UPDATE ve DELETE gönderiyor. Tablo listesi veritabanından okunduğu için sonradan eklenen tablo da sınanıyor.</span>
+</p>
+</div>
+<div class="p-space-xl rounded-xl bg-surface-container-low/50 flex flex-col gap-space-md reveal" style="border: 1px solid rgba(255,255,255,0.08);">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]">receipt_long</span>
+<span data-lang="en">A bill is paid once</span><span data-lang="tr">Bir hesap bir kez ödenir</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Adding an item, moving a table, merging two bills and taking a payment all lock the bill first. If two devices pay the same bill in full at the same moment, one payment goes through. The other device is told that the bill is already closed. The tests start both payments together, twenty times in a row.</span>
+<span data-lang="tr">Ürün eklemek, masa taşımak, iki hesabı birleştirmek ve ödeme almak önce adisyonu kilitliyor. İki cihaz aynı hesabın tamamını aynı anda öderse ödemelerden biri geçiyor. Öteki cihaz hesabın zaten kapalı olduğunu görüyor. Testler iki ödemeyi birlikte başlatıyor, arka arkaya yirmi kez.</span>
+</p>
 </div>
 </div>
 </section>
