@@ -269,14 +269,14 @@ OPEN_SOURCE = [
         "url": "https://github.com/Byomer1021/cse331-computer-organization",
         "tagline": "A MIPS program in assembly, and the processor built to run it",
         "bullets": [
-            "Single-cycle MIPS32 processor in Verilog covering 36 integer instructions, "
-            "and a gate-level datapath for the preceding assignment where a 32-bit adder "
-            "is 32 chained full adders and set-less-than is sign XOR overflow.",
-            "370 self-checking assertions across the four assignments, run by one "
-            "command. The MIPS text analyzer written in assembly runs on the processor "
-            "built two assignments later, and the two agree on every count.",
+            "Single-cycle MIPS32 processor in Verilog with 43 instructions. It runs the "
+            "text analyzer from the assembly assignment unchanged, and 300 random programs "
+            "end the same way as on the simulator MARS.",
+            "Formal proofs with Yosys, ABC and Bitwuzla that the processor, a datapath made "
+            "of gates and a multiplier follow their descriptions for every input. The proofs "
+            "noticed all 32 planted mistakes.",
         ],
-        "stack": "Verilog · MIPS assembly · Icarus Verilog · MARS",
+        "stack": "Verilog · MIPS assembly · Yosys · Icarus Verilog · MARS",
         # Same reason as above: the one-page CV has no room for it. Since
         # 2026-10-22 it is on the CV page only: ada-llm-gnn took its place in the
         # three-page PDF, which is full.

@@ -4,16 +4,12 @@
 
 Writes assets/img/cse331-card.png at 1600x900.
 
-Two panels: the MIPS assembly written for assignment 1 on the left, and
-the same algorithm's output coming out of the processor built in
-assignment 3 on the right. That is the whole point of the repository in
-one picture -- the program and the machine it runs on were both written
-for the same course.
-
-The figure is drawn rather than screenshotted, and the numbers in it are
-the ones the assignment 1 brief gives for "Hello World 123". They are
-checked by two testbenches in the repository; if they ever stop matching,
-the tests fail there rather than this figure quietly going stale.
+Two panels: a function of the MIPS program from assignment 1 on the left,
+and on the right the screen when the processor from assignment 3 runs that
+program, word for word. The figure is drawn rather than screenshotted. What
+stands on the right is the output of tb/tb_program.v for the line "Hello
+World 123", and tb/against_mars.py in the repository checks that MARS
+prints the same.
 """
 
 import pathlib
@@ -76,7 +72,7 @@ def main():
         [("countVowels", CYAN), (":", TEXT)],
         [("        addi  ", TEXT), ("$sp, $sp, -12", TEXT)],
         [("        sw    ", TEXT), ("$ra, 0($sp)", TEXT)],
-        [("", TEXT)],
+        [("        ...", FAINT)],
         [("loop:   lb    ", TEXT), ("$t0, 0($s2)", TEXT)],
         [("        beq   ", TEXT), ("$t0, $zero, done", TEXT)],
         [("        move  ", TEXT), ("$a0, $t0", TEXT)],
@@ -85,8 +81,8 @@ def main():
         [("        addi  ", TEXT), ("$s3, $s3, 1", TEXT)],
         [("next:   addi  ", TEXT), ("$s2, $s2, 1", TEXT)],
         [("        j     ", ORANGE), ("loop", CYAN)],
-        [("", TEXT)],
         [("done:   move  ", TEXT), ("$v0, $s3", TEXT)],
+        [("        ...", FAINT)],
         [("        jr    ", ORANGE), ("$ra", TEXT)],
     ]
     fm = mono(25)
@@ -108,29 +104,30 @@ def main():
     d.text((rx + panel_w - 216, top + 16), "single-cycle", font=mono(22), fill=FAINT)
 
     y = top + 86
-    d.text((rx + 30, y), "$ vvp tb_text.vvp", font=mono(25), fill=DIM)
-    y += 48
-    d.text((rx + 30, y), "the assignment 1 algorithm,", font=mono(24), fill=FAINT)
-    y += 32
-    d.text((rx + 30, y), "on the assignment 3 CPU", font=mono(24), fill=FAINT)
-    y += 54
+    screen = [
+        [("Enter text: ", DIM), ("Hello World 123", TEXT)],
+        [("Characters: ", DIM), ("15", GREEN)],
+        [("Vowels: ", DIM), ("3", GREEN)],
+        [("Consonants: ", DIM), ("7", GREEN)],
+        [("Digits: ", DIM), ("3", GREEN)],
+        [("Spaces: ", DIM), ("2", GREEN)],
+        [("Uppercase: ", DIM), ("HELLO WORLD 123", GREEN)],
+    ]
+    fs = mono(26)
+    for parts in screen:
+        x = rx + 30
+        for txt, col in parts:
+            d.text((x, y), txt, font=fs, fill=col)
+            x += d.textlength(txt, font=fs)
+        y += 40
 
-    d.text((rx + 30, y), '"Hello World 123"', font=mono(26), fill=TEXT)
-    y += 50
-
-    counts = [("characters", "15"), ("vowels", "3"), ("consonants", "7"),
-              ("digits", "3"), ("spaces", "2")]
-    fc = mono(26)
-    for name, val in counts:
-        d.text((rx + 56, y), name, font=fc, fill=DIM)
-        d.text((rx + 300, y), val, font=mono_b(26), fill=GREEN)
-        y += 38
-
-    y += 18
-    bx = rx + 30
-    d.rounded_rectangle([bx, y, bx + 250, y + 44], radius=22,
+    y += 34
+    d.text((rx + 30, y), "1,778 instructions", font=mono(24), fill=FAINT)
+    y += 52
+    label = "SAME SCREEN AS ON MARS"
+    d.rounded_rectangle([rx + 30, y, rx + 98 + d.textlength(label, font=mono(24)), y + 44], radius=22,
                         fill=(24, 52, 44), outline=GREEN, width=2)
-    d.text((bx + 34, y + 8), "RESULT: PASS", font=mono(24), fill=GREEN)
+    d.text((rx + 64, y + 8), label, font=mono(24), fill=GREEN)
 
     # ---- the arrow between them --------------------------------------
     ax = lx + panel_w + gap // 2
@@ -153,7 +150,7 @@ def main():
         d.text((x + 26, fy), label, font=ff, fill=FAINT)
         x += 26 + d.textlength(label, font=ff) + 54
 
-    d.text((W - 340, fy), "370 CHECKS", font=mono(24), fill=GREEN)
+    d.text((W - 340, fy), "3 PROOFS", font=mono(24), fill=GREEN)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, optimize=True)

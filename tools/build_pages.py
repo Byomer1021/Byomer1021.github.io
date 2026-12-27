@@ -70,7 +70,7 @@ PAGES = [
      "A programming language for subscription billing whose type checker works out every currency by itself. Hand-written, tested with 20,000 random programs, running live in the browser."),
     ("cse331", "projects/cse331/index.html", "projects",
      "cse331-computer-organization — Ömer Can Atlı",
-     "A MIPS text analyzer in assembly, a gate-level datapath, a single-cycle MIPS32 CPU that runs the assembly program, and a sequential multiplier."),
+     "A program in MIPS assembly and the processor that runs it. A solver has shown for every input that the processor, a datapath made of gates and a multiplier do what their descriptions say."),
     ("floorplan", "projects/floorplan/index.html", "projects",
      "floorplan-parser — Ömer Can Atlı",
      "Raster floor plans to walls, doors, windows, rooms and a room graph with classical image processing only, measured once on a held-out test split."),

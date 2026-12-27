@@ -9,12 +9,12 @@
 
 <div class="flex flex-wrap items-center gap-space-sm">
 <h1 class="font-headline-xl text-[32px] leading-[40px] md:text-headline-xl text-tertiary-fixed-dim tracking-tight">cse331-computer-organization</h1>
-<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);">370 CHECKS</span>
+<span class="font-label-code-sm text-label-code-sm text-tertiary-fixed-dim tracking-widest uppercase px-2.5 py-1 rounded-full bg-surface-container-lowest" style="border: 1px solid rgba(105,246,185,0.35);">3 PROOFS</span>
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">A MIPS program written in assembly, and the processor built from gates to run it. Four Computer Organization assignments: a text analyzer, a gate-level datapath, a full single-cycle MIPS32 CPU, and a sequential multiplier — every one of them with a self-checking testbench that actually runs.</span>
-<span data-lang="tr">Assembly ile yazılmış bir MIPS programı ve onu çalıştırmak için kapılardan kurulmuş işlemci. Dört Bilgisayar Organizasyonu ödevi: metin analizcisi, kapı seviyesi datapath, tam tek çevrimli MIPS32 işlemcisi ve sıralı çarpan — her birinin gerçekten çalışan, kendi kendini denetleyen testbench'i var.</span>
+<span data-lang="en">A program in MIPS assembly and a processor in Verilog that runs it, from four assignments of one course. The processor, a datapath made of gates and a multiplier are no longer only tested. For each of them a solver has shown that it does what its description says, for every input.</span>
+<span data-lang="tr">MIPS assembly ile yazılmış bir program ve onu çalıştıran, Verilog'da yazılmış bir işlemci. Bir dersin dört ödevi. İşlemci, kapılardan kurulan datapath ve çarpan artık sadece test edilmiş değil. Bir çözücü her biri için, tarifinde yazanı her girdide yaptığını gösterdi.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
@@ -30,24 +30,24 @@
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">370</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">self-checking assertions</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">kendi kendini denetleyen kontrol</span>
+<span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim"><span data-lang="en">2<sup>32</sup></span><span data-lang="tr">2<sup>32</sup></span></span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">instruction words covered by the proof</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">kanıtın kapsadığı komut kelimesi</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary">36</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">MIPS instructions implemented</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">uygulanmış MIPS komutu</span>
+<span class="font-label-code-md text-label-code-md text-primary">300 / 300</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">random programs agree with MARS</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">rastgele program MARS'la aynı</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-secondary">32</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">full adders in one 32-bit add</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">tam toplayıcı, tek 32-bit toplamada</span>
+<span class="font-label-code-md text-label-code-md text-secondary">32 / 32</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">planted mistakes noticed by the proofs</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">yerleştirilen hatayı kanıtlar fark etti</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">3</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">tools written to test the work</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">işi test etmek için yazılan araç</span>
+<span class="font-label-code-md text-label-code-md text-primary-fixed-dim">43</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">MIPS instructions</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">MIPS komutu</span>
 </div>
 </div>
 </header>
@@ -55,79 +55,64 @@
 <!-- ============================ HERO ============================ -->
 <section class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
 <div class="bg-black flex items-center justify-center">
-<img alt="The assignment 1 assembly on the left, its output from the assignment 3 processor on the right" class="w-full h-auto" data-alt-en="The assignment 1 assembly on the left, its output from the assignment 3 processor on the right" data-alt-tr="Solda Ödev 1 assembly kodu, sağda aynı algoritmanın Ödev 3 işlemcisinden çıkan sonucu" loading="lazy" src="/assets/img/cse331-card.png"/>
+<img alt="The assignment 1 assembly on the left, the screen it fills when the assignment 3 processor runs it on the right" class="w-full h-auto" data-alt-en="The assignment 1 assembly on the left, the screen it fills when the assignment 3 processor runs it on the right" data-alt-tr="Solda Ödev 1'in assembly kodu, sağda bu kodu Ödev 3'ün işlemcisi çalıştırınca ekrana yazdıkları" loading="lazy" src="/assets/img/cse331-card.png"/>
 </div>
 <div class="p-space-md bg-surface-container-low/60 backdrop-blur-md" style="border-top: 1px solid rgba(255,255,255,0.08);">
 <p class="font-body-sm text-body-sm text-outline max-w-4xl leading-relaxed">
-<span data-lang="en">Left: the counting routine from the assembly program. Right: the same algorithm's answers coming out of the processor, checked by a testbench. The two were written eight weeks apart for different assignments, and they agree.</span>
-<span data-lang="tr">Solda: assembly programındaki sayma rutini. Sağda: aynı algoritmanın işlemciden çıkan cevapları, testbench tarafından doğrulanmış. İkisi farklı ödevler için sekiz hafta arayla yazıldı ve birbirini tutuyor.</span>
+<span data-lang="en">Left: a function of the program from assignment 1. Right: what the processor from assignment 3 writes on the screen when it runs that program, exactly as the simulator of the course does.</span>
+<span data-lang="tr">Solda: Ödev 1'deki programın bir fonksiyonu. Sağda: Ödev 3'ün işlemcisi o programı çalıştırınca ekrana yazdıkları. Dersin simülatörünün yazdığıyla birebir aynı.</span>
 </p>
 </div>
 </section>
 
-<!-- ============================ THE FOUR ============================ -->
+<!-- ============================ VERSION 1 ============================ -->
 <section class="flex flex-col gap-space-lg">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Four assignments, and how they actually relate</span>
-<span data-lang="tr">Dört ödev ve aralarındaki gerçek ilişki</span>
+<span data-lang="en">370 checks passed and three things were wrong</span>
+<span data-lang="tr">370 kontrol geçti, üç şey yanlıştı</span>
 </h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">They are not one codebase that grows. Assignments 2 and 3 build the same kind of machine at deliberately different levels, and their briefs are explicit about it — so the second does not reuse the first's code, because doing that would write it against its own brief.</span>
-<span data-lang="tr">Bunlar büyüyen tek bir kod tabanı değil. Ödev 2 ve 3 aynı tür makineyi kasıtlı olarak farklı seviyelerde kuruyor ve brief'ler bunu açıkça söylüyor — bu yüzden ikincisi birincisinin kodunu kullanmıyor, kullanmak onu kendi brief'ine aykırı yazmak olurdu.</span>
+<span data-lang="en">The first version of this page led with 370 checks, all of them passing. That was true. But a test only covers what its author thought of, and these three were not thought of.</span>
+<span data-lang="tr">Bu sayfanın ilk hâli 370 kontrolle açılıyordu, hepsi geçiyordu. Bu doğruydu. Ama bir test ancak yazanın aklına geleni sınar ve şu üçü akla gelmemişti.</span>
 </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
 
-<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
-<div class="overflow-x-auto">
-<table class="w-full font-body-md text-body-md min-w-[640px]">
-<thead>
-<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
-<th class="text-left p-space-md font-normal"></th>
-<th class="text-left p-space-md font-normal">Assignment 2</th>
-<th class="text-left p-space-md font-normal">Assignment 3</th>
-</tr>
-</thead>
-<tbody class="text-on-surface-variant">
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
-<span data-lang="en">scope</span><span data-lang="tr">kapsam</span>
-</td>
-<td class="p-space-md">
-<span data-lang="en">Datapath only — no PC, no memory; the instruction is an input</span>
-<span data-lang="tr">Sadece datapath — PC yok, bellek yok; komut bir girdi</span>
-</td>
-<td class="p-space-md">
-<span data-lang="en">Whole processor — fetch, memory, branches, jumps</span>
-<span data-lang="tr">Tam işlemci — getirme, bellek, dallanma, atlama</span>
-</td>
-</tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
-<span data-lang="en">instructions</span><span data-lang="tr">komutlar</span>
-</td>
-<td class="p-space-md">
-<span data-lang="en">11, all ALU</span><span data-lang="tr">11 tane, hepsi ALU</span>
-</td>
-<td class="p-space-md">
-<span data-lang="en">36, including shifts, six branches and jal/jalr</span>
-<span data-lang="tr">36 tane; kaydırmalar, altı dallanma ve jal/jalr dahil</span>
-</td>
-</tr>
-<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
-<td class="p-space-md text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
-<span data-lang="en">style</span><span data-lang="tr">stil</span>
-</td>
-<td class="p-space-md text-on-surface">
-<span data-lang="en"><code class="text-error">assign</code> forbidden. A 32-bit adder is 32 full adders chained by their carries.</span>
-<span data-lang="tr"><code class="text-error">assign</code> yasak. 32-bit toplayıcı, taşımalarıyla zincirlenmiş 32 tam toplayıcı.</span>
-</td>
-<td class="p-space-md text-on-surface">
-<span data-lang="en"><code class="text-tertiary-fixed-dim">assign</code> preferred. The same adder is one line.</span>
-<span data-lang="tr"><code class="text-tertiary-fixed-dim">assign</code> tercih ediliyor. Aynı toplayıcı tek satır.</span>
-</td>
-</tr>
-</tbody>
-</table>
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase"><span data-lang="en">DATAPATH</span><span data-lang="tr">DATAPATH</span></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">A sign where none belongs</span>
+<span data-lang="tr">Olmaması gereken işaret</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><code>ori $1, $0, 0x8001</code> gave <code class="text-error">0xFFFF8001</code>. The diagram in the brief extends the sign of every immediate. MIPS32 fills with zeros for <code>andi</code>, <code>ori</code> and <code>xori</code>.</span>
+<span data-lang="tr"><code>ori $1, $0, 0x8001</code>, <code class="text-error">0xFFFF8001</code> veriyordu. Ödev metnindeki çizim her sabitin işaretini genişletiyor. MIPS32 ise <code>andi</code>, <code>ori</code> ve <code>xori</code> için sıfırla dolduruyor.</span>
+</p>
 </div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase"><span data-lang="en">DATAPATH AND PROCESSOR</span><span data-lang="tr">DATAPATH VE İŞLEMCİ</span></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">Answers to unknown questions</span>
+<span data-lang="tr">Bilinmeyen soruya cevap</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">An instruction that the processor does not have still wrote a register. For <code>movz</code> it was the sum of the two operands. Now nothing changes, and an output says that the instruction is unknown.</span>
+<span data-lang="tr">İşlemcide olmayan bir komut yine de bir yazmaca yazıyordu. <code>movz</code> için bu, iki işlenenin toplamıydı. Artık hiçbir şey değişmiyor ve bir çıkış komutun bilinmediğini söylüyor.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase"><span data-lang="en">MULTIPLIER</span><span data-lang="tr">ÇARPAN</span></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span data-lang="en">One cycle too late</span>
+<span data-lang="tr">Bir çevrim geç</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The operands were read one cycle after the start signal. Whoever took them away together with the signal got the product of something else. The testbench never did that.</span>
+<span data-lang="tr">İşlenenler başlatma sinyalinden bir çevrim sonra okunuyordu. Onları sinyalle birlikte çeken, başka bir şeyin çarpımını alıyordu. Testbench bunu hiç yapmamıştı.</span>
+</p>
+</div>
+
 </div>
 </section>
 
@@ -139,42 +124,139 @@
 </h2>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
-<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-md min-w-0">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">Assignment 1 is a MIPS program. Assignment 3 is a MIPS processor. So the processor runs the program — which is the one link across these four that is worth building rather than asserting.</span>
-<span data-lang="tr">Ödev 1 bir MIPS programı. Ödev 3 bir MIPS işlemcisi. O hâlde işlemci programı çalıştırsın — bu dördü arasında iddia etmek yerine gerçekten kurulmaya değer tek bağ bu.</span>
+<span data-lang="en">Assignment 1 is a MIPS program and assignment 3 is a MIPS processor, so one should run the other. The first version could only run a rewritten copy, because loading single bytes and <code>syscall</code> were missing. Both are there now, along with the other loads and stores for bytes and halfwords. The original runs word for word.</span>
+<span data-lang="tr">Ödev 1 bir MIPS programı, Ödev 3 bir MIPS işlemcisi, o hâlde biri diğerini çalıştırmalı. İlk sürüm bunu ancak yeniden yazılmış bir kopyayla yapabiliyordu, çünkü tek bayt okuma ve <code>syscall</code> yoktu. Artık ikisi de var, bayt ve yarım kelime için diğer okuma ve yazma komutlarıyla birlikte. Programın aslı kelimesi kelimesine çalışıyor.</span>
 </p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">Not the same source. The assembly version walks a byte string with <code>lb</code> and talks to the user with <code>syscall</code>, and this CPU implements neither. The algorithm is identical; the string is stored one character per word and the counts are left in memory for the testbench to read.</span>
-<span data-lang="tr">Aynı kaynak değil. Assembly sürümü bir bayt dizisini <code>lb</code> ile geziyor ve kullanıcıyla <code>syscall</code> ile konuşuyor; bu işlemci ikisini de uygulamıyor. Algoritma birebir aynı; dizgi karakter başına bir word olarak saklanıyor ve sayımlar testbench'in okuması için bellekte bırakılıyor.</span>
+<span data-lang="en">MARS, the simulator of the course, was written by other people. That makes it a good second opinion. It gets the same machine code, and what the two put on the screen has to be identical, also for lines that are longer than the buffer.</span>
+<span data-lang="tr">Dersin simülatörü MARS'ı başkaları yazdı. Bu onu iyi bir ikinci görüş yapıyor. Aynı makine kodunu alıyor ve ikisinin ekrana yazdığı birebir aynı olmak zorunda, tampondan uzun satırlarda bile.</span>
 </p>
 <p class="font-body-md text-body-md text-outline leading-relaxed">
-<span data-lang="en">Every expected count in that testbench was produced by running the MARS version on the same string, not by counting by hand. On one row the two implementations agreed and the number I had written in the testbench was the thing that was wrong.</span>
-<span data-lang="tr">O testbench'teki her beklenen sayı, MARS sürümünü aynı dizgiyle çalıştırarak üretildi; elle sayılarak değil. Bir satırda iki uygulama hemfikirdi ve testbench'e elimle yazdığım sayı yanlış olandı.</span>
+<span data-lang="en">Then come random programs that mix all 43 instructions, with loops, calls and branches in both directions. At the end every register and every word of the data memory is compared.</span>
+<span data-lang="tr">Ardından 43 komutun hepsini karıştıran rastgele programlar geliyor. İçlerinde döngüler, çağrılar ve iki yöne giden dallanmalar var. Sonunda her yazmaç ve veri belleğinin her kelimesi karşılaştırılıyor.</span>
 </p>
 </div>
 
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest min-w-0" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="px-space-md py-space-2xs bg-surface-container-low/40 font-label-code-sm text-label-code-sm text-outline tracking-widest" style="border-bottom: 1px solid rgba(255,255,255,0.06);">against_mars.py --programs 300</div>
+<pre class="p-space-md overflow-x-auto font-label-code-md text-label-code-md text-on-surface-variant"><code><span class="text-tertiary-fixed-dim">pass</span>  the assignment 1 program
+        165 lines of text
+     27,016 characters on the screen
+  1,317,917 instructions
+
+<span class="text-tertiary-fixed-dim">pass</span>  random programs
+  300 of 300 agree in every register
+      and every word of memory
+  387,961 instructions executed
+  least used: or, 1,620 times
+
+<span class="text-tertiary-fixed-dim">RESULT: PASS</span></code></pre>
+</div>
+</div>
+</section>
+
+<!-- ============================ PROOF ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Every input at once</span>
+<span data-lang="tr">Bütün girdiler bir arada</span>
+</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+<div class="flex flex-col gap-space-md min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">Tests and random programs try some cases. To cover all of them, the processor got a second description: one line per instruction, written from the definition of MIPS32, without control signals and without an ALU.</span>
+<span data-lang="tr">Testler ve rastgele programlar bazı durumları dener. Hepsini kapsamak için işlemcinin ikinci bir tarifi yazıldı: komut başına bir satır, MIPS32'nin tanımından, kontrol sinyali ve ALU olmadan.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">A solver then looks for any instruction word, any register contents and any address where one step of the processor differs from its description. It has shown that there is none. The datapath made of gates went through the same.</span>
+<span data-lang="tr">Sonra bir çözücü, işlemcinin bir adımının tarifinden ayrıldığı bir komut kelimesi, yazmaç içeriği ve adres arıyor. Böyle bir durum olmadığını gösterdi. Kapılardan kurulan datapath de aynı yoldan geçti.</span>
+</p>
+<p class="font-body-md text-body-md text-outline leading-relaxed">
+<span data-lang="en">The multiplier needs 35 cycles for a product, so its proof goes by induction. It shows that what holds in one cycle also holds in the next. All three proofs together take about half a minute on a laptop.</span>
+<span data-lang="tr">Çarpan bir çarpım için 35 çevrim istiyor, o yüzden kanıtı tümevarımla ilerliyor. Bir çevrimde doğru olanın sonrakinde de doğru kaldığını gösteriyor. Üç kanıt birlikte bir dizüstünde yarım dakika kadar sürüyor.</span>
+</p>
+</div>
+
+<div class="flex flex-col gap-space-md min-w-0">
 <div class="rounded-xl overflow-hidden bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.1);">
-<div class="px-space-md py-space-2xs bg-surface-container-low/40 font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase" style="border-bottom: 1px solid rgba(255,255,255,0.06);">tb_textanalyze.v</div>
-<pre class="p-space-md overflow-x-auto font-label-code-md text-label-code-md text-on-surface-variant"><code>=== the assignment 1 algorithm,
-    on the assignment 3 CPU ===
+<div class="px-space-md py-space-2xs bg-surface-container-low/40 font-label-code-sm text-label-code-sm text-outline tracking-widest" style="border-bottom: 1px solid rgba(255,255,255,0.06);">cpu_spec.v</div>
+<pre class="p-space-md overflow-x-auto font-label-code-md text-label-code-md text-on-surface-variant"><code><span class="text-outline">// by funct</span>
+6'h21: begin dest = rd_n; value = rs + rt; end      <span class="text-outline">// addu</span>
+6'h03: begin dest = rd_n; value = rt_s &gt;&gt;&gt; sa; end  <span class="text-outline">// sra</span>
 
-  "Hello World 123"
-        characters   <span class="text-tertiary-fixed-dim">15</span>
-        vowels        <span class="text-tertiary-fixed-dim">3</span>
-        consonants    <span class="text-tertiary-fixed-dim">7</span>
-        digits        <span class="text-tertiary-fixed-dim">3</span>
-        spaces        <span class="text-tertiary-fixed-dim">2</span>
+<span class="text-outline">// by opcode</span>
+6'h04: if (rs == rt) next = near;                   <span class="text-outline">// beq</span>
+6'h0D: begin dest = rt_n; value = rs | zimm; end    <span class="text-outline">// ori</span></code></pre>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(105,246,185,0.25);">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">What a proof cannot see is a misunderstanding that sits in the design and in its description alike. That is why MARS stays in the test run.</span>
+<span data-lang="tr">Kanıtın göremeyeceği şey, tasarımda ve tarifinde aynı anda bulunan bir yanlış anlamadır. MARS bu yüzden testlerde kalıyor.</span>
+</p>
+</div>
+</div>
+</div>
+</section>
 
-  "MIPS Assembly 2025"
-        characters   <span class="text-tertiary-fixed-dim">18</span>
-        vowels        <span class="text-tertiary-fixed-dim">3</span>
-        consonants    <span class="text-tertiary-fixed-dim">9</span>
-        digits        <span class="text-tertiary-fixed-dim">4</span>
-        spaces        <span class="text-tertiary-fixed-dim">2</span>
+<!-- ============================ MISTAKES ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">Would they notice a mistake?</span>
+<span data-lang="tr">Bir hatayı fark ederler miydi?</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">A check that never fails says nothing. So a script puts small mistakes into the designs, one at a time, and records who notices. The tests of the first version found 7 of the 32. Today's tests find 18 of them. The random programs see 16 of the 21 in the processor. The proofs found 32 of 32.</span>
+<span data-lang="tr">Hiç başarısız olmayan bir kontrol bir şey söylemez. O yüzden bir betik tasarımlara teker teker küçük hatalar koyuyor ve kimin fark ettiğini yazıyor. İlk sürümün testleri 32 hatanın 7 tanesini buldu. Bugünkü testler 18 tanesini buluyor. Rastgele programlar işlemcideki 21 hatanın 16 tanesini görüyor. Kanıtlar 32 hatanın 32'sini de buldu.</span>
+</p>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.1);">
+<!-- FIGURE:cse331-mistakes -->
+</div>
+<p class="font-body-sm text-body-sm text-outline max-w-3xl leading-relaxed">
+<span data-lang="en">One cell is one mistake. Examples: a shift that forgets the sign, a branch that cannot go backwards, a carry that gets lost. The three defects of the first version are among them. <a class="text-primary hover:text-white transition-colors" href="https://github.com/Byomer1021/cse331-computer-organization/blob/main/proofs/mistakes.py" rel="noreferrer" target="_blank">mistakes.py</a> has the whole list.</span>
+<span data-lang="tr">Bir kare bir hata. Örnekler: işareti unutan bir kaydırma, geriye gidemeyen bir dallanma, kaybolan bir elde. İlk sürümün üç kusuru da aralarında. Listenin tamamı <a class="text-primary hover:text-white transition-colors" href="https://github.com/Byomer1021/cse331-computer-organization/blob/main/proofs/mistakes.py" rel="noreferrer" target="_blank">mistakes.py</a> içinde.</span>
+</p>
+</section>
 
-  <span class="text-tertiary-fixed-dim">30 passed, 0 failed
-  RESULT: PASS</span></code></pre>
+<!-- ============================ FPGA ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">What the rules cost on a chip</span>
+<span data-lang="tr">Kuralların çipteki bedeli</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">The briefs ask for gates only in one assignment and for one instruction per cycle in another. Placed on a small FPGA, both rules get a price.</span>
+<span data-lang="tr">Ödev metinleri birinde sadece kapı istiyor, bir diğerinde çevrim başına bir komut. Küçük bir FPGA'ya yerleştirince iki kuralın da bir fiyatı oluyor.</span>
+</p>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-space-lg items-start">
+<div class="lg:col-span-3 min-w-0 rounded-xl overflow-hidden bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="p-space-md">
+<!-- FIGURE:cse331-fpga -->
+</div>
+<div class="p-space-md bg-surface-container-low/40" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+<span data-lang="en">Lattice ECP5, placed with Yosys and nextpnr. The clock is calculated from the delays of the chip, as the median of 9 placements. No design has run on a real board.</span>
+<span data-lang="tr">Lattice ECP5, Yosys ve nextpnr ile yerleştirildi. Saat, çipin gecikmelerinden hesaplanıyor, 9 yerleştirmenin ortancası. Hiçbir tasarım gerçek bir kartta çalışmadı.</span>
+</p>
+</div>
+</div>
+
+<div class="lg:col-span-2 flex flex-col gap-space-md min-w-0">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><b class="text-on-surface font-medium">Gates only.</b> The adder made of 32 full adders is 3.9 times larger and 3.3 times slower than <code>a + b</code>. The chip has fast wires for carries, and the tools use them only if they can see an addition.</span>
+<span data-lang="tr"><b class="text-on-surface font-medium">Sadece kapı.</b> 32 tam toplayıcıdan kurulan toplayıcı, <code>a + b</code>'den 3,9 kat büyük ve 3,3 kat yavaş. Çipte elde için hızlı teller var ve araçlar onları ancak bir toplama gördüğünde kullanıyor.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><b class="text-on-surface font-medium">One cycle for everything.</b> The clock waits for the slowest instruction. In 9 of 9 placements that was a load, which walks through the program memory, the registers, the ALU, the data memory and back. The processor ends up at 26 MHz.</span>
+<span data-lang="tr"><b class="text-on-surface font-medium">Her şeye bir çevrim.</b> Saat en yavaş komutu bekliyor. 9 yerleştirmenin dokuzunda da bu bir bellek okumasıydı. Program belleğinden, yazmaçlardan, ALU'dan, veri belleğinden geçip geri dönüyor. İşlemci 26 MHz'de kalıyor.</span>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en"><b class="text-on-surface font-medium">One bit at a time.</b> The multiplier needs 172 ns for a product. Four DSP blocks need 12 ns. In return it uses no DSP block and does not slow down the clock of what is around it.</span>
+<span data-lang="tr"><b class="text-on-surface font-medium">Teker teker bitler.</b> Çarpan bir çarpım için 172 ns istiyor. Dört DSP bloğu 12 ns istiyor. Buna karşılık hiç DSP bloğu kullanmıyor ve çevresindekilerin saatini yavaşlatmıyor.</span>
+</p>
 </div>
 </div>
 </section>
@@ -187,22 +269,22 @@
 </h2>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
-<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-md min-w-0">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">Two tests failed on the first run of the CPU: <code>sra</code> and <code>srav</code> returned <code>0x08000000</code> where <code>0xF8000000</code> was expected. An arithmetic right shift behaving as a logical one — the sign bit was not being copied in.</span>
-<span data-lang="tr">İşlemcinin ilk çalıştırmasında iki test patladı: <code>sra</code> ve <code>srav</code>, <code>0xF8000000</code> beklenen yerde <code>0x08000000</code> döndürdü. Aritmetik sağa kaydırma mantıksal gibi davranıyordu — işaret biti içeri kopyalanmıyordu.</span>
+<span data-lang="en">The tests of the first version did catch one bug worth showing. <code>sra</code> shifts to the right and copies the sign bit in. It returned <code>0x08000000</code> where <code>0xF8000000</code> was expected.</span>
+<span data-lang="tr">İlk sürümün testleri göstermeye değer bir hatayı yakalamıştı. <code>sra</code> sağa kaydırır ve işaret bitini içeri kopyalar. <code>0xF8000000</code> beklenen yerde <code>0x08000000</code> döndürdü.</span>
 </p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">The shifter did use <code>$signed(a) &gt;&gt;&gt; shamt</code>, which is the advice everyone gives. It was still wrong. Signedness in Verilog is a property of the whole expression, not of one branch: the other arms of that conditional are unsigned, so the result type is unsigned and the <code>$signed()</code> is coerced straight back.</span>
-<span data-lang="tr">Kaydırıcıda zaten herkesin önerdiği <code>$signed(a) &gt;&gt;&gt; shamt</code> yazıyordu. Yine de yanlıştı. Verilog'da işaretlilik tek bir dalın değil, ifadenin bütününün özelliği: o koşullu ifadenin diğer kolları işaretsiz olduğu için sonuç tipi işaretsiz oluyor ve <code>$signed()</code> anında geri dönüştürülüyor.</span>
+<span data-lang="en">The code already said <code>$signed(a) &gt;&gt;&gt; shamt</code>, which is the usual advice. In Verilog, though, signedness belongs to the whole expression. The other arms of the conditional are unsigned, so everything becomes unsigned and the sign is gone again.</span>
+<span data-lang="tr">Kodda zaten her yerde önerilen <code>$signed(a) &gt;&gt;&gt; shamt</code> yazıyordu. Ama Verilog'da işaretlilik ifadenin bütününe ait. Koşulun diğer kolları işaretsiz olduğu için hepsi işaretsiz oluyor ve işaret yine kayboluyor.</span>
 </p>
 <p class="font-body-md text-body-md text-outline leading-relaxed">
-<span data-lang="en">Moving the arithmetic shift into its own continuous assignment gives it a self-contained signed context. Two lines changed; nothing else in the design did.</span>
-<span data-lang="tr">Aritmetik kaydırmayı kendi sürekli atamasına taşımak ona kendi içinde kapalı bir işaretli bağlam veriyor. İki satır değişti; tasarımda başka hiçbir şey değişmedi.</span>
+<span data-lang="en">In an assignment of its own the shift stays signed.</span>
+<span data-lang="tr">Kendi atamasında kaydırma işaretli kalıyor.</span>
 </p>
 </div>
 
-<div class="rounded-xl overflow-hidden bg-surface-container-lowest" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest min-w-0" style="border: 1px solid rgba(255,255,255,0.1);">
 <pre class="p-space-md overflow-x-auto font-label-code-md text-label-code-md text-on-surface-variant"><code><span class="text-error">// wrong: the unsigned arms make the
 // whole expression unsigned</span>
 assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
@@ -210,8 +292,7 @@ assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
          : (mode == 2'b10) ? <span class="text-error">($signed(a) &gt;&gt;&gt; shamt)</span>
          : a;
 
-<span class="text-tertiary-fixed-dim">// right: its own assignment, its own
-// signed context</span>
+<span class="text-tertiary-fixed-dim">// right: an assignment of its own</span>
 <span class="text-secondary">wire signed</span> [31:0] a_signed = a;
 <span class="text-secondary">wire</span>        [31:0] sra_y    = a_signed &gt;&gt;&gt; shamt;
 
@@ -223,43 +304,109 @@ assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
 </div>
 </section>
 
+<!-- ============================ THE FOUR ============================ -->
+<section class="flex flex-col gap-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+<span data-lang="en">The same machine at two levels</span>
+<span data-lang="tr">Aynı makine, iki seviye</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+<span data-lang="en">The four assignments are not one project that grows. Assignments 2 and 3 build the same kind of machine twice, because their briefs ask for opposite styles. So the second one does not reuse the first one's code.</span>
+<span data-lang="tr">Dört ödev büyüyen tek bir proje değil. Ödev 2 ve 3 aynı tür makineyi iki kez kuruyor, çünkü metinleri zıt yazım biçimleri istiyor. Bu yüzden ikincisi birincinin kodunu kullanmıyor.</span>
+</p>
+
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="w-full font-body-md text-body-md min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">Assignment 2</span><span data-lang="tr">Ödev 2</span></th>
+<th class="text-left p-space-md font-normal"><span data-lang="en">Assignment 3</span><span data-lang="tr">Ödev 3</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<span data-lang="en">scope</span><span data-lang="tr">kapsam</span>
+</td>
+<td class="p-space-md">
+<span data-lang="en">Datapath only. The instruction is an input</span>
+<span data-lang="tr">Sadece datapath. Komut bir girdi</span>
+</td>
+<td class="p-space-md">
+<span data-lang="en">Whole processor with fetch, memory, branches and jumps</span>
+<span data-lang="tr">Getirme, bellek, dallanma ve atlamalarıyla tam işlemci</span>
+</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<span data-lang="en">instructions</span><span data-lang="tr">komutlar</span>
+</td>
+<td class="p-space-md">
+<span data-lang="en">11, all of them for the ALU</span><span data-lang="tr">11 tane, hepsi ALU işi</span>
+</td>
+<td class="p-space-md">
+<span data-lang="en">43, among them loads and stores by size and <code>syscall</code></span>
+<span data-lang="tr">43 tane, boyuta göre okuma yazma ve <code>syscall</code> dahil</span>
+</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<span data-lang="en">style</span><span data-lang="tr">yazım</span>
+</td>
+<td class="p-space-md text-on-surface">
+<span data-lang="en"><code class="text-error">assign</code> is forbidden. A 32-bit adder is 32 full adders in a row.</span>
+<span data-lang="tr"><code class="text-error">assign</code> yasak. 32 bitlik toplayıcı, arka arkaya 32 tam toplayıcı.</span>
+</td>
+<td class="p-space-md text-on-surface">
+<span data-lang="en"><code class="text-tertiary-fixed-dim">assign</code> is preferred. The same adder is one line.</span>
+<span data-lang="tr"><code class="text-tertiary-fixed-dim">assign</code> tercih ediliyor. Aynı toplayıcı tek satır.</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
 <!-- ============================ BRIEFS ============================ -->
 <section class="flex flex-col gap-space-lg">
 <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-<span data-lang="en">Two briefs that cannot be implemented as written</span>
-<span data-lang="tr">Yazıldığı gibi uygulanamayan iki brief</span>
+<span data-lang="en">Two briefs that cannot be built as written</span>
+<span data-lang="tr">Yazıldığı gibi yapılamayan iki ödev metni</span>
 </h2>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
 
 <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">ASSIGNMENT 2</span>
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase"><span data-lang="en">ASSIGNMENT 2</span><span data-lang="tr">ÖDEV 2</span></span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">
 <span data-lang="en">A field that is not there</span>
 <span data-lang="tr">Var olmayan bir alan</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The ALU-control table gives <code>ALUOp=11</code> to <code>ANDI</code>, <code>ORI</code> and <code>XORI</code> together and says to tell them apart from <code>funct</code>. There is no <code>funct</code> in an I-type instruction — those six bits are the bottom of the immediate, so <code>andi $1,$2,0xFF</code> and <code>ori $1,$2,0xFF</code> are identical there.</span>
-<span data-lang="tr">ALU kontrol tablosu <code>ANDI</code>, <code>ORI</code> ve <code>XORI</code>'ye birlikte <code>ALUOp=11</code> veriyor ve bunları <code>funct</code>'tan ayırmayı söylüyor. I-type bir komutta <code>funct</code> diye bir şey yok — o altı bit immediate'in alt ucu, dolayısıyla <code>andi $1,$2,0xFF</code> ile <code>ori $1,$2,0xFF</code> orada birebir aynı.</span>
+<span data-lang="en">The table for the ALU control gives <code>andi</code>, <code>ori</code> and <code>xori</code> the same code and says that <code>funct</code> tells them apart. These instructions have no <code>funct</code>. Those six bits are the end of the immediate.</span>
+<span data-lang="tr">ALU kontrol tablosu <code>andi</code>, <code>ori</code> ve <code>xori</code>'ye aynı kodu veriyor ve bunları <code>funct</code>'ın ayırdığını söylüyor. Bu komutlarda <code>funct</code> yok. O altı bit sabitin son kısmı.</span>
 </p>
 <p class="font-body-md text-body-md text-outline leading-relaxed">
-<span data-lang="en">The ALU control takes the opcode as a third input instead, which keeps the brief's ALUOp table intact. The alternative was a wider ALUOp, which changes the control unit too.</span>
-<span data-lang="tr">Bunun yerine ALU kontrolü opcode'u üçüncü girdi olarak alıyor; böylece brief'in ALUOp tablosu olduğu gibi kalıyor. Alternatif, kontrol birimini de değiştiren daha geniş bir ALUOp'tu.</span>
+<span data-lang="en">So the ALU control gets the opcode as well, and the table of the brief stays as it is.</span>
+<span data-lang="tr">Bu yüzden ALU kontrolü opcode'u da alıyor, metindeki tablo olduğu gibi kalıyor.</span>
 </p>
 </div>
 
 <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 reveal" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">ASSIGNMENT 1</span>
+<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase"><span data-lang="en">ASSIGNMENT 1</span><span data-lang="tr">ÖDEV 1</span></span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">
 <span data-lang="en">500 characters in 200 bytes</span>
 <span data-lang="tr">200 bayta 500 karakter</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The brief asks for a line "up to 500 characters" and a buffer declared <code>.space 200</code>. Both are requirements, and they do not fit together.</span>
-<span data-lang="tr">Brief hem "500 karaktere kadar" bir satır hem de <code>.space 200</code> ile tanımlanmış bir tampon istiyor. İkisi de şart ve birbirine sığmıyor.</span>
+<span data-lang="en">The brief asks for lines of up to 500 characters and for a buffer declared as <code>.space 200</code>. One does not fit into the other.</span>
+<span data-lang="tr">Metin hem 500 karaktere kadar satırlar hem de <code>.space 200</code> ile tanımlanmış bir tampon istiyor. Biri diğerine sığmıyor.</span>
 </p>
 <p class="font-body-md text-body-md text-outline leading-relaxed">
-<span data-lang="en">The buffer is 501 bytes. A buffer that cannot hold the input it is specified to read is a defect rather than a style choice, so the functional requirement wins — written down at the point of the decision rather than left for a reader to notice.</span>
-<span data-lang="tr">Tampon 501 bayt. Okuması şart koşulan girdiyi tutamayan bir tampon, stil tercihi değil kusurdur; bu yüzden işlevsel gereksinim kazanıyor — kararın verildiği yere yazıldı, okuyanın fark etmesine bırakılmadı.</span>
+<span data-lang="en">The buffer has 501 bytes. One that cannot hold its input is a defect, and the reason stands next to that line in the source.</span>
+<span data-lang="tr">Tampon 501 bayt. Girdisini tutamayan bir tampon kusurdur, gerekçesi de kaynakta o satırın yanında duruyor.</span>
 </p>
 </div>
 
@@ -275,38 +422,35 @@ assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
 <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
 
 <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">NOT MEASURED</span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">No synthesis, no timing</span>
-<span data-lang="tr">Sentez yok, zamanlama yok</span>
+<span data-lang="en">No board</span>
+<span data-lang="tr">Kart yok</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">Quartus is the synthesis target the briefs name, and the designs are written to be synthesisable — but nothing here was put through it, so there are no area or frequency numbers, because none were measured.</span>
-<span data-lang="tr">Brief'lerin adını verdiği sentez hedefi Quartus ve tasarımlar sentezlenebilir olacak şekilde yazıldı — ama buradaki hiçbir şey oradan geçmedi; dolayısıyla alan ya da frekans sayısı yok, çünkü ölçülmedi.</span>
+<span data-lang="en">The clock speeds are calculated, not measured on hardware. The course uses Quartus, and nothing here has been through it.</span>
+<span data-lang="tr">Saat hızları hesap, donanımda ölçülmedi. Ders Quartus kullanıyor, buradaki hiçbir şey oradan geçmedi.</span>
 </p>
 </div>
 
 <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">A REAL COMPROMISE</span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">The memory an FPGA would not give</span>
-<span data-lang="tr">FPGA'nın vermeyeceği bellek</span>
+<span data-lang="en">The proofs have edges</span>
+<span data-lang="tr">Kanıtların sınırı var</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">The data memory reads asynchronously, which is what single-cycle execution needs and what a block RAM does not do. On real hardware this forces either a second cycle or a registered path. It is documented in the source rather than discovered later.</span>
-<span data-lang="tr">Veri belleği asenkron okuyor; tek çevrimli yürütmenin ihtiyacı bu, blok RAM'in yapmadığı da bu. Gerçek donanımda bu ya ikinci bir çevrim ya da kaydedilmiş bir yol gerektirir. Sonradan keşfedilmek yerine kaynağa yazıldı.</span>
+<span data-lang="en">The memories are outside of the proof of the processor. For the multiplier, the solver shows that it adds the right shifted copies. That this sum is <code>x * y</code> is checked for all pairs of 8-bit numbers.</span>
+<span data-lang="tr">Bellekler işlemcinin kanıtının dışında. Çarpanda çözücü, doğru kaydırılmış kopyaların toplandığını gösteriyor. Bu toplamın <code>x * y</code> olduğu, 8 bitlik sayıların bütün çiftlerinde denendi.</span>
 </p>
 </div>
 
 <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50" style="border: 1px solid rgba(255,255,255,0.08);">
-<span class="font-label-code-sm text-label-code-sm text-outline tracking-widest uppercase">DELIBERATELY ABSENT</span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">
-<span data-lang="en">No delay slot, no overflow trap</span>
-<span data-lang="tr">Gecikme yuvası yok, taşma tuzağı yok</span>
+<span data-lang="en">Not all of MIPS</span>
+<span data-lang="tr">MIPS'in tamamı değil</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">A taken branch redirects the next fetch immediately, where real MIPS executes the following instruction first. And <code>add</code> wraps instead of trapping, because there is no exception mechanism to trap into. Both are deviations from MIPS32, and both are written down.</span>
-<span data-lang="tr">Alınan bir dallanma sonraki getirmeyi hemen yönlendiriyor; gerçek MIPS ise önce bir sonraki komutu çalıştırır. Ve <code>add</code> tuzağa düşmek yerine taşıyor, çünkü düşecek bir istisna mekanizması yok. İkisi de MIPS32'den sapma ve ikisi de yazılı.</span>
+<span data-lang="en">Multiplication, division and exceptions are missing. <code>add</code> wraps around where real MIPS stops, and a taken branch jumps at once where real MIPS runs one more instruction first.</span>
+<span data-lang="tr">Çarpma, bölme ve istisnalar yok. Gerçek MIPS'in durduğu taşmada <code>add</code> başa sarıyor. Gerçek MIPS dallanmadan önce bir komut daha çalıştırır, burada atlama hemen oluyor.</span>
 </p>
 </div>
 
@@ -321,12 +465,12 @@ assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
 </h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
 
-<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/cse331-computer-organization/blob/main/assignment3-single-cycle-cpu/rtl/mips_cpu.v" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
-<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">memory</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">mips_cpu.v</span>
+<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/cse331-computer-organization/blob/main/proofs/cpu_spec.v" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">verified</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">cpu_spec.v</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">The processor top level: fetch, decode, execute, memory, write-back and next-PC selection, with every documented choice at the head of the file.</span>
-<span data-lang="tr">İşlemcinin en üst seviyesi: getirme, çözme, yürütme, bellek, geri yazma ve sonraki PC seçimi; her belgelenmiş karar dosyanın başında.</span>
+<span data-lang="en">What every instruction has to do, one line each. The processor is proven equal to this file.</span>
+<span data-lang="tr">Her komutun ne yapması gerektiği, komut başına bir satır. İşlemcinin bu dosyaya eşit olduğu kanıtlı.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>
@@ -334,12 +478,12 @@ assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
 </span>
 </a>
 
-<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/cse331-computer-organization/blob/main/assignment3-single-cycle-cpu/tools/assemble.py" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
-<span class="material-symbols-outlined text-[20px] text-primary-fixed-dim">build</span>
-<span class="font-headline-sm text-headline-sm text-on-surface">assemble.py</span>
+<a class="group flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors" href="https://github.com/Byomer1021/cse331-computer-organization/blob/main/assignment3-single-cycle-cpu/tb/against_mars.py" rel="noreferrer" style="border: 1px solid rgba(255,255,255,0.08);" target="_blank">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed-dim">compare_arrows</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">against_mars.py</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">A MIPS assembler for exactly the instruction set the CPU implements. Hand-written hex was the alternative, and a mistyped nibble there looks exactly like a CPU bug.</span>
-<span data-lang="tr">Tam olarak işlemcinin uyguladığı komut kümesi için bir MIPS assembler'ı. Alternatifi elle yazılmış hex'ti ve oradaki yanlış bir nibble, işlemci hatasına birebir benziyor.</span>
+<span data-lang="en">Writes random programs, runs them on MARS and on the processor, and compares everything that is left at the end.</span>
+<span data-lang="tr">Rastgele programlar yazıyor, onları MARS'ta ve işlemcide çalıştırıyor, sonunda geriye kalan her şeyi karşılaştırıyor.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>
@@ -351,8 +495,8 @@ assign y = (mode == 2'b00) ? (a &lt;&lt; shamt)
 <span class="material-symbols-outlined text-[20px] text-secondary">memory_alt</span>
 <span class="font-headline-sm text-headline-sm text-on-surface">slt32.v</span>
 <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-<span data-lang="en">Signed set-less-than from gates. Subtracting and testing the sign bit is wrong when the subtraction overflows; the answer is sign XOR overflow.</span>
-<span data-lang="tr">Kapılardan işaretli set-less-than. Çıkarıp işaret bitine bakmak, çıkarma taştığında yanlış sonuç verir; doğru cevap işaret XOR taşma.</span>
+<span data-lang="en">A signed comparison made of gates. Looking only at the sign of the difference goes wrong when the subtraction overflows.</span>
+<span data-lang="tr">Kapılardan işaretli karşılaştırma. Sadece farkın işaretine bakmak, çıkarma taştığında yanlış sonuç verir.</span>
 </p>
 <span class="flex items-center gap-space-2xs font-label-code-sm text-label-code-sm text-primary tracking-widest uppercase mt-auto pt-space-xs">
 <span data-lang="en">OPEN</span><span data-lang="tr">AÇ</span>
