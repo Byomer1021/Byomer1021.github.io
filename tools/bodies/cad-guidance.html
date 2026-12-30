@@ -13,12 +13,12 @@
 </div>
 
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-<span data-lang="en">An assistant inside FreeCAD for architecture students drawing their plans. A rule checker reads the drawing and lists what breaks the course rubric and the housing rules. A small language model running on the student's own laptop then explains each error, says how to fix it and answers the student's questions. The model never sees the drawing. It works only from the checker's report, so everything that gets measured is measured by code.</span>
-<span data-lang="tr">Planını çizen mimarlık öğrencisi için FreeCAD'in içinde çalışan bir asistan. Bir kural denetleyicisi çizimi okuyup dersin rubriğine ve konut kurallarına uymayan yerleri listeliyor. Öğrencinin kendi bilgisayarında çalışan küçük bir dil modeli her hatayı ve nasıl düzeltileceğini anlatıyor, öğrencinin sorularını da cevaplıyor. Model çizimi hiç görmüyor. Yalnız denetleyicinin raporuyla çalışıyor, yani ölçülen her şeyi kod ölçüyor.</span>
+<span data-lang="en">An assistant inside FreeCAD for architecture students drawing their plans. A rule checker reads the drawing and lists what breaks the course rubric and the housing rules. A small language model then explains each error, says how to fix it and answers the student's questions. It is a 1.29 GB file that runs on the student's own laptop, offline. The model never sees the drawing. It works only from the checker's report, so everything that gets measured is measured by code.</span>
+<span data-lang="tr">Planını çizen mimarlık öğrencisi için FreeCAD'in içinde çalışan bir asistan. Bir kural denetleyicisi çizimi okuyup dersin rubriğine ve konut kurallarına uymayan yerleri listeliyor. Küçük bir dil modeli her hatayı ve nasıl düzeltileceğini anlatıyor, öğrencinin sorularını da cevaplıyor. 1.29 GB'lık bir dosya bu, öğrencinin kendi bilgisayarında internetsiz çalışıyor. Model çizimi hiç görmüyor. Yalnız denetleyicinin raporuyla çalışıyor, yani ölçülen her şeyi kod ölçüyor.</span>
 </p>
 <p class="font-body-md text-body-md text-outline max-w-3xl leading-relaxed">
-<span data-lang="en">A four-person graduation project at GTÜ (CSE 495-496), still in progress. My part: the core of the rule checker and the MCP server around it, the data pipeline over five years of anonymised student drawings, the synthetic drawing generators and about half of the first round's training data. For the second round I finished the data, ran the training and measured the result. The local judge, the filter that keeps everyday sentences away from the model and the demo plan below are also mine. The FreeCAD plugin, the housing rules, most of the chat code and the first round of training are my teammates' work. We have since extended the checker and the generators together.</span>
-<span data-lang="tr">GTÜ'de dört kişilik bir bitirme projesi (CSE 495-496), hâlâ sürüyor. Benim kısmım: kural denetleyicisinin çekirdeği ve onu dışarı açan MCP sunucusu, beş yıllık öğrenci çizimlerini anonimleştiren veri hattı, sentetik çizim üreticileri ve ilk eğitimin verisinin yarısı kadarı. İkinci eğitimin verisini tamamladım, eğitimi koşturdum ve sonucu ölçtüm. Yerel hakem, gündelik cümleleri modelden uzak tutan süzgeç ve aşağıdaki demo planı da benim. FreeCAD eklentisi, konut kuralları, sohbet kodunun çoğu ve ilk eğitim ekip arkadaşlarımın işi. Denetleyiciyi ve üreticileri sonradan birlikte genişlettik.</span>
+<span data-lang="en">A four-person graduation project at GTÜ (CSE 495-496), still in progress. My part: the core of the rule checker and the MCP server around it, the data pipeline over five years of anonymised student drawings, the synthetic drawing generators and about half of the first round's training data. For the second round I finished the data, ran the training and measured the result. The local judge and the demo plan below are also mine. In the chat I wrote the answers about rooms, the rule cards and the filter that keeps everyday sentences away from the model. The FreeCAD plugin, the housing rules, the first round of training and the rest of the chat are my teammates' work. We have since extended the checker and the generators together.</span>
+<span data-lang="tr">GTÜ'de dört kişilik bir bitirme projesi (CSE 495-496), hâlâ sürüyor. Benim kısmım: kural denetleyicisinin çekirdeği ve onu dışarı açan MCP sunucusu, beş yıllık öğrenci çizimlerini anonimleştiren veri hattı, sentetik çizim üreticileri ve ilk eğitimin verisinin yarısı kadarı. İkinci eğitimin verisini tamamladım, eğitimi koşturdum ve sonucu ölçtüm. Yerel hakem ve aşağıdaki demo planı da benim. Sohbette oda sorularının cevaplarını, kural kartlarını ve gündelik cümleleri modelden uzak tutan süzgeci ben yazdım. FreeCAD eklentisi, konut kuralları, ilk eğitim ve sohbetin geri kalanı ekip arkadaşlarımın işi. Denetleyiciyi ve üreticileri sonradan birlikte genişlettik.</span>
 </p>
 
 <div class="flex flex-wrap items-center gap-space-sm">
@@ -35,19 +35,19 @@
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">eklentinin kontrolünden geçen açıklama, test bir kez açıldı (ilk eğitimde 322)</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
+<span class="font-label-code-md text-label-code-md text-primary">529 / 560</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">planted errors found in new plans, no false warning on 200 clean ones</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">yeni planlara koyulan hatalardan bulunan, 200 temiz planda yanlış uyarı yok</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
 <span class="font-label-code-md text-label-code-md text-tertiary-fixed-dim">44 / 54</span>
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">chat answers right when read one by one (the automatic checks pass 53)</span>
 <span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">tek tek okununca doğru çıkan sohbet cevabı (otomatik kontrol 53 diyor)</span>
 </div>
 <div class="flex flex-col gap-space-3xs">
-<span class="font-label-code-md text-label-code-md text-primary">1.29 GB</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">4-bit model file, runs offline on the student's laptop</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">4 bitlik model dosyası, öğrencinin bilgisayarında internetsiz çalışıyor</span>
-</div>
-<div class="flex flex-col gap-space-3xs">
 <span class="font-label-code-md text-label-code-md text-primary-fixed-dim"><span data-lang="en">4.6 s</span><span data-lang="tr">4.6 sn</span></span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">for one explanation on a 4 GB laptop GPU, 22 s on the CPU alone</span>
-<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">4 GB'lık dizüstü ekran kartında bir açıklama, yalnız işlemciyle 22 sn</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="en">for one explanation on a 4 GB laptop GPU, up to 25 s on the CPU alone</span>
+<span class="font-label-code-sm text-label-code-sm text-outline uppercase tracking-wider" data-lang="tr">4 GB'lık dizüstü ekran kartında bir açıklama, yalnız işlemciyle 25 sn'ye kadar</span>
 </div>
 </div>
 </header>
@@ -85,6 +85,43 @@
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
 <span data-lang="en">The course rules were checked by eye on 30 student drawings. Room names and scale agreed 29 of 29, hatching and single line weight 30 of 30, door swings 27 of 29 and the outer dimension chain 17 of 17. The rules were corrected while looking at those same 30, so these numbers are optimistic. The weakest is "drawing too small for the sheet" at 17 of 30, because the threshold in the form can be read more than one way. The housing rules were tested on generated plans where the right answer is known. No architect has reviewed them on real work yet.</span>
 <span data-lang="tr">Ders kurallarının kararları 30 öğrenci çiziminde gözle karşılaştırıldı. Mahal adı ve ölçek 29'da 29, tarama ve tek çizgi kalınlığı 30'da 30, kapı açılımı 29'da 27, dış ölçü zinciri 17'de 17 uyuştu. Kurallar bu 30 çizime bakılarak düzeltildiği için bu sayılar iyimser. En zayıfı 30'da 17 ile "çizim paftanın küçük bir kısmını kaplıyor", çünkü formdaki eşik birden fazla şekilde okunabiliyor. Konut kuralları doğru cevabı bilinen üretilmiş planlarda sınandı. Gerçek ödevlerde henüz bir mimar gözden geçirmedi.</span>
+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">To see how the rules do on drawings we had never tuned them on, I generated 760 new plans in late December, 560 with one planted error each and 200 with none. They went through FreeCAD the way a student's drawing does.</span>
+<span data-lang="tr">Kuralların, onları düzeltirken hiç bakmadığımız çizimlerde ne yaptığını görmek için aralık sonunda 760 yeni plan ürettim. 560'ında birer hata var, 200'ü temiz. Hepsi bir öğrencinin çizimi gibi FreeCAD'den geçti.</span>
+</p>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="cad-num w-full font-body-md text-body-md">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">measure</span><span data-lang="tr">ölçüt</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">through FreeCAD</span><span data-lang="tr">FreeCAD ile</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">without it</span><span data-lang="tr">FreeCAD'siz</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">planted errors found, of 560</span><span data-lang="tr">koyulan hatalardan bulunan, 560'ta</span></td>
+<td class="p-space-md text-right text-primary">529</td><td class="p-space-md text-right">555</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">error types caught in all ten of their plans, of 56</span><span data-lang="tr">on planının onunda da yakalanan hata türü, 56'da</span></td>
+<td class="p-space-md text-right text-primary">52</td><td class="p-space-md text-right">54</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">warnings on 200 clean plans</span><span data-lang="tr">200 temiz planda çıkan uyarı</span></td>
+<td class="p-space-md text-right text-primary">0</td><td class="p-space-md text-right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">All 230 errors in corridors, stairs, rooms, kitchens and bathrooms were caught. The 31 misses come from four kinds. In 17 of them the reason is that a FreeCAD drawing has no sheet of paper to measure a margin from, and in 10 that the plugin takes the scale from its own settings. The student still gets a related warning in 27 of the 31. Our own generator drew these plans, so this says that the rules do their job. It does not say how they will do on real homework.</span>
+<span data-lang="tr">Koridor, merdiven, oda, mutfak ve banyo hatalarının 230'u da yakalandı. Kaçan 31 hata dört türden. 17'sinin sebebi FreeCAD çiziminde kâğıt olmaması, yani kenar boşluğunun ölçüleceği bir pafta yok. 10'unda eklenti ölçeği zaten kendi ayarından biliyor. Bu 31 planın 27'sinde öğrenci yine de ilgili bir uyarı görüyor. Planları kendi üreticimiz çizdi. Yani bu sonuç kuralların işini yaptığını gösteriyor, gerçek ödevde ne yapacaklarını göstermiyor.</span>
 </p>
 </div>
 </section>
@@ -143,8 +180,8 @@
 </li>
 </ol>
 <p class="font-body-md text-body-md text-outline leading-relaxed">
-<span data-lang="en">In FreeCAD, moving the bed away from the wall makes its card disappear by itself. A script plays the whole demo against the real plugin and model, from opening the faulty plan to asking the chat about it. All nine steps passed.</span>
-<span data-lang="tr">FreeCAD'de yatağı duvardan uzaklaştırınca kartı kendiliğinden kalkıyor. Bir betik bütün demoyu gerçek eklenti ve modelle oynuyor, hatalı planı açmaktan sohbete sormaya kadar. Dokuz adımın dokuzu geçti.</span>
+<span data-lang="en">In FreeCAD, moving the bed away from the wall makes its card disappear by itself. A script plays the whole demo against the real plugin and model, from opening the faulty plan to asking the chat about it. All nine steps passed, on macOS and on Windows.</span>
+<span data-lang="tr">FreeCAD'de yatağı duvardan uzaklaştırınca kartı kendiliğinden kalkıyor. Bir betik bütün demoyu gerçek eklenti ve modelle oynuyor, hatalı planı açmaktan sohbete sormaya kadar. Dokuz adımın dokuzu da geçti, hem macOS'ta hem Windows'ta.</span>
 </p>
 </div>
 </div>
@@ -251,12 +288,12 @@
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md font-label-code-md text-label-code-md"><span data-lang="en">edited</span><span data-lang="tr">düzenlenmiş</span></td>
 <td class="p-space-md"><span data-lang="en">A real drawing with one error put in on purpose, such as deleting the room names or thinning the walls. The checker has to find exactly that error.</span><span data-lang="tr">Bilerek tek bir hata eklenmiş gerçek çizim, örneğin mahal adları silinmiş ya da duvarlar inceltilmiş. Denetleyici tam o hatayı bulmak zorunda.</span></td>
-<td class="p-space-md text-right font-label-code-md text-label-code-md">1,156</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md"><span data-lang="en">1,156</span><span data-lang="tr">1.156</span></td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md font-label-code-md text-label-code-md"><span data-lang="en">generated</span><span data-lang="tr">üretilmiş</span></td>
 <td class="p-space-md"><span data-lang="en">Two procedural generators, one for floor plans and one for machine parts, draw sheets with zero to three known errors, finished or stopped at an earlier stage of drawing.</span><span data-lang="tr">Biri kat planı, biri makine parçası için iki yordamsal üretici, sıfır ile üç arası bilinen hata içeren paftalar çiziyor. Paftalar ya bitmiş ya da çizimin daha erken bir aşamasında kalmış hâlde.</span></td>
-<td class="p-space-md text-right font-label-code-md text-label-code-md">14,894</td>
+<td class="p-space-md text-right font-label-code-md text-label-code-md"><span data-lang="en">14,894</span><span data-lang="tr">14.894</span></td>
 </tr>
 </tbody>
 </table>
@@ -295,6 +332,10 @@
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md"><span data-lang="en">explanations that pass the checks, of 350</span><span data-lang="tr">kontrolden geçen açıklama, 350'de</span></td>
 <td class="p-space-md text-right">0</td><td class="p-space-md text-right">322</td><td class="p-space-md text-right text-primary">350</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">explanations that skip an error, invent one or add a number, of 350</span><span data-lang="tr">hata atlayan, uyduran ya da sayı ekleyen açıklama, 350'de</span></td>
+<td class="p-space-md text-right">55</td><td class="p-space-md text-right">-</td><td class="p-space-md text-right text-primary">0</td>
 </tr>
 <tr style="border-top: 1px solid rgba(255,255,255,0.06);">
 <td class="p-space-md"><span data-lang="en">similarity to the teacher's text (chrF), same 350</span><span data-lang="tr">öğretmenin metnine benzerlik (chrF), aynı 350</span></td>
@@ -390,6 +431,10 @@
 <span data-lang="en">It is still softer than a careful reader. Of the ten wrong chat answers found by reading, it caught five. It also lets broken sentences pass, and most of those come from the two weaker models, so the real gap is at least as wide as the table shows. The reading itself was done by a larger language model. No architect has looked at these texts.</span>
 <span data-lang="tr">Yine de dikkatli bir okurdan yumuşak. Okumada bulunan on yanlış sohbet cevabının beşini yakaladı. Bozuk cümleleri de geçiriyor. Onların çoğu iki zayıf modelden geldiği için gerçek fark en az tablodaki kadar. Okumayı yapan da daha büyük bir dil modeliydi. Bu metinlere henüz hiçbir mimar bakmadı.</span>
 </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">I asked it one more question: do we need the model at all? Without one, the student would read the checker's ready-made text. On the same 60 reports the judge picked the model's text in 42 and the ready-made one in 1. In the other 17 it changed its mind when the order changed, and I counted those as ties. Scored one at a time the two come out level, 9.82 and 9.75. So by the judge's account the model is not more correct. It explains better.</span>
+<span data-lang="tr">Ona bir soru daha sordum: modele gerçekten gerek var mı? Model olmasa öğrenci denetleyicinin hazır metnini okuyacaktı. Aynı 60 raporun 42'sinde hakem modelin metnini seçti, 1'inde hazır metni. Kalan 17'sinde sıra değişince fikri de değişti, onları berabere saydım. Tek tek puanlayınca ikisi aynı yerde, 9.82 ve 9.75. Yani hakeme göre model daha doğru değil, daha iyi anlatıyor.</span>
+</p>
 </div>
 </section>
 
@@ -401,16 +446,113 @@
 </h2>
 <div class="flex flex-col gap-space-md max-w-3xl">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">Some questions never reach the model. Which door is too narrow and where it is, the checker answers by itself, and the plugin selects that door in the drawing. A question that clearly has nothing to do with the plan is politely turned down. When the filter is not sure, the student gets the list of findings and is asked which one to explain.</span>
-<span data-lang="tr">Bazı sorular modele hiç gitmiyor. Hangi kapının dar olduğunu ve nerede durduğunu denetleyici kendisi cevaplıyor, eklenti de o kapıyı çizimde seçiyor. Planla ilgisi olmadığı belli olan soru kibarca geri çevriliyor. Süzgeç emin değilse öğrenciye bulguların listesi ve hangisini açıklayayım sorusu geliyor.</span>
+<span data-lang="en">The model is the last stop. A question goes down this list and the first one that can answer it does. The answers are for the faulty plan above.</span>
+<span data-lang="tr">Model son durak. Soru bu listede yukarıdan aşağı iniyor ve ilk cevaplayabilen cevaplıyor. Cevaplar yukarıdaki hatalı plan için.</span>
+</p>
+</div>
+<ol class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<li class="grid grid-cols-1 md:grid-cols-5 gap-space-2xs md:gap-space-md p-space-md">
+<p class="md:col-span-2 font-body-md text-body-md text-on-surface leading-relaxed"><span data-lang="en">"Would 85 cm do for the door?"</span><span data-lang="tr">"Kapı 85 olsa yeter mi?"</span></p>
+<div class="md:col-span-3 flex flex-col gap-space-3xs">
+<span class="font-label-code-sm text-label-code-sm tracking-widest uppercase text-primary"><span data-lang="en">CALCULATION</span><span data-lang="tr">HESAP</span></span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">Not enough. A room door must be at least 90 cm, and 85 is below that.</span>
+<span data-lang="tr">Yetmez. Oda kapısı en az 90 cm olmalı, 85 bunun altında.</span>
+</p>
+</div>
+</li>
+<li class="grid grid-cols-1 md:grid-cols-5 gap-space-2xs md:gap-space-md p-space-md" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="md:col-span-2 font-body-md text-body-md text-on-surface leading-relaxed"><span data-lang="en">"What is wrong in the kitchen?"</span><span data-lang="tr">"Mutfakta ne sorun var?"</span></p>
+<div class="md:col-span-3 flex flex-col gap-space-3xs">
+<span class="font-label-code-sm text-label-code-sm tracking-widest uppercase text-primary"><span data-lang="en">REPORT</span><span data-lang="tr">RAPOR</span></span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The sink is not between the stove and the fridge. The plugin also selects the three of them in the drawing.</span>
+<span data-lang="tr">Eviye ocak ile buzdolabının arasında değil. Eklenti üçünü de çizimde seçiyor.</span>
+</p>
+</div>
+</li>
+<li class="grid grid-cols-1 md:grid-cols-5 gap-space-2xs md:gap-space-md p-space-md" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="md:col-span-2 font-body-md text-body-md text-on-surface leading-relaxed"><span data-lang="en">"What is my most serious mistake?"</span><span data-lang="tr">"En ciddi hatam ne?"</span></p>
+<div class="md:col-span-3 flex flex-col gap-space-3xs">
+<span class="font-label-code-sm text-label-code-sm tracking-widest uppercase text-primary"><span data-lang="en">RUBRIC</span><span data-lang="tr">RUBRİK</span></span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The narrow door, because it weighs the most in the rubric.</span>
+<span data-lang="tr">Dar kapı, çünkü rubrikte ağırlığı en yüksek olan o.</span>
+</p>
+</div>
+</li>
+<li class="grid grid-cols-1 md:grid-cols-5 gap-space-2xs md:gap-space-md p-space-md" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="md:col-span-2 font-body-md text-body-md text-on-surface leading-relaxed"><span data-lang="en">"I fell down the stairs."</span><span data-lang="tr">"Merdivenden düştüm."</span></p>
+<div class="md:col-span-3 flex flex-col gap-space-3xs">
+<span class="font-label-code-sm text-label-code-sm tracking-widest uppercase text-primary"><span data-lang="en">FILTER</span><span data-lang="tr">SÜZGEÇ</span></span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">It says it did not quite get that, lists the three findings and asks which one to explain.</span>
+<span data-lang="tr">Tam anlayamadığını söylüyor, üç bulguyu sayıp hangisini açıklayayım diye soruyor.</span>
+</p>
+</div>
+</li>
+<li class="grid grid-cols-1 md:grid-cols-5 gap-space-2xs md:gap-space-md p-space-md" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="md:col-span-2 font-body-md text-body-md text-on-surface leading-relaxed"><span data-lang="en">"How big must a living room be?"</span><span data-lang="tr">"Salon en az kaç metrekare olmalı?"</span></p>
+<div class="md:col-span-3 flex flex-col gap-space-3xs">
+<span class="font-label-code-sm text-label-code-sm tracking-widest uppercase text-primary"><span data-lang="en">RULE CARD</span><span data-lang="tr">KURAL KARTI</span></span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">At least 12 m², with the short side at least 3.00 m. This one is mandatory.</span>
+<span data-lang="tr">En az 12 m², dar kenarı da en az 3.00 m. Bu zorunlu bir ölçü.</span>
+</p>
+</div>
+</li>
+<li class="grid grid-cols-1 md:grid-cols-5 gap-space-2xs md:gap-space-md p-space-md" style="border-top: 1px solid rgba(255,255,255,0.06);">
+<p class="md:col-span-2 font-body-md text-body-md text-on-surface leading-relaxed"><span data-lang="en">"How do I widen the door?"</span><span data-lang="tr">"Kapıyı nasıl genişletirim?"</span></p>
+<div class="md:col-span-3 flex flex-col gap-space-3xs">
+<span class="font-label-code-sm text-label-code-sm tracking-widest uppercase text-secondary"><span data-lang="en">MODEL</span><span data-lang="tr">MODEL</span></span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<span data-lang="en">The model writes this one, and the answer is checked against the report before the student sees it.</span>
+<span data-lang="tr">Bunu model yazıyor. Öğrenci görmeden önce cevap raporla karşılaştırılıyor.</span>
+</p>
+</div>
+</li>
+</ol>
+<div class="flex flex-col gap-space-md max-w-3xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<span data-lang="en">The fourth row was the hard one. A student who wrote "I fell down the stairs" used to get the stair rule explained, and looking at words cannot catch that. So I trained a small extra adapter, 15 MB, on 2,551 sentences in 11 minutes. With it, 35 of 40 such sentences it had never seen no longer reach the model, and none of 134 ordinary drawing questions are stopped. The price is 4 of 30 drawing questions written in casual language. Those students see the list of findings instead of an answer.</span>
+<span data-lang="tr">Zor olan dördüncü satırdı. "Merdivenden düştüm" yazan öğrenciye model merdiven kuralını anlatıyordu ve sözcüğe bakarak bunu yakalamak mümkün değil. Bu yüzden 15 MB'lık küçük bir ek adaptör eğittim, 2.551 cümleyle, 11 dakikada. Onunla, hiç görmediği böyle 40 cümlenin 35'i artık modele gitmiyor, sıradan 134 çizim sorusunun da hiçbiri durmuyor. Bedeli, gündelik dille yazılmış 30 çizim sorusunun 4'ü. Onları yazan öğrenci cevap yerine bulguların listesini görüyor.</span>
 </p>
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">The hard ones are everyday sentences with a drafting word in them. A student who wrote "I fell down the stairs" used to get the stair rule explained. Looking at words cannot catch that, so I trained a small extra adapter, 15 MB, on 2,551 sentences in 11 minutes. With it, 35 of 40 such sentences it had never seen no longer reach the model, and none of 134 ordinary drawing questions are stopped. The price is 4 of 30 drawing questions written in casual language. Those students see the list of findings instead of an answer.</span>
-<span data-lang="tr">Zor olanlar, içinde çizim sözü geçen gündelik cümleler. "Merdivenden düştüm" yazan öğrenciye model merdiven kuralını anlatıyordu. Sözcüğe bakarak bunu yakalamak mümkün değil. Bu yüzden 15 MB'lık küçük bir ek adaptör eğittim, 2.551 cümleyle, 11 dakikada. Onunla, hiç görmediği böyle 40 cümlenin 35'i artık modele gitmiyor, sıradan 134 çizim sorusunun da hiçbiri durmuyor. Bedeli, gündelik dille yazılmış 30 çizim sorusunun 4'ü. Onları yazan öğrenci cevap yerine bulguların listesini görüyor.</span>
+<span data-lang="en">The weakest link was the model itself. A teammate asked the chat 300 new questions. Of the 150 off-topic ones, 6 got an invented answer. Of the 150 about the drawing, the student saw a model answer to 124, and only 54 of those were right, 49 partly right and 21 wrong. So I took everything the rules can answer away from it. Questions about a room now go to the report, and general ones to 72 cards I made from the checker's own rule list. The cards were a teammate's idea.</span>
+<span data-lang="tr">En zayıf halka modelin kendisiydi. Bir ekip arkadaşım sohbete 300 yeni soru sordu. Konu dışı 150 sorunun 6'sına uydurma cevap gitti. Çizimle ilgili 150 sorunun 124'ünde öğrenci modelin cevabını gördü. Bunların yalnız 54'ü doğruydu, 49'u kısmen doğru, 21'i yanlıştı. Ben de kuralların cevaplayabildiği her şeyi modelden aldım. Oda soruları artık rapora gidiyor, genel sorular da denetleyicinin kendi kural listesinden çıkardığım 72 karta. Kart fikri bir ekip arkadaşımındı.</span>
 </p>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest reveal" style="border: 1px solid rgba(255,255,255,0.1);">
+<div class="overflow-x-auto">
+<table class="cad-num w-full font-body-md text-body-md">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline font-label-code-sm text-label-code-sm uppercase tracking-wider">
+<th class="text-left p-space-md font-normal"><span data-lang="en">measure</span><span data-lang="tr">ölçüt</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">before</span><span data-lang="tr">önce</span></th>
+<th class="text-right p-space-md font-normal"><span data-lang="en">after</span><span data-lang="tr">sonra</span></th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant font-label-code-md text-label-code-md">
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">wrong answers shown, of 361 questions about a plan</span><span data-lang="tr">öğrenciye giden yanlış cevap, planla ilgili 361 soruda</span></td>
+<td class="p-space-md text-right">61</td><td class="p-space-md text-right text-primary">18</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">right answers, of 285 general questions about the rules</span><span data-lang="tr">doğru cevap, kurallarla ilgili 285 genel soruda</span></td>
+<td class="p-space-md text-right">72</td><td class="p-space-md text-right text-primary">175</td>
+</tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.06);">
+<td class="p-space-md"><span data-lang="en">wrong answers, of the same 285</span><span data-lang="tr">yanlış cevap, aynı 285 soruda</span></td>
+<td class="p-space-md text-right">76</td><td class="p-space-md text-right text-primary">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex flex-col gap-space-md max-w-3xl">
 <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<span data-lang="en">What the model writes is then checked against the report, and an answer that contradicts it is replaced by a text built from the report. This is the weakest link. A teammate asked the finished chain 300 new questions. Of the 150 off-topic ones, 6 got an invented answer. Of the 150 about the drawing, the student saw a model answer to 124, and 54 of those were right, 49 partly right and 21 wrong. I have fixed some of them since, and the same questions now show 17 wrong answers. That is not a test result, because I made the fix by looking at them.</span>
-<span data-lang="tr">Modelin yazdığı sonra raporla karşılaştırılıyor. Rapora ters düşen cevabın yerine rapordan kurulan bir metin geçiyor. En zayıf halka bu. Bir ekip arkadaşım bitmiş hâline 300 yeni soru sordu. Konu dışı 150 sorunun 6'sına uydurma cevap gitti. Çizimle ilgili 150 sorunun 124'ünde öğrenci modelin cevabını gördü. Bunların 54'ü doğru, 49'u kısmen doğru, 21'i yanlıştı. Bir kısmını sonradan düzelttim, aynı sorularda yanlış 17'ye indi. Bu bir test sonucu değil, çünkü düzeltmeyi o sorulara bakarak yaptım.</span>
+<span data-lang="en">Both changes were measured once, on questions nobody had opened until the code was frozen. There is still a lot missing. 175 of 285 is six in ten. Of the 72 general questions that used to get a right answer, 24 no longer do, and 5 of 205 questions about the student's own drawing got a worse one. I put many room questions into the 361 on purpose and nearly all of that gain is there, so in real use it will be smaller. Language models wrote all of these questions, and a language model read the answers.</span>
+<span data-lang="tr">İki değişikliği de birer kez ölçtüm, kod dondurulana kadar kimsenin açmadığı sorularla. Hâlâ çok eksik var. 285'te 175, on sorunun altısı demek. Eskiden doğru cevaplanan 72 genel sorunun 24'ü artık doğru cevaplanmıyor. Öğrencinin kendi çizimiyle ilgili 205 sorunun da 5'inde cevap kötüleşti. 361 sorunun içine oda sorularını bilerek çok koydum ve kazancın neredeyse hepsi orada, yani gerçek kullanımda fark daha küçük olur. Soruların hepsini dil modelleri yazdı, cevapları da bir dil modeli okudu.</span>
 </p>
 </div>
 </section>
@@ -442,8 +584,8 @@
 <span data-lang="tr">Öğrencinin işine yarayıp yaramadığı</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">No real student has used it yet. Round two's test reports come from generated plans, and language models wrote the chat questions. The checks can tell that an answer contradicts the report. They cannot tell whether it is useful. The next step is a few students drawing their own plan with it.</span>
-<span data-lang="tr">Henüz hiçbir gerçek öğrenci kullanmadı. İkinci eğitimin test raporları üretilmiş planlardan, sohbet sorularını da dil modelleri yazdı. Kontroller bir cevabın raporla çeliştiğini görebiliyor, işe yarayıp yaramadığını göremiyor. Sıradaki adım, birkaç öğrencinin kendi planını bununla çizmesi.</span>
+<span data-lang="en">No real student has used it yet. Round two's test reports come from generated plans, and language models wrote the chat questions. The checks can tell that an answer contradicts the report. They cannot tell whether it is useful. The plan for a trial with a few students is written, and a booklet of 20 drawings is ready for an architect to mark. Neither the trial nor the marking has happened yet.</span>
+<span data-lang="tr">Henüz hiçbir gerçek öğrenci kullanmadı. İkinci eğitimin test raporları üretilmiş planlardan, sohbet sorularını da dil modelleri yazdı. Kontroller bir cevabın raporla çeliştiğini görebiliyor, işe yarayıp yaramadığını göremiyor. Birkaç öğrenciyle yapılacak denemenin planı yazıldı, bir mimarın işaretleyeceği 20 çizimlik dosya da hazır. Ama ne deneme yapıldı ne de dosya işaretlendi.</span>
 </p>
 </div>
 
@@ -454,8 +596,8 @@
 <span data-lang="tr">Ekran kartı yoksa yavaş</span>
 </h3>
 <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<span data-lang="en">On a laptop CPU an explanation takes about 22 seconds, and 44 on battery. The target was 10. An M1 needs about 12, a 4 GB graphics card under 5. The installer had only been tried on macOS when this page went up. It now works on Windows as well.</span>
-<span data-lang="tr">Dizüstü işlemcisinde bir açıklama 22 saniye kadar sürüyor, pilde 44. Hedef 10'du. M1'de 12 saniye kadar, 4 GB'lık bir ekran kartında 5'in altında. Bu sayfa yayına girdiğinde kurulum yalnız macOS'ta denenmişti. Artık Windows'ta da çalışıyor.</span>
+<span data-lang="en">On a laptop CPU an explanation takes 22 to 25 seconds, and 44 on battery. The target was 10. An M1 needs about 12, a 4 GB graphics card under 5. The plugin installs and passes its demo on Windows and on macOS. The newest FreeCAD, 26.3, has only been tried on a Mac.</span>
+<span data-lang="tr">Dizüstü işlemcisinde bir açıklama 22 ile 25 saniye arasında sürüyor, pilde 44. Hedef 10'du. M1'de 12 saniye kadar, 4 GB'lık bir ekran kartında 5'in altında. Eklenti Windows'ta da macOS'ta da kuruluyor ve demosunu geçiyor. FreeCAD'in son sürümü 26.3 ise yalnız Mac'te denendi.</span>
 </p>
 </div>
 

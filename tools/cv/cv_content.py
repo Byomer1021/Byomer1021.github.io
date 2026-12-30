@@ -148,7 +148,9 @@ IN_DEVELOPMENT = [
 ]
 
 # Team project, code closed, still running. Three-page PDF and website only. The
-# numbers are from the second training round, on a test set that was opened once.
+# numbers are from the second training round (a test set opened once) and from two
+# measurements in late December: 760 new plans, and 285 questions opened after the
+# code was frozen. The rule list answers those questions, not the model.
 GRADUATION = [
     {
         "name": "cad-guidance-plugin",
@@ -163,9 +165,12 @@ GRADUATION = [
             "that anonymises five years of student drawings, the synthetic drawing generators, "
             "the second round of training and a local LLM judge (Gemma 4 26B) that scores the "
             "models. In its own exam the judge caught 113 of 114 planted errors.",
-            "On a test set opened once, all 350 explanations passed the automatic checks, up "
-            "from 322 after the first round. Of 54 chat answers 53 passed, but only 44 were "
-            "right when read one by one. No real student has used it yet.",
+            "On 760 new generated plans the checker found 529 of 560 planted errors and raised "
+            "no false warning on the 200 clean ones. On a test set opened once, all 350 "
+            "explanations passed the automatic checks, up from 322 after the first round.",
+            "I moved general questions in the chat from the model to the checker's rule list, "
+            "which took right answers from 72 to 175 of 285 unseen questions. No real student "
+            "has used it yet.",
         ],
         "stack": "Python · Shapely · MCP · FreeCAD · Qwen3.5-2B · LoRA · llama.cpp",
     },
